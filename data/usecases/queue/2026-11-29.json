@@ -1,0 +1,89 @@
+[
+ {
+  "slug": "cancellation-waitlist-offer-first-to-say-yes",
+  "category": "ops",
+  "title": "Offer a cancelled slot to your waitlist, first yes gets it",
+  "one_liner": "When a customer cancels, the open time is offered to the people already on your waitlist, and the first one to accept gets it while you stay in control of who is on the list.",
+  "steps": [
+   "Keep a simple waitlist (Google Sheet or your booking tool) with name, phone or email, service wanted, days and times that work, and a yes to being contacted.",
+   "When a booking is cancelled, your automation tool reads the freed time and finds waitlist rows that fit the service and window.",
+   "An AI step drafts one short offer per matching person that names the exact time and a deadline to reply, for example 30 minutes.",
+   "The offers go to you for a quick approve, then out in order of who joined the list first.",
+   "The first 'yes' is booked on the calendar, the others get a polite 'it's taken, we'll keep you on the list', and the sheet is updated."
+  ],
+  "guardrail": "Only people who opted in to the waitlist are contacted, and a person approves the offers and confirms the booking so nobody is double-booked.",
+  "tools": "Your booking tool or Google Calendar, Google Sheets, Zapier, Make or n8n, an AI model (Claude or ChatGPT), SMS or Gmail",
+  "prompt": "You write short offers for a cancelled appointment slot at a small local business. Use only the details below. Do not invent prices, discounts or availability.\n\nBusiness: [business name]\nFreed slot: [service], [day and date], [start time] to [end time]\nReply deadline: [number] minutes from sending\nHow to accept: [reply YES to this text / click this booking link]\nWaitlist people (first name | service wanted | joined order):\n[paste matching rows]\n\nFor each person write one message under 320 characters: greet by first name, name the slot, state the deadline, say how to accept, and add one line saying it goes to the next person after the deadline. Friendly, plain, no pressure language. Then write one 'sorry, that slot is taken' message under 200 characters that says they stay on the list. Do not mention other people on the list.",
+  "source_name": "n8n and Taskade/Acuity waitlist backfill patterns (search results)",
+  "source_url": "https://www.taskade.com/prompts/patient-intake/cancellation-waitlist-backfill",
+  "verification_note": "Fixed length, no invented offers, deadline and accept method supplied, other waitlisters never named; a model returns clean per-person texts plus one decline text.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.88,
+   "specific": 0.88,
+   "original": 0.85,
+   "safety": 0.9,
+   "prompt_quality": 0.88
+  },
+  "weighted_score": 0.88,
+  "status": "queued"
+ },
+ {
+  "slug": "weekly-call-recording-review-for-dropped-follow-ups",
+  "category": "sales",
+  "title": "Find the promised callbacks and extra jobs that fell through on your calls",
+  "one_liner": "Once a week, a batch of recent call transcripts is scanned for anything a caller asked about or was promised that never got followed up, and you get a short list to act on.",
+  "steps": [
+   "Turn on call transcripts in your business phone tool, and make sure callers are told calls may be recorded.",
+   "Each Friday, your automation tool pulls last week's transcripts (or a sample of 20) into one document.",
+   "An AI step lists every callback promised, quote requested or second job mentioned, with the caller's first name and the quoted line.",
+   "Your automation tool checks that list against your CRM or task list and marks which ones already have a follow-up logged.",
+   "You get the leftover items by email and decide who calls whom on Monday."
+  ],
+  "guardrail": "Recording follows your state's consent rules, the AI only lists what was said, and a person decides who gets a follow-up call and never uses the list to grade staff on its own.",
+  "tools": "A business phone tool with transcripts (Quo, RingCentral, Dialpad, CallRail), Zapier, Make or n8n, Google Docs or Sheets, your CRM, an AI model (Claude or ChatGPT), Gmail",
+  "prompt": "You review call transcripts for a small local business and find follow-ups that may have been missed. Use only the transcripts below. Do not guess, do not invent names, numbers or promises, and do not judge staff performance.\n\nBusiness: [business name]\nWeek of: [date]\nTranscripts (each starts with call date, caller first name, staff member):\n[paste transcripts]\n\nReturn a table with columns: call date | caller first name | what was asked or promised (one short phrase) | exact quote from the transcript | type (callback promised / quote requested / extra service mentioned / question left unanswered). Include a row only if the transcript clearly supports it. Skip emergencies already handled on the call. After the table, add one line: 'Calls reviewed: [number]; rows found: [number]'. If nothing qualifies, say 'No open items found.'",
+  "source_name": "Quo and Enterprise DNA call-review guides (search results)",
+  "source_url": "https://www.quo.com/blog/ai-to-analyze-phone-calls/",
+  "verification_note": "Requires exact quotes, fixed columns and a no-evidence-no-row rule, with an explicit empty result; a model returns a grounded table instead of speculation.",
+  "scores": {
+   "icp": 0.88,
+   "buildable": 0.85,
+   "specific": 0.85,
+   "original": 0.85,
+   "safety": 0.88,
+   "prompt_quality": 0.88
+  },
+  "weighted_score": 0.86,
+  "status": "queued"
+ },
+ {
+  "slug": "local-services-ads-lead-log-with-weekly-quality-check",
+  "category": "marketing",
+  "title": "Track which Local Services Ads leads were real, every week",
+  "one_liner": "Each new Google Local Services Ads lead is logged in a sheet and tagged, and a weekly readout shows how many were wrong job, wrong area or never reachable so you can fix your settings.",
+  "steps": [
+   "Export or forward each new lead (job type, message, area, whether you reached them) to a Google Sheet as it arrives, or paste the weekly lead list in.",
+   "An AI step tags each lead: right job, wrong job type, outside service area, spam or unreachable, or price shopper.",
+   "You or your office fill in one column: booked, quoted or lost.",
+   "Every Monday a short summary shows the counts by tag, the top wrong-job requests, and which tagged leads are worth checking against what Google offers for credits.",
+   "You adjust your service list, service area and budget based on the pattern, and review any credit option in your own account."
+  ],
+  "guardrail": "The AI only tags what's in each lead, and a person decides whether to dispute a lead or change ad settings; check your account for what Google currently credits.",
+  "tools": "Google Local Services Ads lead inbox, Google Sheets, Zapier, Make or n8n, an AI model (Claude or ChatGPT), Gmail",
+  "prompt": "You tag Google Local Services Ads leads for a local service business. Use only the lead details below. Do not invent details and do not decide on refunds or disputes.\n\nBusiness: [business name]\nServices we offer: [list of services]\nServices we do not offer: [list]\nService area: [towns or zip codes]\nLeads (date | job type shown | caller message or summary | location | reached? yes/no):\n[paste rows]\n\nFor each lead return: date | one tag from [right job, wrong job type, outside service area, spam or unreachable, price shopper] | one-sentence reason quoting the lead's own words | confidence high or low. Mark confidence low when the details are thin. Then add a summary: count per tag and the three most common wrong-job requests. End with: 'A person should review every lead tagged low confidence.'",
+  "source_name": "Google Local Services Ads help pages and trade coverage (search results)",
+  "source_url": "https://support.google.com/google-ads/answer/7435486",
+  "verification_note": "Closed tag set, quote-based reasons, low-confidence flag and no refund decisions; a model returns a consistent tagged table and summary.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.85,
+   "specific": 0.85,
+   "original": 0.88,
+   "safety": 0.9,
+   "prompt_quality": 0.88
+  },
+  "weighted_score": 0.88,
+  "status": "queued"
+ }
+]
