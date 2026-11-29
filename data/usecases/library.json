@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-11-08",
  "hub_page_id": 24305,
- "count": 96,
+ "count": 103,
  "items": [
   {
    "id": 24352,
@@ -852,7 +852,63 @@
    "page_id": 24499,
    "published_at": "2026-11-27T09:00:26",
    "source_name": "n8n voicemail/call-summary templates and Zapier OpenPhone voicemail templates (search results)"
+  },
+  {
+   "slug": "cancellation-waitlist-offer-first-to-say-yes",
+   "title": "Offer a cancelled slot to your waitlist, first yes gets it",
+   "category": "ops",
+   "page_id": 24509,
+   "published_at": "2026-11-29T09:00:18",
+   "source_name": "n8n and Taskade/Acuity waitlist backfill patterns (search results)"
+  },
+  {
+   "slug": "local-services-ads-lead-log-with-weekly-quality-check",
+   "title": "Track which Local Services Ads leads were real, every week",
+   "category": "marketing",
+   "page_id": 24511,
+   "published_at": "2026-11-29T09:00:29",
+   "source_name": "Google Local Services Ads help pages and trade coverage (search results)"
+  },
+  {
+   "slug": "lost-quote-reason-capture-and-monthly-pattern",
+   "title": "Learn why quotes get turned down, one short answer at a time",
+   "category": "sales",
+   "page_id": 24504,
+   "published_at": "2026-11-28T09:00:23",
+   "source_name": "Zapier win-loss / closed-lost reason templates (search results)"
+  },
+  {
+   "slug": "next-day-staffing-gap-check-with-approval",
+   "title": "Spot tomorrow's staffing gap tonight and get a fix drafted for you to approve",
+   "category": "ops",
+   "page_id": 24505,
+   "published_at": "2026-11-28T09:00:24",
+   "source_name": "n8n 'plan and approve standby staffing recovery' template (search results)"
+  },
+  {
+   "slug": "review-staff-name-mentions-to-team-kudos",
+   "title": "Tell your team when a customer praises them by name",
+   "category": "cs",
+   "page_id": 24507,
+   "published_at": "2026-11-28T09:00:25",
+   "source_name": "Zapier Google Business Profile review-to-Slack templates (search results)"
+  },
+  {
+   "slug": "weekly-call-recording-review-for-dropped-follow-ups",
+   "title": "Find the promised callbacks and extra jobs that fell through on your calls",
+   "category": "sales",
+   "page_id": 24510,
+   "published_at": "2026-11-29T09:00:25",
+   "source_name": "Quo and Enterprise DNA call-review guides (search results)"
+  },
+  {
+   "slug": "weekly-no-show-pattern-by-service-and-time-slot",
+   "title": "See which days, times and services your no-shows cluster on",
+   "category": "ops",
+   "page_id": 24506,
+   "published_at": "2026-11-28T09:00:25",
+   "source_name": "n8n no-show reminder and weekly report templates (search results)"
   }
  ],
- "refreshed_from_live_at": "2026-11-27T06:00:07"
+ "refreshed_from_live_at": "2026-11-29T06:18:07"
 }

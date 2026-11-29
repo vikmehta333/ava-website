@@ -26,7 +26,8 @@
    "prompt_quality": 0.88
   },
   "weighted_score": 0.88,
-  "status": "queued"
+  "status": "published",
+  "page_id": 24509
  },
  {
   "slug": "weekly-call-recording-review-for-dropped-follow-ups",
@@ -55,7 +56,8 @@
    "prompt_quality": 0.88
   },
   "weighted_score": 0.86,
-  "status": "queued"
+  "status": "published",
+  "page_id": 24510
  },
  {
   "slug": "local-services-ads-lead-log-with-weekly-quality-check",
@@ -84,6 +86,7 @@
    "prompt_quality": 0.88
   },
   "weighted_score": 0.88,
-  "status": "queued"
+  "status": "published",
+  "page_id": 24511
  }
 ]

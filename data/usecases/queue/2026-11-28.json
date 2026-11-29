@@ -26,7 +26,8 @@
    "prompt_quality": 0.88
   },
   "weighted_score": 0.88,
-  "status": "queued"
+  "status": "published",
+  "page_id": 24504
  },
  {
   "slug": "next-day-staffing-gap-check-with-approval",
@@ -55,7 +56,8 @@
    "prompt_quality": 0.88
   },
   "weighted_score": 0.87,
-  "status": "queued"
+  "status": "published",
+  "page_id": 24505
  },
  {
   "slug": "weekly-no-show-pattern-by-service-and-time-slot",
@@ -84,7 +86,8 @@
    "prompt_quality": 0.88
   },
   "weighted_score": 0.88,
-  "status": "queued"
+  "status": "published",
+  "page_id": 24506
  },
  {
   "slug": "review-staff-name-mentions-to-team-kudos",
@@ -113,6 +116,7 @@
    "prompt_quality": 0.9
   },
   "weighted_score": 0.88,
-  "status": "queued"
+  "status": "published",
+  "page_id": 24507
  }
 ]
