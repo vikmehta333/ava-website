@@ -1,0 +1,89 @@
+[
+ {
+  "slug": "weather-risk-check-for-tomorrows-outdoor-jobs",
+  "category": "ops",
+  "title": "Check tomorrow's weather against your outdoor jobs and warn customers early",
+  "one_liner": "Each evening, tomorrow's outdoor bookings are checked against the forecast, and the risky ones get a drafted heads-up and reschedule offer that you approve before anything is sent.",
+  "steps": [
+   "Keep outdoor bookings in one place (Google Calendar, your booking tool or a Sheet) with job address or ZIP, date, start time, service and the customer's contact.",
+   "At 6 pm, your automation tool looks up tomorrow's forecast for each job's ZIP from a free weather service and adds temperature, rain chance and wind to the row.",
+   "An AI step compares each forecast with your own rules (for example, no exterior painting under 40°F or above 40% rain) and marks each job OK, Watch or Likely Reschedule.",
+   "For Watch and Likely Reschedule jobs, the AI drafts a short customer message with two alternative times you supplied, and sends the list to you.",
+   "You approve or edit each message, the automation sends it, and the first reply that picks a time is logged for you to confirm on the calendar."
+  ],
+  "guardrail": "The weather rules are yours, nothing is sent or rescheduled until you approve it, and each customer is messaged at most once per job.",
+  "tools": "Google Calendar or your booking tool, Google Sheets, n8n or Make, a free weather API such as Open-Meteo, an AI model (Claude or ChatGPT), SMS or Gmail",
+  "prompt": "You help a small outdoor-service business decide which of tomorrow's jobs are at weather risk and draft customer messages. Use only the data below. Do not invent forecast values, prices or availability.\n\nBusiness: [business name]\nOur weather rules: [e.g. no exterior painting below 40F or above 40% rain chance; no roofing above 25 mph wind]\nOffered alternative times (use only these): [option 1], [option 2]\n\nJobs for tomorrow (one per line: job id | first name | service | start time | forecast temp | rain chance | wind):\n[paste rows]\n\nStep 1: For each job output job id and one status: OK, WATCH (close to a rule), or LIKELY RESCHEDULE (breaks a rule), plus a one-sentence reason quoting the rule and the number.\nStep 2: For WATCH and LIKELY RESCHEDULE jobs only, write a customer text under 300 characters: greet by first name, say we are checking the weather for tomorrow's [service], offer the two alternative times, and ask them to reply with one. Warm, plain, no promises about the weather.\nStep 3: List any job where data was missing as NEEDS CHECK. Do not guess.",
+  "source_name": "n8n outdoor booking weather-risk alert templates (search results)",
+  "source_url": "https://n8n.io/workflows/19492-send-outdoor-booking-weather-risk-alerts-with-airtable-open-meteo-slack-and-whatsapp/",
+  "verification_note": "Rules and alternative times are supplied so the model only compares numbers and fills a short template; missing data goes to NEEDS CHECK instead of guesses; output is a per-job status plus capped-length texts.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.88,
+   "specific": 0.88,
+   "original": 0.85,
+   "safety": 0.9,
+   "prompt_quality": 0.88
+  },
+  "weighted_score": 0.883,
+  "status": "queued"
+ },
+ {
+  "slug": "unsigned-agreement-reminder-after-three-days",
+  "category": "sales",
+  "title": "Nudge the customer who hasn't signed yet, once, after three days",
+  "one_liner": "When an agreement or estimate has sat unsigned for three days, one short, friendly reminder is drafted that answers the most likely holdup, and you decide whether it goes out.",
+  "steps": [
+   "Track sent agreements in a Sheet or your e-signature tool with customer first name, document name, date sent, signing link and any question they asked.",
+   "Each morning, your automation tool finds documents sent three or more days ago that are still unsigned and have no reminder logged.",
+   "An AI step drafts one reminder per document that restates what they are signing in plain words, includes the signing link, and offers a quick call if something is unclear.",
+   "The drafts land in your inbox or Slack for a one-click approve, edit or skip.",
+   "Approved reminders send, the date is logged so nobody is reminded twice, and signed documents drop off the list automatically."
+  ],
+  "guardrail": "One reminder per document, drafted for a person to approve, and anyone who has asked a question or said they're thinking it over is skipped so you can reply yourself.",
+  "tools": "Your e-signature tool (DocuSign, PandaDoc or similar) or a Google Sheet, Zapier, Make or n8n, an AI model (Claude or ChatGPT), Gmail or SMS",
+  "prompt": "You write one short reminder for a customer who has not yet signed a document from a small local business. Use only the facts below. Do not invent deadlines, discounts, prices or legal claims, and do not pressure the customer.\n\nBusiness: [business name]\nSender first name: [your name]\nCustomer first name: [first name]\nDocument: [e.g. service agreement / estimate for kitchen repaint]\nDate sent: [date]\nPlain-language summary of what it covers (from us, 1-2 lines): [summary]\nSigning link: [link]\nOffer for questions: [phone number or 'reply to this email']\nCustomer's earlier question or note, if any: [note or 'none']\n\nIf the earlier note is not 'none', do not write a reminder; output only: SKIP - owner should reply personally, with a one-line reason.\nOtherwise write an email under 110 words: friendly subject line, greet by first name, mention what the document covers, give the signing link, offer help with questions, sign off with the sender's name. Tone: calm and helpful, not urgent.",
+  "source_name": "Zapier and n8n unsigned-agreement reminder templates (search results)",
+  "source_url": "https://n8n.io/workflows/18209",
+  "verification_note": "Prompt has an explicit SKIP branch for customers who raised a question, forbids invented deadlines, and caps length; a model returns either a SKIP line or a short on-task email.",
+  "scores": {
+   "icp": 0.88,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.85,
+   "safety": 0.9,
+   "prompt_quality": 0.9
+  },
+  "weighted_score": 0.881,
+  "status": "queued"
+ },
+ {
+  "slug": "refund-request-emails-into-a-decision-sheet",
+  "category": "cs",
+  "title": "Turn refund and complaint emails into a decision sheet with a drafted reply",
+  "one_liner": "Emails that ask for money back are pulled into a sheet with the key facts, checked against your written policy, and paired with a draft reply, so you decide in a minute instead of re-reading the thread.",
+  "steps": [
+   "Write your refund and credit policy in a few plain lines and keep it in a Google Doc or Sheet tab the automation can read.",
+   "Set up a Gmail label or filter so emails that mention refund, money back, charge or cancel are tagged.",
+   "For each tagged email, an AI step extracts customer name, date of service, amount mentioned, the reason given and what they're asking for, and adds a row to a decision Sheet.",
+   "The AI also notes which policy line applies, says whether the policy clearly allows, clearly excludes or doesn't cover the request, and drafts a calm reply for each option.",
+   "You open the sheet, pick approve, partial or decline, and send the matching draft; the sheet row is marked done and any payment is issued by you."
+  ],
+  "guardrail": "The AI never issues or promises a refund; it only summarizes and drafts, and a person makes every money decision and sends every reply.",
+  "tools": "Gmail, Google Sheets, Zapier, Make or n8n, an AI model (Claude or ChatGPT)",
+  "prompt": "You help a small business owner review a customer email that asks for a refund or credit. You summarize and draft only. You never decide, promise or confirm a refund.\n\nOur written policy:\n[paste 3-8 policy lines]\n\nCustomer email:\n[paste email text]\n\nOutput exactly these parts:\n1. FACTS: customer name, date of service or purchase (or 'not stated'), amount mentioned (or 'not stated'), reason given, what they are asking for.\n2. POLICY MATCH: quote the single most relevant policy line, then say CLEARLY ALLOWED, CLEARLY EXCLUDED or NOT COVERED, with one sentence of reasoning. If unsure, say NOT COVERED.\n3. MISSING INFO: anything the owner must look up before deciding (order, job record, payment).\n4. DRAFT REPLIES under 120 words each, labeled A (approve), B (partial or credit), C (decline politely). Each should thank them, acknowledge the issue in their own terms, state the outcome only as '[owner to confirm amount/outcome]', and offer a next step. Calm, plain, no blame, no legal language.",
+  "source_name": "Zapier refund-request-to-Sheets and AI email-triage templates (search results)",
+  "source_url": "https://zapier.com/templates/details/6eab0ae088fdf917c72de87ba6cbf0fdf7d71d647bb1ad5cfa790daaf94da7cb",
+  "verification_note": "Prompt forces structured output, defaults to NOT COVERED when unsure, and leaves the outcome as an owner-confirm placeholder so the model cannot promise money; output is parseable into sheet columns.",
+  "scores": {
+   "icp": 0.88,
+   "buildable": 0.88,
+   "specific": 0.86,
+   "original": 0.85,
+   "safety": 0.92,
+   "prompt_quality": 0.9
+  },
+  "weighted_score": 0.882,
+  "status": "queued"
+ }
+]
