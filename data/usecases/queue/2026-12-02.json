@@ -25,7 +25,8 @@
    "prompt_quality": 0.88
   },
   "weighted_score": 0.887,
-  "status": "queued"
+  "status": "published",
+  "page_id": 24522
  },
  {
   "slug": "answer-questions-about-a-sent-estimate-from-the-estimate-itself",
@@ -53,6 +54,7 @@
    "prompt_quality": 0.88
   },
   "weighted_score": 0.887,
-  "status": "queued"
+  "status": "published",
+  "page_id": 24523
  }
 ]

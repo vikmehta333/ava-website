@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-11-08",
  "hub_page_id": 24305,
- "count": 106,
+ "count": 114,
  "items": [
   {
    "id": 24352,
@@ -932,7 +932,71 @@
    "page_id": 24513,
    "published_at": "2026-11-30T09:00:27",
    "source_name": "n8n outdoor booking weather-risk alert templates (search results)"
+  },
+  {
+   "slug": "answer-questions-about-a-sent-estimate-from-the-estimate-itself",
+   "title": "Answer customer questions about a sent estimate using only what's in the estimate",
+   "category": "sales",
+   "page_id": 24523,
+   "published_at": "2026-12-02T09:00:12",
+   "source_name": "ServiceTitan and ClientHub AI estimate-follow-up documentation (search results)"
+  },
+  {
+   "slug": "fill-in-missing-image-alt-text-on-your-website",
+   "title": "Fill in the missing alt text on your website photos, with you approving each one",
+   "category": "seo",
+   "page_id": 24519,
+   "published_at": "2026-12-01T09:00:51",
+   "source_name": "n8n WordPress alt-text templates (search results)"
+  },
+  {
+   "slug": "get-a-weekly-broken-link-list-with-a-fix-for-each-one",
+   "title": "Get a weekly list of broken links on your website, with a suggested fix for each",
+   "category": "seo",
+   "page_id": 24520,
+   "published_at": "2026-12-01T09:00:52",
+   "source_name": "n8n weekly link-checker templates (search results)"
+  },
+  {
+   "slug": "keep-your-do-not-text-list-in-sync-when-customers-reply-stop",
+   "title": "Keep one do-not-text list in sync every time a customer replies STOP",
+   "category": "ops",
+   "page_id": 24518,
+   "published_at": "2026-12-01T09:00:50",
+   "source_name": "n8n SMS and email opt-out templates (search results)"
+  },
+  {
+   "slug": "pre-visit-prep-email-by-appointment-type",
+   "title": "Send each customer the right 'before your visit' note for the exact appointment they booked",
+   "category": "cs",
+   "page_id": 24526,
+   "published_at": "2026-12-03T09:00:34",
+   "source_name": "Zapier and n8n calendar-triggered pre-meeting prep templates, via search results"
+  },
+  {
+   "slug": "repeat-complaint-flag-with-customer-history",
+   "title": "Flag the complaint that's really the second or third one from the same customer",
+   "category": "cs",
+   "page_id": 24522,
+   "published_at": "2026-12-02T09:00:11",
+   "source_name": "n8n complaint-triage and sentiment-escalation templates (search results)"
+  },
+  {
+   "slug": "service-area-and-service-check-on-every-new-request",
+   "title": "Check every new request against your service area and service list before anyone replies",
+   "category": "lead",
+   "page_id": 24525,
+   "published_at": "2026-12-03T09:00:33",
+   "source_name": "Zapier contractor-appointments customer story (ZIP + service-type availability match), via search results"
+  },
+  {
+   "slug": "sort-real-website-leads-from-spam-and-vendor-pitches",
+   "title": "Sort real website inquiries from spam and vendor pitches before they reach your phone",
+   "category": "lead",
+   "page_id": 24517,
+   "published_at": "2026-12-01T09:00:49",
+   "source_name": "n8n lead-filtering templates (search results)"
   }
  ],
- "refreshed_from_live_at": "2026-11-30T06:21:56"
+ "refreshed_from_live_at": "2026-12-03T06:00:07"
 }

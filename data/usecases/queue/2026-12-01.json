@@ -25,7 +25,8 @@
    "prompt_quality": 0.88
   },
   "weighted_score": 0.886,
-  "status": "queued"
+  "status": "published",
+  "page_id": 24517
  },
  {
   "slug": "keep-your-do-not-text-list-in-sync-when-customers-reply-stop",
@@ -54,7 +55,8 @@
    "prompt_quality": 0.88
   },
   "weighted_score": 0.886,
-  "status": "queued"
+  "status": "published",
+  "page_id": 24518
  },
  {
   "slug": "fill-in-missing-image-alt-text-on-your-website",
@@ -83,7 +85,8 @@
    "prompt_quality": 0.88
   },
   "weighted_score": 0.886,
-  "status": "queued"
+  "status": "published",
+  "page_id": 24519
  },
  {
   "slug": "get-a-weekly-broken-link-list-with-a-fix-for-each-one",
@@ -111,6 +114,7 @@
    "prompt_quality": 0.88
   },
   "weighted_score": 0.886,
-  "status": "queued"
+  "status": "published",
+  "page_id": 24520
  }
 ]
