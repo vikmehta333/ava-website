@@ -24,7 +24,8 @@
    "safety": 0.95,
    "prompt_quality": 0.9
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24528
  },
  {
   "slug": "weekly-search-console-pages-losing-clicks-with-a-first-look-at-why",
@@ -51,7 +52,8 @@
    "safety": 0.95,
    "prompt_quality": 0.9
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24529
  },
  {
   "slug": "competitor-review-complaints-into-a-weekly-what-we-do-better-list",
@@ -78,6 +80,7 @@
    "safety": 0.9,
    "prompt_quality": 0.9
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24530
  }
 ]

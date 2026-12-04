@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-11-08",
  "hub_page_id": 24305,
- "count": 114,
+ "count": 117,
  "items": [
   {
    "id": 24352,
@@ -996,7 +996,31 @@
    "page_id": 24517,
    "published_at": "2026-12-01T09:00:49",
    "source_name": "n8n lead-filtering templates (search results)"
+  },
+  {
+   "slug": "competitor-review-complaints-into-a-weekly-what-we-do-better-list",
+   "title": "Learn what customers complain about at nearby competitors, and where you can quietly do better",
+   "category": "marketing",
+   "page_id": 24530,
+   "published_at": "2026-12-04T09:00:32",
+   "source_name": "n8n competitor Google Maps review complaint-theme digest template, via search results"
+  },
+  {
+   "slug": "weekly-local-map-ranking-and-review-count-gap-versus-rivals",
+   "title": "See where you rank on the map each week, and how many reviews you are behind",
+   "category": "seo",
+   "page_id": 24528,
+   "published_at": "2026-12-04T09:00:29",
+   "source_name": "n8n weekly Google local pack competitor tracker template, via search results"
+  },
+  {
+   "slug": "weekly-search-console-pages-losing-clicks-with-a-first-look-at-why",
+   "title": "Get a Monday list of the pages on your site that quietly lost clicks",
+   "category": "seo",
+   "page_id": 24529,
+   "published_at": "2026-12-04T09:00:31",
+   "source_name": "n8n Search Console performance-drop and ranking-opportunity templates, via search results"
   }
  ],
- "refreshed_from_live_at": "2026-12-03T06:00:07"
+ "refreshed_from_live_at": "2026-12-04T06:42:46"
 }
