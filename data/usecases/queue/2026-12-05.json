@@ -24,7 +24,8 @@
    "safety": 0.95,
    "prompt_quality": 0.9
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24532
  },
  {
   "slug": "voice-memo-to-one-page-checklist-and-written-procedure",
@@ -51,7 +52,8 @@
    "safety": 0.95,
    "prompt_quality": 0.9
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24533
  },
  {
   "slug": "end-of-day-owner-wrap-up-from-your-job-log",
@@ -78,6 +80,7 @@
    "safety": 0.95,
    "prompt_quality": 0.9
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24534
  }
 ]

@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-11-08",
  "hub_page_id": 24305,
- "count": 117,
+ "count": 120,
  "items": [
   {
    "id": 24352,
@@ -1020,7 +1020,31 @@
    "page_id": 24529,
    "published_at": "2026-12-04T09:00:31",
    "source_name": "n8n Search Console performance-drop and ranking-opportunity templates, via search results"
+  },
+  {
+   "slug": "end-of-day-owner-wrap-up-from-your-job-log",
+   "title": "Get a five-line end-of-day wrap-up from your job log before you leave for the night",
+   "category": "ops",
+   "page_id": 24534,
+   "published_at": "2026-12-05T09:00:22",
+   "source_name": "n8n end-of-day report templates (Google Sheets, AI summary, Gmail), via search results"
+  },
+  {
+   "slug": "failed-card-payment-notes-by-decline-reason-with-owner-review",
+   "title": "Recover failed card payments on memberships and recurring plans with the right note for each reason",
+   "category": "ops",
+   "page_id": 24532,
+   "published_at": "2026-12-05T09:00:09",
+   "source_name": "n8n failed-payment recovery by decline reason templates, via search results"
+  },
+  {
+   "slug": "voice-memo-to-one-page-checklist-and-written-procedure",
+   "title": "Turn a voice memo of how you do a job into a one-page checklist your team can follow",
+   "category": "ops",
+   "page_id": 24533,
+   "published_at": "2026-12-05T09:00:21",
+   "source_name": "Voice-note SOP generator and n8n voice-memo workflow ideas, via search results"
   }
  ],
- "refreshed_from_live_at": "2026-12-04T06:42:46"
+ "refreshed_from_live_at": "2026-12-05T06:00:08"
 }
