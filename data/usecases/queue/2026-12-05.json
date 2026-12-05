@@ -1,0 +1,83 @@
+[
+ {
+  "slug": "failed-card-payment-notes-by-decline-reason-with-owner-review",
+  "category": "ops",
+  "title": "Recover failed card payments on memberships and recurring plans with the right note for each reason",
+  "one_liner": "When a recurring card charge fails, a small flow sorts the failure into expired card, not enough funds or other, and drafts a short, kind note for each. You read it, then it goes out.",
+  "steps": [
+   "Point your payment processor's failed-charge alert (for example Stripe's payment-failed event) at an n8n or Make scenario.",
+   "The scenario writes one row to a Google Sheet: customer first name, plan, amount, the processor's decline code, and how many times this charge has failed.",
+   "An AI step sorts the decline code into expired card, insufficient funds, or other, and drafts a short note with your payment-update link for that case.",
+   "The draft lands in your Gmail drafts and you get a ping. You read it, send it, and mark the row when the customer pays."
+  ],
+  "guardrail": "Nothing is sent without you reading it, the AI never mentions the decline reason beyond what the customer already knows, and after the second failed attempt the row goes to you for a phone call instead of another message.",
+  "tools": "Stripe or your payment processor, n8n or Make, Google Sheets, Gmail, an AI model (Claude or ChatGPT)",
+  "prompt": "You draft a short, courteous note for a small business whose customer's recurring card payment did not go through. Use only the details below. Do not invent amounts, dates or policies.\n\nBusiness name: [business name]\nCustomer first name: [first name]\nPlan or service: [plan name]\nAmount: [amount]\nDecline category from my system: [expired card | insufficient funds | other]\nNumber of failed attempts so far: [1, 2 or more]\nLink where they can update their card: [payment-update link]\nMy name and phone: [owner name, phone]\n\nRules:\n- If attempts is 2 or more, do not write a note. Return exactly: CALL_OWNER: [one sentence on why a personal call is better].\n- Otherwise write 3 to 4 sentences. For 'expired card', say the card on file seems to have expired. For 'insufficient funds' or 'other', say only that the payment did not go through, with no guess at the cause and no wording that could embarrass them.\n- Include the update link once. No threats, no late-fee or cancellation warnings unless I supplied that wording here: [optional policy line].\n- Plain words, warm tone, sign off with my name.\nReturn: SUBJECT: ... then BODY: ...",
+  "source_name": "n8n failed-payment recovery by decline reason templates, via search results",
+  "source_url": "https://n8n.io/workflows/21474-recover-failed-stripe-payments-by-decline-reason-with-gmail-and-crm/",
+  "verification_note": "Mentally ran with an expired-card case (attempt 1): output is a 3-4 sentence note naming the expired card and the link once; with attempt 2 it returns CALL_OWNER only; with 'other' it avoids guessing a cause and adds no penalty wording because no policy line was supplied.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.9,
+   "safety": 0.95,
+   "prompt_quality": 0.9
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "voice-memo-to-one-page-checklist-and-written-procedure",
+  "category": "ops",
+  "title": "Turn a voice memo of how you do a job into a one-page checklist your team can follow",
+  "one_liner": "Talk through a task once, such as opening the shop or prepping a service van, and get back a printable checklist plus a fuller written procedure with the gaps flagged for you to fill.",
+  "steps": [
+   "Record a two to five minute voice memo on your phone walking through the task the way you'd explain it to a new hire.",
+   "Drop the memo in a Google Drive folder; an n8n or Make scenario transcribes it with a speech-to-text step.",
+   "An AI step writes a one-page checkbox checklist and a short procedure, and lists any step where you were vague or skipped something.",
+   "The draft is saved as a Google Doc in a Drafts folder. You fix the flagged gaps, then move it to your team folder."
+  ],
+  "guardrail": "The AI only restructures what you said and lists questions about what's missing; you review and approve every procedure before anyone is told to follow it, and safety or legal steps are only ever ones you stated.",
+  "tools": "Phone voice recorder, Google Drive, n8n or Make, a speech-to-text service, Google Docs, an AI model (Claude or ChatGPT)",
+  "prompt": "You turn a spoken description of a work task into a clear checklist for a small business team. Use only what the transcript says. Do not add steps, safety rules, tools or timings that were not mentioned.\n\nTask name: [task name]\nWho will use this: [role, for example new technician]\nTranscript: [paste transcript]\n\nReturn exactly these sections:\nCHECKLIST: 6 to 12 short checkbox lines, each starting with a verb, in the order spoken\nPROCEDURE: the same steps as numbered sentences, with any 'if X then Y' rules the speaker stated\nGAPS: up to 5 questions for the owner about anything vague, out of order, or missing (for example 'You said check the stock, but not which items')\nSTOPS: any point where the speaker said to ask the owner or stop work; if none, write 'none stated'",
+  "source_name": "Voice-note SOP generator and n8n voice-memo workflow ideas, via search results",
+  "source_url": "https://www.getmaintainx.com/blog/how-to-create-maintenance-sops-with-ai-and-voice-notes",
+  "verification_note": "Mentally ran with a rambling 3-minute opening-the-shop transcript: output keeps spoken order, produces a checklist with verb-first lines, lists gaps like an unnamed alarm code step as a question rather than inventing it, and writes 'none stated' for STOPS when none were said.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.85,
+   "specific": 0.85,
+   "original": 0.9,
+   "safety": 0.95,
+   "prompt_quality": 0.9
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "end-of-day-owner-wrap-up-from-your-job-log",
+  "category": "ops",
+  "title": "Get a five-line end-of-day wrap-up from your job log before you leave for the night",
+  "one_liner": "Each evening a small flow reads today's rows from your job log and emails you a short wrap-up: what got done, what slipped, and who needs a call tomorrow.",
+  "steps": [
+   "Keep a simple Google Sheet job log where your crew or front desk adds one row per job: customer first name, job, status, a short note, and a follow-up-needed column.",
+   "At 5:30 pm an n8n or Make scenario pulls today's rows and sends them to an AI model.",
+   "The model writes a wrap-up with counts straight from the rows, a list of anything not finished with the stated reason, and the follow-ups flagged for tomorrow.",
+   "The wrap-up arrives by email; you add or change anything before you plan the next day."
+  ],
+  "guardrail": "The AI only counts and restates what is in the rows, never guesses why a job slipped, and sends the wrap-up to you alone, not to customers or the crew.",
+  "tools": "Google Sheets, n8n or Make, Gmail, an AI model (Claude or ChatGPT)",
+  "prompt": "You write a brief end-of-day wrap-up for the owner of a small local business. Use only the rows below. Do not guess at causes, add jobs, or invent numbers.\n\nBusiness: [business name]\nDate: [today's date]\nToday's rows (customer first name | job | status | note | follow-up needed yes/no): [rows]\n\nReturn exactly:\nDONE: number of rows with status 'complete', then a one-line list of those jobs\nNOT FINISHED: each row with any other status, with the note text as written; if a note is blank, write 'no reason logged'\nCALL TOMORROW: every row where follow-up needed is 'yes', with its note\nQUESTIONS: up to 2 things in the rows that look inconsistent (for example, a complete job with a note that says waiting on parts); if none, write 'none'\nKeep it under 120 words in plain language. If there are no rows, return only: NO JOBS LOGGED TODAY.",
+  "source_name": "n8n end-of-day report templates (Google Sheets, AI summary, Gmail), via search results",
+  "source_url": "https://n8n.io/workflows/9463-generate-ai-powered-end-of-day-reports-from-clickup-and-gohighlevel-to-multi-channel/",
+  "verification_note": "Mentally ran with 6 rows (4 complete, 1 waiting on parts, 1 blank-note reschedule): output counts 4 done, shows 'no reason logged' for the blank note, lists the follow-up rows, and flags the complete-but-waiting-on-parts row as a question; empty input returns the single no-jobs line.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.9,
+   "specific": 0.8,
+   "original": 0.85,
+   "safety": 0.95,
+   "prompt_quality": 0.9
+  },
+  "status": "queued"
+ }
+]
