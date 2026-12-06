@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-11-08",
  "hub_page_id": 24305,
- "count": 120,
+ "count": 123,
  "items": [
   {
    "id": 24352,
@@ -1044,7 +1044,31 @@
    "page_id": 24533,
    "published_at": "2026-12-05T09:00:21",
    "source_name": "Voice-note SOP generator and n8n voice-memo workflow ideas, via search results"
+  },
+  {
+   "slug": "event-inquiry-to-availability-check-and-draft-reply",
+   "title": "Answer every event or private-party inquiry with the date checked and a draft reply ready",
+   "category": "lead",
+   "page_id": 24536,
+   "published_at": "2026-12-06T09:00:39",
+   "source_name": "Zapier venue/event inquiry reply templates, via search results"
+  },
+  {
+   "slug": "tenant-maintenance-request-to-triage-note-with-emergency-escalation",
+   "title": "Turn every tenant repair message into a triaged work order, with emergencies sent to you first",
+   "category": "ops",
+   "page_id": 24537,
+   "published_at": "2026-12-06T09:00:40",
+   "source_name": "Property-management maintenance triage prompts (Buildium, FindSkill, Zapier), via search results"
+  },
+  {
+   "slug": "tour-or-trial-visit-follow-up-draft-using-what-the-family-said",
+   "title": "Follow up after every tour or trial visit using what the family actually told you",
+   "category": "sales",
+   "page_id": 24538,
+   "published_at": "2026-12-06T09:00:41",
+   "source_name": "Zapier parent-inquiry reply drafts and childcare tour follow-up guidance, via search results"
   }
  ],
- "refreshed_from_live_at": "2026-12-05T06:00:08"
+ "refreshed_from_live_at": "2026-12-06T06:29:48"
 }

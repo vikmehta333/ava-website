@@ -1,86 +1,89 @@
 [
-  {
-    "slug": "event-inquiry-to-availability-check-and-draft-reply",
-    "category": "lead",
-    "title": "Answer every event or private-party inquiry with the date checked and a draft reply ready",
-    "one_liner": "When someone asks about a party, catering job or private booking, a small flow pulls out the date, headcount and event type, checks your calendar, and drafts a reply that asks only for what's missing. You read it, then it goes out.",
-    "steps": [
-      "Send your inquiry form, email address or Facebook Messenger inbox into a Zapier or Make scenario.",
-      "An AI step pulls out event date, event type, headcount, budget if given, and contact details, and marks anything it could not find as MISSING.",
-      "The scenario looks up that date on your Google Calendar and adds a plain 'date open', 'date held' or 'date unclear' line next to the inquiry row in a Google Sheet.",
-      "An AI step drafts a short reply that confirms what the customer told you, states the availability line as given, and asks for only the missing items. It lands in Gmail drafts.",
-      "You edit and send the reply, and mark the row booked, declined or waiting."
-    ],
-    "guardrail": "Nothing is sent without you reading it, the AI never quotes a price, holds a date or promises availability beyond the calendar line, and any inquiry that mentions allergies, alcohol, minors or a budget under your minimum is flagged for you to handle personally.",
-    "tools": "Your inquiry form or Messenger, Zapier or Make, Google Calendar, Google Sheets, Gmail, an AI model (Claude or ChatGPT)",
-    "prompt": "You help a small venue, caterer or party business answer an event inquiry. Use only the details below. Do not invent prices, packages, dates or policies.\n\nBusiness name: [business name]\nInquiry message (paste exactly): [customer message]\nCalendar result for the requested date: [date open | date held | date unclear | no date given]\nThings we need before we can quote: [for example event date, headcount, start and end time, indoor or outdoor, food needs]\nMy name and phone: [owner name, phone]\n\nTasks:\n1. Extract: event date, event type, headcount, budget (if stated), contact name, contact method. Write MISSING for anything not stated.\n2. Flag for the owner (one line each) if the message mentions allergies, alcohol, children, a rush date within [number] days, or a budget below [minimum budget].\n3. Draft a reply of 4 to 6 sentences: thank them by first name, restate the event in your own words, state the calendar result exactly as given without promising anything, and ask only for the MISSING items from the needs list. Give no price. Offer a call at [phone] as an option.\nReturn: EXTRACTED: (list), FLAGS: (list or 'none'), SUBJECT: ..., BODY: ...",
-    "source_name": "Zapier venue/event inquiry reply templates, via search results",
-    "source_url": "https://zapier.com/automations/business-owners/hospitality-operations/reservation-management/reply-to-venue-booking-messages-and-log-inquiries",
-    "verification_note": "Mentally ran with a 40-guest birthday inquiry, date open, headcount stated and start time missing: extraction lists headcount and MISSING for time, reply restates the event, says the date shows as open without holding it, asks only for start time, gives no price; a mention of a nut allergy adds a flag line.",
-    "scores": {
-      "icp": 0.9,
-      "buildable": 0.9,
-      "specific": 0.85,
-      "original": 0.9,
-      "safety": 0.95,
-      "prompt_quality": 0.9
-    },
-    "status": "queued"
+ {
+  "slug": "event-inquiry-to-availability-check-and-draft-reply",
+  "category": "lead",
+  "title": "Answer every event or private-party inquiry with the date checked and a draft reply ready",
+  "one_liner": "When someone asks about a party, catering job or private booking, a small flow pulls out the date, headcount and event type, checks your calendar, and drafts a reply that asks only for what's missing. You read it, then it goes out.",
+  "steps": [
+   "Send your inquiry form, email address or Facebook Messenger inbox into a Zapier or Make scenario.",
+   "An AI step pulls out event date, event type, headcount, budget if given, and contact details, and marks anything it could not find as MISSING.",
+   "The scenario looks up that date on your Google Calendar and adds a plain 'date open', 'date held' or 'date unclear' line next to the inquiry row in a Google Sheet.",
+   "An AI step drafts a short reply that confirms what the customer told you, states the availability line as given, and asks for only the missing items. It lands in Gmail drafts.",
+   "You edit and send the reply, and mark the row booked, declined or waiting."
+  ],
+  "guardrail": "Nothing is sent without you reading it, the AI never quotes a price, holds a date or promises availability beyond the calendar line, and any inquiry that mentions allergies, alcohol, minors or a budget under your minimum is flagged for you to handle personally.",
+  "tools": "Your inquiry form or Messenger, Zapier or Make, Google Calendar, Google Sheets, Gmail, an AI model (Claude or ChatGPT)",
+  "prompt": "You help a small venue, caterer or party business answer an event inquiry. Use only the details below. Do not invent prices, packages, dates or policies.\n\nBusiness name: [business name]\nInquiry message (paste exactly): [customer message]\nCalendar result for the requested date: [date open | date held | date unclear | no date given]\nThings we need before we can quote: [for example event date, headcount, start and end time, indoor or outdoor, food needs]\nMy name and phone: [owner name, phone]\n\nTasks:\n1. Extract: event date, event type, headcount, budget (if stated), contact name, contact method. Write MISSING for anything not stated.\n2. Flag for the owner (one line each) if the message mentions allergies, alcohol, children, a rush date within [number] days, or a budget below [minimum budget].\n3. Draft a reply of 4 to 6 sentences: thank them by first name, restate the event in your own words, state the calendar result exactly as given without promising anything, and ask only for the MISSING items from the needs list. Give no price. Offer a call at [phone] as an option.\nReturn: EXTRACTED: (list), FLAGS: (list or 'none'), SUBJECT: ..., BODY: ...",
+  "source_name": "Zapier venue/event inquiry reply templates, via search results",
+  "source_url": "https://zapier.com/automations/business-owners/hospitality-operations/reservation-management/reply-to-venue-booking-messages-and-log-inquiries",
+  "verification_note": "Mentally ran with a 40-guest birthday inquiry, date open, headcount stated and start time missing: extraction lists headcount and MISSING for time, reply restates the event, says the date shows as open without holding it, asks only for start time, gives no price; a mention of a nut allergy adds a flag line.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.9,
+   "safety": 0.95,
+   "prompt_quality": 0.9
   },
-  {
-    "slug": "tenant-maintenance-request-to-triage-note-with-emergency-escalation",
-    "category": "ops",
-    "title": "Turn every tenant repair message into a triaged work order, with emergencies sent to you first",
-    "one_liner": "When a tenant texts or emails about a repair, a small flow files it as a one-line work order with a category and urgency, sends an acknowledgment draft, and pushes anything that sounds like gas, flooding or no heat straight to your phone.",
-    "steps": [
-      "Route your maintenance email address or request form into an n8n or Make scenario.",
-      "A keyword check runs first: words like gas smell, sparks, flooding, burst pipe, carbon monoxide or no heat in winter skip the queue and text you immediately.",
-      "An AI step writes a one-line summary, a category (plumbing, electrical, appliance, heating and cooling, other), an urgency (emergency, soon, routine) and up to three questions to ask the tenant, then adds a row to a Google Sheet.",
-      "A draft acknowledgment to the tenant lands in Gmail drafts. For emergencies it gives your emergency number and says to call 911 for immediate danger.",
-      "You assign a vendor yourself and mark the row scheduled and done."
-    ],
-    "guardrail": "The AI never diagnoses a problem, never tells a tenant a repair is safe to wait, and never contacts a vendor; urgency is a suggestion you can overrule, and the keyword emergency check always comes first.",
-    "tools": "Email or a request form, n8n or Make, Google Sheets, an SMS or push alert, Gmail, an AI model (Claude or ChatGPT)",
-    "prompt": "You help a small landlord or property manager organize a repair request. Use only the message below. Do not diagnose causes, promise repair times, or name vendors.\n\nProperty or unit: [address or unit]\nTenant first name: [first name]\nTenant message (paste exactly): [message]\nOur emergency phone number: [phone]\nOur normal repair response window: [for example one business day]\n\nTasks:\n1. Write a one-line summary of the problem in plain words.\n2. Category: plumbing, electrical, appliance, heating and cooling, or other.\n3. Urgency: EMERGENCY if the message mentions gas smell, sparks or burning smell, active flooding, burst pipe, carbon monoxide alarm, no heat in freezing weather, or anyone unsafe. SOON if it affects daily use of the home. ROUTINE otherwise. If unsure between two levels, choose the more urgent.\n4. List up to three short questions that would help a vendor (photos, location in the home, when it started).\n5. Draft a reply of 3 to 4 sentences. If EMERGENCY, give the emergency phone number first and say to call 911 if anyone is in immediate danger. Otherwise acknowledge the request and state the normal response window. Never guess a cause or say it is safe to wait.\nReturn: SUMMARY, CATEGORY, URGENCY, QUESTIONS, DRAFT REPLY.",
-    "source_name": "Property-management maintenance triage prompts (Buildium, FindSkill, Zapier), via search results",
-    "source_url": "https://zapier.com/automation/use-case/using-ai-process-and-prioritize-tenant-maintenance-requests",
-    "verification_note": "Mentally ran with 'kitchen sink is dripping a little' (SOON or ROUTINE, asks where the drip is and when it started, acknowledges with the response window) and with 'I smell gas near the stove' (EMERGENCY, reply opens with the emergency number and 911 line, no cause guessed).",
-    "scores": {
-      "icp": 0.9,
-      "buildable": 0.9,
-      "specific": 0.85,
-      "original": 0.9,
-      "safety": 0.95,
-      "prompt_quality": 0.9
-    },
-    "status": "queued"
+  "status": "published",
+  "page_id": 24536
+ },
+ {
+  "slug": "tenant-maintenance-request-to-triage-note-with-emergency-escalation",
+  "category": "ops",
+  "title": "Turn every tenant repair message into a triaged work order, with emergencies sent to you first",
+  "one_liner": "When a tenant texts or emails about a repair, a small flow files it as a one-line work order with a category and urgency, sends an acknowledgment draft, and pushes anything that sounds like gas, flooding or no heat straight to your phone.",
+  "steps": [
+   "Route your maintenance email address or request form into an n8n or Make scenario.",
+   "A keyword check runs first: words like gas smell, sparks, flooding, burst pipe, carbon monoxide or no heat in winter skip the queue and text you immediately.",
+   "An AI step writes a one-line summary, a category (plumbing, electrical, appliance, heating and cooling, other), an urgency (emergency, soon, routine) and up to three questions to ask the tenant, then adds a row to a Google Sheet.",
+   "A draft acknowledgment to the tenant lands in Gmail drafts. For emergencies it gives your emergency number and says to call 911 for immediate danger.",
+   "You assign a vendor yourself and mark the row scheduled and done."
+  ],
+  "guardrail": "The AI never diagnoses a problem, never tells a tenant a repair is safe to wait, and never contacts a vendor; urgency is a suggestion you can overrule, and the keyword emergency check always comes first.",
+  "tools": "Email or a request form, n8n or Make, Google Sheets, an SMS or push alert, Gmail, an AI model (Claude or ChatGPT)",
+  "prompt": "You help a small landlord or property manager organize a repair request. Use only the message below. Do not diagnose causes, promise repair times, or name vendors.\n\nProperty or unit: [address or unit]\nTenant first name: [first name]\nTenant message (paste exactly): [message]\nOur emergency phone number: [phone]\nOur normal repair response window: [for example one business day]\n\nTasks:\n1. Write a one-line summary of the problem in plain words.\n2. Category: plumbing, electrical, appliance, heating and cooling, or other.\n3. Urgency: EMERGENCY if the message mentions gas smell, sparks or burning smell, active flooding, burst pipe, carbon monoxide alarm, no heat in freezing weather, or anyone unsafe. SOON if it affects daily use of the home. ROUTINE otherwise. If unsure between two levels, choose the more urgent.\n4. List up to three short questions that would help a vendor (photos, location in the home, when it started).\n5. Draft a reply of 3 to 4 sentences. If EMERGENCY, give the emergency phone number first and say to call 911 if anyone is in immediate danger. Otherwise acknowledge the request and state the normal response window. Never guess a cause or say it is safe to wait.\nReturn: SUMMARY, CATEGORY, URGENCY, QUESTIONS, DRAFT REPLY.",
+  "source_name": "Property-management maintenance triage prompts (Buildium, FindSkill, Zapier), via search results",
+  "source_url": "https://zapier.com/automation/use-case/using-ai-process-and-prioritize-tenant-maintenance-requests",
+  "verification_note": "Mentally ran with 'kitchen sink is dripping a little' (SOON or ROUTINE, asks where the drip is and when it started, acknowledges with the response window) and with 'I smell gas near the stove' (EMERGENCY, reply opens with the emergency number and 911 line, no cause guessed).",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.9,
+   "safety": 0.95,
+   "prompt_quality": 0.9
   },
-  {
-    "slug": "tour-or-trial-visit-follow-up-draft-using-what-the-family-said",
-    "category": "sales",
-    "title": "Follow up after every tour or trial visit using what the family actually told you",
-    "one_liner": "After a tour, trial class or first lesson, you jot two lines on what the family cared about. A small flow turns those notes into a short follow-up draft the next morning, so no prospect is left waiting or hit with a generic email.",
-    "steps": [
-      "Add a short after-visit form (phone-friendly) with fields for family or customer name, what they cared about most, one concern they raised, and the next step you agreed.",
-      "Zapier or Make saves each submission to a Google Sheet and, the next morning, sends the row to an AI step.",
-      "The AI drafts a 4 to 5 sentence follow-up that mentions their priority, answers the concern only with facts you gave it, and repeats the agreed next step with your booking link.",
-      "The draft lands in Gmail drafts for you to edit and send.",
-      "If the row still shows no reply after 5 days, a reminder goes to you, not the customer, to make a personal call."
-    ],
-    "guardrail": "You read and send every message, the AI never invents fees, availability or policies, never promises an outcome such as a spot or a result, and the second touch is a phone call from you rather than another automated email.",
-    "tools": "Google Forms or Typeform, Zapier or Make, Google Sheets, Gmail, an AI model (Claude or ChatGPT)",
-    "prompt": "You write a short follow-up for a small local business after a prospective customer's visit (a tour, trial class or first lesson). Use only the details below. Do not invent prices, availability, policies or results.\n\nBusiness name: [business name]\nContact first name: [first name]\nWhat they cared about most: [priority]\nConcern they raised: [concern]\nFacts I can share that address the concern: [verified facts, or 'none']\nAgreed next step: [next step and date]\nBooking or contact link: [link]\nMy name: [owner name]\n\nRules:\n- 4 to 5 sentences, warm and plain, no pressure, no exclamation marks.\n- Thank them for visiting and mention their priority naturally.\n- If facts are given, answer the concern using only those facts. If 'none', say you will get back to them on that point and add a line 'OWNER: answer this concern before sending'.\n- Restate the next step and include the link once.\n- Never promise a spot, discount or result.\nReturn: SUBJECT: ... then BODY: ...",
-    "source_name": "Zapier parent-inquiry reply drafts and childcare tour follow-up guidance, via search results",
-    "source_url": "https://zapier.com/templates/details/create-personalized-reply-drafts-and-log-parent-inquiries",
-    "verification_note": "Mentally ran with a preschool tour (priority: outdoor play, concern: waitlist length, facts: none): output thanks the family, mentions outdoor play, promises a reply on the waitlist, adds the OWNER line, restates the Thursday call with the link, and promises no spot.",
-    "scores": {
-      "icp": 0.9,
-      "buildable": 0.9,
-      "specific": 0.85,
-      "original": 0.9,
-      "safety": 0.95,
-      "prompt_quality": 0.9
-    },
-    "status": "queued"
-  }
+  "status": "published",
+  "page_id": 24537
+ },
+ {
+  "slug": "tour-or-trial-visit-follow-up-draft-using-what-the-family-said",
+  "category": "sales",
+  "title": "Follow up after every tour or trial visit using what the family actually told you",
+  "one_liner": "After a tour, trial class or first lesson, you jot two lines on what the family cared about. A small flow turns those notes into a short follow-up draft the next morning, so no prospect is left waiting or hit with a generic email.",
+  "steps": [
+   "Add a short after-visit form (phone-friendly) with fields for family or customer name, what they cared about most, one concern they raised, and the next step you agreed.",
+   "Zapier or Make saves each submission to a Google Sheet and, the next morning, sends the row to an AI step.",
+   "The AI drafts a 4 to 5 sentence follow-up that mentions their priority, answers the concern only with facts you gave it, and repeats the agreed next step with your booking link.",
+   "The draft lands in Gmail drafts for you to edit and send.",
+   "If the row still shows no reply after 5 days, a reminder goes to you, not the customer, to make a personal call."
+  ],
+  "guardrail": "You read and send every message, the AI never invents fees, availability or policies, never promises an outcome such as a spot or a result, and the second touch is a phone call from you rather than another automated email.",
+  "tools": "Google Forms or Typeform, Zapier or Make, Google Sheets, Gmail, an AI model (Claude or ChatGPT)",
+  "prompt": "You write a short follow-up for a small local business after a prospective customer's visit (a tour, trial class or first lesson). Use only the details below. Do not invent prices, availability, policies or results.\n\nBusiness name: [business name]\nContact first name: [first name]\nWhat they cared about most: [priority]\nConcern they raised: [concern]\nFacts I can share that address the concern: [verified facts, or 'none']\nAgreed next step: [next step and date]\nBooking or contact link: [link]\nMy name: [owner name]\n\nRules:\n- 4 to 5 sentences, warm and plain, no pressure, no exclamation marks.\n- Thank them for visiting and mention their priority naturally.\n- If facts are given, answer the concern using only those facts. If 'none', say you will get back to them on that point and add a line 'OWNER: answer this concern before sending'.\n- Restate the next step and include the link once.\n- Never promise a spot, discount or result.\nReturn: SUBJECT: ... then BODY: ...",
+  "source_name": "Zapier parent-inquiry reply drafts and childcare tour follow-up guidance, via search results",
+  "source_url": "https://zapier.com/templates/details/create-personalized-reply-drafts-and-log-parent-inquiries",
+  "verification_note": "Mentally ran with a preschool tour (priority: outdoor play, concern: waitlist length, facts: none): output thanks the family, mentions outdoor play, promises a reply on the waitlist, adds the OWNER line, restates the Thursday call with the link, and promises no spot.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.9,
+   "safety": 0.95,
+   "prompt_quality": 0.9
+  },
+  "status": "published",
+  "page_id": 24538
+ }
 ]
