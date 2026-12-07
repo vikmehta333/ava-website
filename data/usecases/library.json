@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-11-08",
  "hub_page_id": 24305,
- "count": 123,
+ "count": 126,
  "items": [
   {
    "id": 24352,
@@ -1068,7 +1068,31 @@
    "page_id": 24538,
    "published_at": "2026-12-06T09:00:41",
    "source_name": "Zapier parent-inquiry reply drafts and childcare tour follow-up guidance, via search results"
+  },
+  {
+   "slug": "ask-your-job-sheet-a-plain-english-question",
+   "title": "Ask your job or lead sheet a plain-English question and get the rows behind the answer",
+   "category": "ops",
+   "page_id": 24540,
+   "published_at": "2026-12-07T09:01:06",
+   "source_name": "n8n 'Analyze business data from Google Sheets with an OpenAI chatbot' template"
+  },
+  {
+   "slug": "good-better-best-repair-options-from-tech-findings",
+   "title": "Turn a technician's findings into a clear good, better, best options message",
+   "category": "sales",
+   "page_id": 24542,
+   "published_at": "2026-12-07T09:01:09",
+   "source_name": "Housecall Pro and ServiceTitan estimate follow-up prompt guides, via search results"
+  },
+  {
+   "slug": "manufacturer-warranty-claim-packet-from-job-notes",
+   "title": "Pull a manufacturer warranty claim together from the job notes instead of from memory",
+   "category": "ops",
+   "page_id": 24541,
+   "published_at": "2026-12-07T09:01:07",
+   "source_name": "HVAC technician prompt collections (warranty claims, service reports), via search results"
   }
  ],
- "refreshed_from_live_at": "2026-12-06T06:29:48"
+ "refreshed_from_live_at": "2026-12-07T06:29:02"
 }

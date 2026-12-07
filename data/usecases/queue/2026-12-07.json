@@ -24,7 +24,8 @@
    "safety": 0.95,
    "prompt_quality": 0.9
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24540
  },
  {
   "slug": "manufacturer-warranty-claim-packet-from-job-notes",
@@ -52,7 +53,8 @@
    "safety": 0.95,
    "prompt_quality": 0.9
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24541
  },
  {
   "slug": "good-better-best-repair-options-from-tech-findings",
@@ -80,6 +82,7 @@
    "safety": 0.95,
    "prompt_quality": 0.9
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24542
  }
 ]
