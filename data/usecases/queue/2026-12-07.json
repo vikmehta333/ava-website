@@ -1,0 +1,85 @@
+[
+ {
+  "slug": "ask-your-job-sheet-a-plain-english-question",
+  "category": "ops",
+  "title": "Ask your job or lead sheet a plain-English question and get the rows behind the answer",
+  "one_liner": "Instead of building pivot tables, you type a question like 'which jobs from March are still unpaid?' and get a short answer with the exact rows it came from, so you can check it in ten seconds.",
+  "steps": [
+   "Keep your jobs, leads or invoices in one Google Sheet with a header row and one row per job.",
+   "Connect the sheet to an n8n or Make chat step that loads the rows when you ask a question.",
+   "An AI step answers only from those rows, lists the row numbers it used, and says plainly when the sheet cannot answer.",
+   "You glance at the cited rows to confirm, then decide what to do next."
+  ],
+  "guardrail": "The AI can only read the sheet, never edit it or send anything, and every answer shows the rows it used so you check the numbers before acting on them.",
+  "tools": "Google Sheets, n8n or Make, an AI model (Claude or ChatGPT), a simple chat or Slack message trigger",
+  "prompt": "You answer questions for the owner of [business name] using only the spreadsheet rows below. Do not guess, estimate or use outside knowledge.\n\nColumns: [column names, e.g. Job #, Customer, Service, Date, Status, Amount, Paid?]\nRows (CSV): [paste rows]\nQuestion: [owner question]\n\nRules:\n1. Answer in 1 to 4 sentences, plain English.\n2. After the answer, list 'Rows used:' with the Job # or row number of every row you relied on.\n3. If the question needs data that is not in the columns, say 'The sheet does not have that' and name the missing column.\n4. If you did arithmetic, show it in one line.\n5. Never suggest contacting customers; just report what the rows show.",
+  "source_name": "n8n 'Analyze business data from Google Sheets with an OpenAI chatbot' template",
+  "source_url": "https://n8n.io/workflows/15424-analyze-business-data-from-google-sheets-with-an-openai-chatbot/",
+  "verification_note": "Mentally ran with 12 rows and the question 'which March jobs are unpaid?': it lists the two rows with Paid? = No, cites their Job #s and totals the amounts in one line; a question about profit margin with no cost column returns 'The sheet does not have that' naming a cost column.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.9,
+   "safety": 0.95,
+   "prompt_quality": 0.9
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "manufacturer-warranty-claim-packet-from-job-notes",
+  "category": "ops",
+  "title": "Pull a manufacturer warranty claim together from the job notes instead of from memory",
+  "one_liner": "When a tech replaces a failed part under warranty, a small flow gathers model, serial, install date and failure notes into a claim-ready summary and a list of what is still missing, so claims stop getting bounced for incomplete info.",
+  "steps": [
+   "Have the tech finish a short form or job note with model, serial number, failed part, symptoms and photos.",
+   "Send the note to a Zapier or Make scenario that logs it to a Google Sheet and adds the original install date from your job record.",
+   "An AI step writes a neutral claim summary and a MISSING list (serial photo, install date, test readings).",
+   "The draft lands in your office manager's Gmail drafts or task list with the photos linked.",
+   "The office manager checks it against the manufacturer's form and submits it."
+  ],
+  "guardrail": "The AI never submits a claim, never states that something is covered, and never fills in a serial number or date it was not given; the office manager checks everything against the manufacturer's rules before sending.",
+  "tools": "Tech job form or your field service app, Zapier or Make, Google Sheets, Google Drive, Gmail, an AI model (Claude or ChatGPT)",
+  "prompt": "You prepare a warranty claim summary for a service company, [business name]. Use only the details below. Do not invent serial numbers, dates, readings or coverage.\n\nManufacturer: [manufacturer]\nEquipment model: [model]\nSerial number: [serial or MISSING]\nOriginal install date: [date or MISSING]\nFailed part: [part]\nTech notes (paste exactly): [notes]\nPhotos attached: [list or none]\nManufacturer usually requires: [e.g. serial photo, model plate photo, install date, readings]\n\nTasks:\n1. Write a claim summary of 4 to 6 plain sentences: equipment, failed part, symptoms, what the tech did.\n2. List MISSING items by comparing what we have against what the manufacturer requires.\n3. Add one line: 'Coverage is for the manufacturer to decide.'\nReturn: SUMMARY:, MISSING:, NOTE FOR OFFICE:.",
+  "source_name": "HVAC technician prompt collections (warranty claims, service reports), via search results",
+  "source_url": "https://dev.to/clawgear/35-chatgpt-prompts-for-hvac-technicians-claude-chatgpt-deepseek-4e0j",
+  "verification_note": "Mentally ran with a failed capacitor, serial known, install date MISSING: summary restates the notes without adding readings, MISSING lists install date and model-plate photo, and no coverage promise appears.",
+  "scores": {
+   "icp": 0.85,
+   "buildable": 0.85,
+   "specific": 0.9,
+   "original": 0.9,
+   "safety": 0.95,
+   "prompt_quality": 0.9
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "good-better-best-repair-options-from-tech-findings",
+  "category": "sales",
+  "title": "Turn a technician's findings into a clear good, better, best options message",
+  "one_liner": "After a diagnosis, the tech enters what they found and the price for each fix, and the customer gets a short plain-English message laying out two or three choices, with no jargon and no pressure.",
+  "steps": [
+   "The tech fills a short form after the visit: problem found, up to three fix options, and a price for each that you set.",
+   "Zapier or Make passes the form to an AI step that writes a customer message explaining each option in plain English.",
+   "The draft goes to the office or owner in Gmail drafts, with the tech's own notes beside it.",
+   "You read it, fix anything off, and send it by email or text.",
+   "The customer replies with a choice, and you book it."
+  ],
+  "guardrail": "The AI uses only the prices and options the tech entered, never recommends one over another or invents urgency, and a person reads every message before it goes out.",
+  "tools": "Tech form or field service app, Zapier or Make, Gmail or SMS, an AI model (Claude or ChatGPT)",
+  "prompt": "You write a customer message for [business name] after a service visit. Use only the facts below. Do not add prices, warranties, deadlines or safety claims that are not listed.\n\nCustomer first name: [name]\nProblem found (tech's words): [findings]\nOption 1: [description] at [price]\nOption 2: [description] at [price or none]\nOption 3: [description] at [price or none]\nSafety issue flagged by tech: [yes with detail | no]\nOwner name and phone: [name, phone]\n\nWrite a friendly message of under 180 words: explain the problem in one or two plain sentences, describe each option in a sentence with its price, state any safety issue exactly as the tech noted, do not push any option, and invite them to reply or call [phone]. Return SUBJECT: and BODY:.",
+  "source_name": "Housecall Pro and ServiceTitan estimate follow-up prompt guides, via search results",
+  "source_url": "https://www.servicetitan.com/blog/chatgpt-hvac",
+  "verification_note": "Mentally ran with a failing furnace igniter and two options: the message explains the problem simply, lists both options with the given prices, adds no urgency, and omits option 3; a flagged safety issue is repeated exactly as written.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.85,
+   "safety": 0.95,
+   "prompt_quality": 0.9
+  },
+  "status": "queued"
+ }
+]
