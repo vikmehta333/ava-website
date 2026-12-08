@@ -24,7 +24,8 @@
    "safety": 0.95,
    "prompt_quality": 0.9
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24544
  },
  {
   "slug": "price-increase-notice-drafts-by-customer-group",
@@ -51,7 +52,8 @@
    "safety": 0.95,
    "prompt_quality": 0.9
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24545
  },
  {
   "slug": "weekly-quoted-vs-actual-hours-check-on-finished-jobs",
@@ -78,6 +80,7 @@
    "safety": 0.95,
    "prompt_quality": 0.9
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24546
  }
 ]

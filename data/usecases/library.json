@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-11-08",
  "hub_page_id": 24305,
- "count": 126,
+ "count": 129,
  "items": [
   {
    "id": 24352,
@@ -1092,7 +1092,31 @@
    "page_id": 24541,
    "published_at": "2026-12-07T09:01:07",
    "source_name": "HVAC technician prompt collections (warranty claims, service reports), via search results"
+  },
+  {
+   "slug": "estimate-request-missing-photos-and-measurements-ask",
+   "title": "Ask for the missing photos and measurements the moment an estimate request comes in",
+   "category": "sales",
+   "page_id": 24544,
+   "published_at": "2026-12-08T09:00:11",
+   "source_name": "Layer3 Labs construction intake template and Zapier 'tailored photo requests' template (search results)"
+  },
+  {
+   "slug": "price-increase-notice-drafts-by-customer-group",
+   "title": "Price-increase notices drafted per customer group, with a notice-period check before you send",
+   "category": "cs",
+   "page_id": 24545,
+   "published_at": "2026-12-08T09:00:12",
+   "source_name": "The Prompt Index 'Price Increase Announcement' prompt and small-business price letter guides (search results)"
+  },
+  {
+   "slug": "weekly-quoted-vs-actual-hours-check-on-finished-jobs",
+   "title": "A weekly check of quoted hours against actual hours on finished jobs, with likely reasons",
+   "category": "ops",
+   "page_id": 24546,
+   "published_at": "2026-12-08T09:00:13",
+   "source_name": "Taskade 'compare quoted versus actual hours' recipe and Simpro job-cost variance article (search results)"
   }
  ],
- "refreshed_from_live_at": "2026-12-07T06:29:02"
+ "refreshed_from_live_at": "2026-12-08T06:00:45"
 }
