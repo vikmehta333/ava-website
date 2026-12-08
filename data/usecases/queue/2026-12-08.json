@@ -1,0 +1,83 @@
+[
+ {
+  "slug": "estimate-request-missing-photos-and-measurements-ask",
+  "category": "sales",
+  "title": "Ask for the missing photos and measurements the moment an estimate request comes in",
+  "one_liner": "When a quote request arrives without the photos or dimensions you need, a short, friendly reply asks for exactly those items, so your estimator is not guessing or making a wasted trip.",
+  "steps": [
+   "Send every quote request from your website form into one Google Sheet row, including the service type and any attached photo links.",
+   "An n8n or Zapier step checks the row against a short list of what you need for that service (for example photos of the area, rough size, access notes).",
+   "An AI step drafts a two- or three-sentence reply asking only for what is missing, and offers a quick phone call if photos are a hassle.",
+   "The draft lands in your Gmail drafts; you read it, send it, and a reminder date is added to the row if nothing comes back in two days."
+  ],
+  "guardrail": "Nothing is sent automatically: you approve each message, and anything urgent or high value is flagged for a personal call instead of a templated ask.",
+  "tools": "Website form, Google Sheets, n8n or Zapier, an AI model (Claude or ChatGPT), Gmail drafts",
+  "prompt": "You write short customer replies for [business name], a [type of business] in [town]. A new estimate request came in. Decide what is missing and ask only for that.\n\nService requested: [service type]\nCustomer first name: [first name]\nWhat they told us: [paste form text]\nPhotos received: [number, or 'none']\nWhat we need for this service: [e.g. 2-3 photos of the area, approximate size in feet, access notes]\n\nRules:\n1. Thank them by first name in one short sentence.\n2. List only the items from the 'need' list that are NOT already provided, as a simple bulleted list of at most 4 items.\n3. Say photos from a phone are fine, and offer a quick call at [phone] if that is easier.\n4. Do not mention prices, timelines or guarantees.\n5. If the request mentions an emergency, leak, safety issue or damage in progress, write only 'URGENT: call the customer today' instead of a reply.\n6. Under 90 words. Plain, friendly, no exclamation marks.",
+  "source_name": "Layer3 Labs construction intake template and Zapier 'tailored photo requests' template (search results)",
+  "source_url": "https://zapier.com/templates/details/send-tailored-photo-requests-to-customers-by-service-type",
+  "verification_note": "Mentally ran with a fence-repair request that has 1 photo and no length: output thanks by name, asks for 1-2 more photos and approximate length, offers a call, no price; an 'water is pouring through ceiling' input returns the URGENT line only.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.9,
+   "safety": 0.95,
+   "prompt_quality": 0.9
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "price-increase-notice-drafts-by-customer-group",
+  "category": "cs",
+  "title": "Price-increase notices drafted per customer group, with a notice-period check before you send",
+  "one_liner": "Give the AI your new prices, effective date and a few notes, and it drafts a calm, plain-English notice for each customer group, flagging anyone whose contract may need more notice than you are giving.",
+  "steps": [
+   "List your customers in a Google Sheet with a group column (for example monthly plan, one-time, commercial) and any contract notice period you know of.",
+   "Add one row for the change: old price, new price, effective date and the real reason in a sentence.",
+   "An AI step writes one short notice per group and compares the days between today and the effective date with each group's notice period.",
+   "Drafts and a 'check notice period' list go to you; you edit, approve, and send from your own email or text tool."
+  ],
+  "guardrail": "The AI never sends a notice or decides a price: you set the numbers and dates, and any customer with a contract or short notice window is held for your personal review.",
+  "tools": "Google Sheets, n8n or Make, an AI model (Claude or ChatGPT), Gmail drafts",
+  "prompt": "You draft price-change notices for [business name]. Write in a calm, direct, respectful tone, like a business owner writing to people they know.\n\nCustomer group: [group name]\nWhat changes: [service] goes from [old price] to [new price]\nEffective date: [date]\nTrue reason (one sentence, from the owner): [reason]\nToday's date: [date]\nContract notice required for this group: [number of days, or 'unknown']\n\nRules:\n1. Under 120 words. First sentence states the change and the date.\n2. Use only the reason provided; do not invent costs, percentages or industry claims.\n3. Thank the customer once; do not over-apologize.\n4. End with how to reach us: [phone or email].\n5. After the notice, add a line starting 'NOTICE CHECK:' stating the days between today and the effective date and whether that is shorter than the required notice. If the required notice is 'unknown', write 'Owner to confirm contract terms before sending.'\n6. Never promise that prices will not change again.",
+  "source_name": "The Prompt Index 'Price Increase Announcement' prompt and small-business price letter guides (search results)",
+  "source_url": "https://www.thepromptindex.com/prompt/1593-price-increase-announcement-that-keeps-good-customers",
+  "verification_note": "Mentally ran with a monthly-plan group, $89 to $95, 21 days ahead, 30-day notice: produces a short notice with the reason given and a NOTICE CHECK line flagging 21 days is shorter than 30; with 'unknown' it asks the owner to confirm terms.",
+  "scores": {
+   "icp": 0.85,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.9,
+   "safety": 0.95,
+   "prompt_quality": 0.9
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "weekly-quoted-vs-actual-hours-check-on-finished-jobs",
+  "category": "ops",
+  "title": "A weekly check of quoted hours against actual hours on finished jobs, with likely reasons",
+  "one_liner": "Every Friday you get a short list of jobs that ran well over or under the hours you quoted, with the tech's own notes pointing to why, so your next quote is better than the last.",
+  "steps": [
+   "Keep one row per finished job in a Google Sheet with quoted hours, logged hours and the tech's closing notes.",
+   "A scheduled n8n or Zapier flow pulls the week's completed jobs and calculates the hour gap in the sheet itself, not in the AI.",
+   "An AI step reads only the jobs outside your chosen threshold and suggests, from the notes, one likely reason each, such as access, scope change or parts delay.",
+   "You get the list by email or Slack and decide whether any quoting rule needs to change."
+  ],
+  "guardrail": "The AI reports patterns from the notes only and never changes quotes, prices or pay; you decide what, if anything, to adjust.",
+  "tools": "Google Sheets, n8n or Zapier, an AI model (Claude or ChatGPT), Slack or Gmail",
+  "prompt": "You review finished jobs for the owner of [business name]. Use only the rows below.\n\nThreshold: flag jobs where logged hours differ from quoted hours by more than [percent]%.\nColumns: [Job #, Service, Quoted hours, Logged hours, Gap %, Tech closing notes]\nRows (CSV): [paste rows already filtered to jobs beyond the threshold]\n\nFor each row:\n1. Write one line: Job #, service, quoted vs logged hours.\n2. Give 'Likely reason:' in one short phrase taken from the tech notes. If the notes do not explain it, write 'Notes do not say'.\n3. Do not blame any person and do not guess at causes not in the notes.\n\nThen add 'Pattern to consider:' with one sentence only if two or more rows share a reason; otherwise write 'No clear pattern this week'.\nDo not recommend price changes or comment on staff performance.",
+  "source_name": "Taskade 'compare quoted versus actual hours' recipe and Simpro job-cost variance article (search results)",
+  "source_url": "https://www.taskade.com/automate/operations-intelligence/compare-quoted-versus-actual-hours",
+  "verification_note": "Mentally ran with three rows: two jobs over by 40% whose notes mention a locked gate and a missing part, one under; output cites each note's reason, says 'Notes do not say' for the row with blank notes, and names access as a pattern only if two rows match.",
+  "scores": {
+   "icp": 0.85,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.9,
+   "safety": 0.95,
+   "prompt_quality": 0.9
+  },
+  "status": "queued"
+ }
+]
