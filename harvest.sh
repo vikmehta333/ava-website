@@ -37,13 +37,18 @@ cd "$REPO" || exit 1
     exit 0
   fi
 
-  # ---- run the harvest agent headless (bounded to 15 min) ----
+  # ---- run the harvest agent headless (bounded to 15 min; macOS has no `timeout`) ----
   echo "--- claude harvest agent start ---"
-  timeout 900 claude -p "$(cat "$PROMPT")" \
+  claude -p "$(cat "$PROMPT")" \
       --model sonnet \
       --allowedTools "Bash Read Write Edit Glob Grep WebSearch WebFetch" \
-      --permission-mode acceptEdits 2>&1
-  echo "--- claude harvest agent end (exit $?) ---"
+      --permission-mode acceptEdits 2>&1 &
+  CPID=$!
+  ( sleep 900; if kill -0 "$CPID" 2>/dev/null; then echo "[watchdog] harvest exceeded 900s — terminating"; kill -TERM "$CPID" 2>/dev/null; sleep 10; kill -KILL "$CPID" 2>/dev/null; fi ) &
+  WPID=$!
+  wait "$CPID"; rc=$?
+  kill "$WPID" 2>/dev/null; wait "$WPID" 2>/dev/null
+  echo "--- claude harvest agent end (exit $rc) ---"
 
   # ---- belt-and-suspenders: ensure today's files are committed + pushed ----
   # (the agent normally does this itself; this catches the case where it wrote files
