@@ -39,18 +39,19 @@ Build your dedup set from the repo: the union of data/usecases/library.json AND 
 5. VERIFY — reason through what a model would produce from each prompt. Reject vague or unsafe ones. Record the one-line verification_note.
 6. QA GATES — spec section 3: G1 on-ICP, G2 buildable+specific, G3 originality (not a near-copy of the source), G4 prompt verification, G5 safety/brand (no PII, no invented statistics or client names, on Ava voice), G6 dedup, G7 fields complete + valid category. PASS only if EVERY hard gate passes AND weighted score >= 0.80 (weights: icp .20, buildable .20, specific .15, original .15, safety .15, prompt_quality .15).
 
-OUTPUT — write, commit to main, and push to origin:
+OUTPUT — write these two files (do NOT run git yourself; a helper handles commit/push with a lock shared with the reindex job):
 - data/usecases/queue/<YYYY-MM-DD>.json — a JSON ARRAY of PASSING items only, each with every field above.
 - data/usecases/digest/<YYYY-MM-DD>.md — counts (candidates discovered / passed / dropped), one line per passing item, gate failures with reasons, and a 'Source health' section listing which searches/fetches returned usable results.
 Use TODAY's date (America/Chicago) for <YYYY-MM-DD>. If a file for today already exists, you have already run — do not duplicate; stop.
 
-Quality bar is absolute: NEVER invent a use case to avoid an empty night. An empty night is acceptable and correct if nothing clears the bar; say so in the digest. But with full network access, usable candidates should almost always exist.
+Quality bar is absolute: NEVER invent a use case to avoid an empty night. An empty night is acceptable and correct if nothing clears the bar; say so in the digest (still write the digest, with an empty/short queue array). But with full network access, usable candidates should almost always exist.
 
-CRITICAL — VERIFY YOUR COMMIT ACTUALLY LANDED (.gitignore blanket-ignores *.json; the data/usecases/**/*.json exception should cover the queue file, but confirm):
-  a) git ls-files --error-unmatch data/usecases/queue/<YYYY-MM-DD>.json — if it fails, `git add -f` that file and commit again.
-  b) Every item under 'Passed (queued)' in the digest MUST be in that night's queue file.
-  c) After pushing: `git status --short` (clean) and `git log origin/main --oneline -1`.
-State the result of all three checks at the end of your run.
+COMMIT + PUSH — after writing both files, run exactly:
+  bash /Users/avanimehta/ava-website/harvest_commit.sh
+It stages data/usecases/queue + digest, commits, rebases onto origin/main, and pushes — coordinating a .pipeline.lock with the reindex job so they never race. Then VERIFY it landed:
+  tail -n 8 /Users/avanimehta/ava-website/harvest.log   # must show a "pushed — origin now at ..." line
+  cd /Users/avanimehta/ava-website && git log origin/main --oneline -1   # must be your harvest commit
+If the log shows "PUSH FAILED" or "rebase failed", say so plainly in your final summary — do not claim success.
 
 HARD RULES:
 - NEVER write any credential, password, API key or token into this repo. It is PUBLIC.

@@ -51,12 +51,20 @@ session's GitHub credential lost write access to vikmehta333/ava-website — so 
 nights of queued drafts died in the discarded sandbox (C1/C6 alerts on 12-12).
 
 Fixed by moving the harvest onto Vik's Mac, the one actor with BOTH working WebSearch
-and working git push:
-- `harvest.sh` + `harvest_prompt.md` (repo root) — runs the agent headless
-  (`claude -p`, model sonnet), then commits + pushes the queue file + digest.
-- LaunchAgent `com.vlg.ava-usecase-harvest` — daily 1:20 AM CT (runs on next wake if
-  the Mac is asleep; the 3 AM publisher picks up whatever has landed).
-- A `.pipeline.lock` mutex shared with `reindex.sh` prevents the two jobs from running
-  `git rebase`/`push` at the same time on a morning wake.
-- The cloud routine is now DISABLED (not deleted). Re-enable it only if the cloud
-  session regains push access to the repo.
+and working git push. NOTE: a raw launchd + `claude -p` job does NOT work here — the
+standalone CLI's stored OAuth token is invalid (401); only the desktop app's auth is
+live. So the harvest runs as a **local scheduled task** (same mechanism as
+`the-organizer` / `cermak-newmed-ads-daily`), which runs a Claude agent with valid auth.
+- Local scheduled task `ava-usecase-harvest` (~/.claude/scheduled-tasks/) — nightly.
+  Its prompt reads `harvest_prompt.md`, writes the queue file + digest, then calls the
+  helper below. Caveat: local scheduled tasks run only while the Claude desktop app is
+  open and the Mac is awake; if closed when due, the run happens on next app launch.
+- `harvest_prompt.md` (repo root) — the agent instructions (single source of truth).
+- `harvest_commit.sh` (repo root) — deterministic lock + commit + rebase + push helper
+  the agent calls, so git is never left to the agent.
+- `.pipeline.lock` — a mutex shared with `reindex.sh` so the harvest and the 6 AM
+  reindex never run `git rebase`/`push` at the same time on a wake.
+- The cloud routine (trig_014qNBteLpjGseZJeYbyddcs) is DISABLED (not deleted). Re-enable
+  it only if the cloud session regains push access to vikmehta333/ava-website.
+- OPTIONAL more-robust upgrade: run `claude setup-token` once to mint a headless CLI
+  token; then a launchd job could run the harvest on Mac-wake without the app open.
