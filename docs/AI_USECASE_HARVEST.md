@@ -42,3 +42,21 @@ Never republish another author's write-up verbatim. (Prompts are short/functiona
 
 ## Status
 - First manual harvest run 2026-10-12 (proof): agentusecases.ai + web search surfaced real on-ICP patterns (Instagram-content automation, booking→calendar, review-reply, 3-step quote follow-up). The 18 launch cards were Ava-drafted (plausible, unverified) — the harvest replaces/augments them with sourced + verified ones over time.
+
+## Runner — updated 2026-12-12 (now LOCAL)
+The nightly harvest ran as a cloud scheduled task ("Nightly AI Use-Case Harvest",
+trig_014qNBteLpjGseZJeYbyddcs) until 2026-12-08. From 2026-12-09 its runs kept
+succeeding but the final `git push` was refused with **403 push_denied** — the cloud
+session's GitHub credential lost write access to vikmehta333/ava-website — so four
+nights of queued drafts died in the discarded sandbox (C1/C6 alerts on 12-12).
+
+Fixed by moving the harvest onto Vik's Mac, the one actor with BOTH working WebSearch
+and working git push:
+- `harvest.sh` + `harvest_prompt.md` (repo root) — runs the agent headless
+  (`claude -p`, model sonnet), then commits + pushes the queue file + digest.
+- LaunchAgent `com.vlg.ava-usecase-harvest` — daily 1:20 AM CT (runs on next wake if
+  the Mac is asleep; the 3 AM publisher picks up whatever has landed).
+- A `.pipeline.lock` mutex shared with `reindex.sh` prevents the two jobs from running
+  `git rebase`/`push` at the same time on a morning wake.
+- The cloud routine is now DISABLED (not deleted). Re-enable it only if the cloud
+  session regains push access to the repo.

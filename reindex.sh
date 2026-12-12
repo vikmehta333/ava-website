@@ -9,10 +9,20 @@ set -uo pipefail
 export PATH="/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 REPO="$HOME/ava-website"
 LOG="$REPO/reindex.log"
+LOCK="$REPO/.pipeline.lock"
 cd "$REPO" || exit 1
 
 {
   echo "=== $(date) reindex run ==="
+
+  # mutex: never run git rebase/push at the same time as the harvest job
+  # (on a morning wake both LaunchAgents fire at once). Wait up to 5 min for the lock.
+  got=0
+  for _ in $(seq 1 60); do
+    if mkdir "$LOCK" 2>/dev/null; then got=1; trap 'rmdir "$LOCK" 2>/dev/null || true' EXIT; break; fi
+    sleep 5
+  done
+  if [ "$got" -ne 1 ]; then echo "$(date): another pipeline job holds the lock after 5 min — skipping"; exit 0; fi
 
   # Start from the latest remote; rebase any stranded local commits (e.g. the
   # weekly backup) on top so this also keeps the repo from diverging.
