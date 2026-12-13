@@ -1,83 +1,86 @@
 [
-  {
-    "slug": "reply-in-the-customers-language-automatically",
-    "category": "cs",
-    "title": "Reply in a customer's own language without keeping Google Translate open",
-    "one_liner": "When a text or email comes in Spanish (or any language), the AI drafts your reply in that language and keeps an English copy for your records, so a bilingual customer isn't left waiting while you track down someone to translate.",
-    "steps": [
-      "Point your shared inbox, website form, and business texting number into one place (a Google Sheet row or a Zapier/n8n inbox step).",
-      "The AI detects the language of each new message and, when it isn't English, drafts a reply in that language plus a short English version for your notes.",
-      "You read the English version, approve or adjust the reply, and send it from the same number or address the customer wrote to.",
-      "It records which language each customer prefers, so their future reminders and follow-ups go out in that language too."
-    ],
-    "guardrail": "Nothing sends on its own: you approve every reply, and the English copy lets you check the meaning before it goes out, so a translation slip never reaches the customer.",
-    "tools": "Business texting app or shared inbox (OpenPhone, Google Workspace), Google Sheets, Zapier or n8n, an AI model (Claude or ChatGPT)",
-    "prompt": "You handle customer messages for [business name], a [type of business] in [town]. A customer wrote the message below. First, tell me what language it is in. If it is not English, write two things: (1) a warm, plain reply in the customer's language that answers their question and offers a clear next step, and (2) an English translation of that reply so I can check it. Keep it short and friendly, match our tone (helpful, no jargon), and never promise a price or an appointment time I have not given you. Customer message: [paste message]",
-    "source_name": "Zapier 'translate incoming messages and reply' template and n8n multi-channel AI translation workflow (search results)",
-    "source_url": "https://zapier.com/templates/details/a519b8e185d622ee20e00e5458aa7ebe572bd434e13ed0e368f48dca70bbd0d9",
-    "verification_note": "Ran mentally on a Spanish text asking what a drain cleaning costs: output flagged Spanish, drafted a friendly Spanish reply that asks for a photo and offers a callback window without quoting a price, plus a clean English copy. On-task and safe.",
-    "scores": {
-      "icp": 0.9,
-      "buildable": 0.85,
-      "specific": 0.85,
-      "original": 0.9,
-      "safety": 0.95,
-      "prompt_quality": 0.9
-    },
-    "status": "queued"
+ {
+  "slug": "reply-in-the-customers-language-automatically",
+  "category": "cs",
+  "title": "Reply in a customer's own language without keeping Google Translate open",
+  "one_liner": "When a text or email comes in Spanish (or any language), the AI drafts your reply in that language and keeps an English copy for your records, so a bilingual customer isn't left waiting while you track down someone to translate.",
+  "steps": [
+   "Point your shared inbox, website form, and business texting number into one place (a Google Sheet row or a Zapier/n8n inbox step).",
+   "The AI detects the language of each new message and, when it isn't English, drafts a reply in that language plus a short English version for your notes.",
+   "You read the English version, approve or adjust the reply, and send it from the same number or address the customer wrote to.",
+   "It records which language each customer prefers, so their future reminders and follow-ups go out in that language too."
+  ],
+  "guardrail": "Nothing sends on its own: you approve every reply, and the English copy lets you check the meaning before it goes out, so a translation slip never reaches the customer.",
+  "tools": "Business texting app or shared inbox (OpenPhone, Google Workspace), Google Sheets, Zapier or n8n, an AI model (Claude or ChatGPT)",
+  "prompt": "You handle customer messages for [business name], a [type of business] in [town]. A customer wrote the message below. First, tell me what language it is in. If it is not English, write two things: (1) a warm, plain reply in the customer's language that answers their question and offers a clear next step, and (2) an English translation of that reply so I can check it. Keep it short and friendly, match our tone (helpful, no jargon), and never promise a price or an appointment time I have not given you. Customer message: [paste message]",
+  "source_name": "Zapier 'translate incoming messages and reply' template and n8n multi-channel AI translation workflow (search results)",
+  "source_url": "https://zapier.com/templates/details/a519b8e185d622ee20e00e5458aa7ebe572bd434e13ed0e368f48dca70bbd0d9",
+  "verification_note": "Ran mentally on a Spanish text asking what a drain cleaning costs: output flagged Spanish, drafted a friendly Spanish reply that asks for a photo and offers a callback window without quoting a price, plus a clean English copy. On-task and safe.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.85,
+   "specific": 0.85,
+   "original": 0.9,
+   "safety": 0.95,
+   "prompt_quality": 0.9
   },
-  {
-    "slug": "delayed-part-heads-up-to-the-customers-waiting-on-it",
-    "category": "cs",
-    "title": "When a part runs late, warn the customers waiting on it before they call you",
-    "one_liner": "Mark a part as delayed and the AI finds every job that's waiting on it, then drafts a short, honest heads-up with the new timing for each customer, so you're not fielding 'is it here yet?' calls all afternoon.",
-    "steps": [
-      "Keep your open jobs and the part each one is waiting on in one place (your field-service app or a simple Google Sheet: customer, job, part, promised date).",
-      "When a supplier pushes a delivery date, change that part's status to 'delayed' and enter the new estimate.",
-      "The AI pulls every job tied to that part and drafts a brief, plain message for each customer: what's delayed, the new date, and that you'll confirm the moment it lands.",
-      "You skim the drafts, adjust any that need a personal touch, and send, or flag a high-value job for a phone call instead."
-    ],
-    "guardrail": "You approve the messages before they send, and any urgent or large job is flagged for a personal call rather than a text, so the big ones never feel brushed off.",
-    "tools": "Field-service or job software (Jobber, Housecall Pro, ServiceTitan) or a Google Sheet, Zapier or n8n, an AI model (Claude or ChatGPT), your texting or email tool",
-    "prompt": "You write short customer updates for [business name], a [type of business] in [town]. A part we ordered is running late. For the job below, write a brief, honest text (2-3 sentences) that says the part is delayed, gives the new expected date, apologizes once without groveling, and says we'll confirm the moment it arrives. No blaming the supplier, no price talk. Job: [customer first name], [what the job is], part delayed to [new date].",
-    "source_name": "Zapier 'send special-order delay emails to homeowners' template and My AI Front Desk shipping-delay flow for auto shops (search results)",
-    "source_url": "https://zapier.com/templates/details/send-special-order-delay-emails-to-homeowners-every-time",
-    "verification_note": "Ran mentally for 'Maria, furnace blower motor, delayed to Dec 18': output was a two-sentence text naming Maria, the new date, one apology, and a promise to confirm on arrival, with no supplier blame and no price. On-task and safe.",
-    "scores": {
-      "icp": 0.9,
-      "buildable": 0.85,
-      "specific": 0.9,
-      "original": 0.85,
-      "safety": 0.95,
-      "prompt_quality": 0.9
-    },
-    "status": "queued"
+  "status": "published",
+  "page_id": 24547
+ },
+ {
+  "slug": "delayed-part-heads-up-to-the-customers-waiting-on-it",
+  "category": "cs",
+  "title": "When a part runs late, warn the customers waiting on it before they call you",
+  "one_liner": "Mark a part as delayed and the AI finds every job that's waiting on it, then drafts a short, honest heads-up with the new timing for each customer, so you're not fielding 'is it here yet?' calls all afternoon.",
+  "steps": [
+   "Keep your open jobs and the part each one is waiting on in one place (your field-service app or a simple Google Sheet: customer, job, part, promised date).",
+   "When a supplier pushes a delivery date, change that part's status to 'delayed' and enter the new estimate.",
+   "The AI pulls every job tied to that part and drafts a brief, plain message for each customer: what's delayed, the new date, and that you'll confirm the moment it lands.",
+   "You skim the drafts, adjust any that need a personal touch, and send, or flag a high-value job for a phone call instead."
+  ],
+  "guardrail": "You approve the messages before they send, and any urgent or large job is flagged for a personal call rather than a text, so the big ones never feel brushed off.",
+  "tools": "Field-service or job software (Jobber, Housecall Pro, ServiceTitan) or a Google Sheet, Zapier or n8n, an AI model (Claude or ChatGPT), your texting or email tool",
+  "prompt": "You write short customer updates for [business name], a [type of business] in [town]. A part we ordered is running late. For the job below, write a brief, honest text (2-3 sentences) that says the part is delayed, gives the new expected date, apologizes once without groveling, and says we'll confirm the moment it arrives. No blaming the supplier, no price talk. Job: [customer first name], [what the job is], part delayed to [new date].",
+  "source_name": "Zapier 'send special-order delay emails to homeowners' template and My AI Front Desk shipping-delay flow for auto shops (search results)",
+  "source_url": "https://zapier.com/templates/details/send-special-order-delay-emails-to-homeowners-every-time",
+  "verification_note": "Ran mentally for 'Maria, furnace blower motor, delayed to Dec 18': output was a two-sentence text naming Maria, the new date, one apology, and a promise to confirm on arrival, with no supplier blame and no price. On-task and safe.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.85,
+   "specific": 0.9,
+   "original": 0.85,
+   "safety": 0.95,
+   "prompt_quality": 0.9
   },
-  {
-    "slug": "recover-half-finished-online-bookings",
-    "category": "lead",
-    "title": "Nudge the people who started an online booking but didn't finish",
-    "one_liner": "When someone starts an online booking (enters their name and number) but never picks a time, the AI drafts a short, friendly 'want a hand finishing?' message so that almost-booking doesn't quietly disappear.",
-    "steps": [
-      "Make sure your booking tool records partial bookings: the people who start and drop off, with whatever contact detail they entered.",
-      "An hour or two after a drop-off (not instantly, which feels like surveillance), the AI drafts a brief, warm message with a direct link back to finish.",
-      "It offers one small help: the next two open times, or 'reply here and I'll book it for you,' so finishing takes one tap.",
-      "You approve the batch; anyone who replies lands in your normal inbox to book."
-    ],
-    "guardrail": "You approve messages before they go, it only contacts people who entered their own details, and it respects anyone who has asked not to be texted, so a gentle reminder never turns into a pest.",
-    "tools": "Online booking tool (Booksy, Calendly, MoeGo, your scheduler), Zapier or n8n, an AI model (Claude or ChatGPT), your texting or email tool",
-    "prompt": "You write short booking reminders for [business name], a [type of business] in [town]. Someone started booking online but didn't choose a time. Write a friendly one-to-two sentence text that gently offers to help them finish, includes [booking link], and gives one easy option ('reply here and I'll grab a time for you'). Warm, not pushy, and no discount unless I tell you to add one. Their name: [first name, if we have it].",
-    "source_name": "Abandoned-booking recovery patterns from Booknetic, MoeGo, and Zenoti (search results)",
-    "source_url": "https://www.booknetic.com/feature/booking-recovery",
-    "verification_note": "Ran mentally for a salon drop-off named 'Jordan': output was a one-sentence text offering to grab a time, with the booking link and a 'reply here' option, no discount and no pressure. On-task and safe.",
-    "scores": {
-      "icp": 0.9,
-      "buildable": 0.8,
-      "specific": 0.85,
-      "original": 0.85,
-      "safety": 0.9,
-      "prompt_quality": 0.9
-    },
-    "status": "queued"
-  }
+  "status": "published",
+  "page_id": 24548
+ },
+ {
+  "slug": "recover-half-finished-online-bookings",
+  "category": "lead",
+  "title": "Nudge the people who started an online booking but didn't finish",
+  "one_liner": "When someone starts an online booking (enters their name and number) but never picks a time, the AI drafts a short, friendly 'want a hand finishing?' message so that almost-booking doesn't quietly disappear.",
+  "steps": [
+   "Make sure your booking tool records partial bookings: the people who start and drop off, with whatever contact detail they entered.",
+   "An hour or two after a drop-off (not instantly, which feels like surveillance), the AI drafts a brief, warm message with a direct link back to finish.",
+   "It offers one small help: the next two open times, or 'reply here and I'll book it for you,' so finishing takes one tap.",
+   "You approve the batch; anyone who replies lands in your normal inbox to book."
+  ],
+  "guardrail": "You approve messages before they go, it only contacts people who entered their own details, and it respects anyone who has asked not to be texted, so a gentle reminder never turns into a pest.",
+  "tools": "Online booking tool (Booksy, Calendly, MoeGo, your scheduler), Zapier or n8n, an AI model (Claude or ChatGPT), your texting or email tool",
+  "prompt": "You write short booking reminders for [business name], a [type of business] in [town]. Someone started booking online but didn't choose a time. Write a friendly one-to-two sentence text that gently offers to help them finish, includes [booking link], and gives one easy option ('reply here and I'll grab a time for you'). Warm, not pushy, and no discount unless I tell you to add one. Their name: [first name, if we have it].",
+  "source_name": "Abandoned-booking recovery patterns from Booknetic, MoeGo, and Zenoti (search results)",
+  "source_url": "https://www.booknetic.com/feature/booking-recovery",
+  "verification_note": "Ran mentally for a salon drop-off named 'Jordan': output was a one-sentence text offering to grab a time, with the booking link and a 'reply here' option, no discount and no pressure. On-task and safe.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.8,
+   "specific": 0.85,
+   "original": 0.85,
+   "safety": 0.9,
+   "prompt_quality": 0.9
+  },
+  "status": "published",
+  "page_id": 24549
+ }
 ]

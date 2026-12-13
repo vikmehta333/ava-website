@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-11-08",
  "hub_page_id": 24305,
- "count": 129,
+ "count": 132,
  "items": [
   {
    "id": 24352,
@@ -1116,7 +1116,31 @@
    "page_id": 24546,
    "published_at": "2026-12-08T09:00:13",
    "source_name": "Taskade 'compare quoted versus actual hours' recipe and Simpro job-cost variance article (search results)"
+  },
+  {
+   "slug": "delayed-part-heads-up-to-the-customers-waiting-on-it",
+   "title": "When a part runs late, warn the customers waiting on it before they call you",
+   "category": "cs",
+   "page_id": 24548,
+   "published_at": "2026-12-13T09:00:30",
+   "source_name": "Zapier 'send special-order delay emails to homeowners' template and My AI Front Desk shipping-delay flow for auto shops (search results)"
+  },
+  {
+   "slug": "recover-half-finished-online-bookings",
+   "title": "Nudge the people who started an online booking but didn't finish",
+   "category": "lead",
+   "page_id": 24549,
+   "published_at": "2026-12-13T09:00:31",
+   "source_name": "Abandoned-booking recovery patterns from Booknetic, MoeGo, and Zenoti (search results)"
+  },
+  {
+   "slug": "reply-in-the-customers-language-automatically",
+   "title": "Reply in a customer's own language without keeping Google Translate open",
+   "category": "cs",
+   "page_id": 24547,
+   "published_at": "2026-12-13T09:00:29",
+   "source_name": "Zapier 'translate incoming messages and reply' template and n8n multi-channel AI translation workflow (search results)"
   }
  ],
- "refreshed_from_live_at": "2026-12-08T06:00:45"
+ "refreshed_from_live_at": "2026-12-13T06:20:58"
 }
