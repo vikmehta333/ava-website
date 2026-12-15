@@ -1,0 +1,137 @@
+[
+ {
+  "slug": "shift-swap-requests-checked-against-your-rules-before-the-manager-sees-them",
+  "category": "ops",
+  "title": "Check every shift-swap request against your own rules before it reaches you",
+  "one_liner": "When an employee asks to swap a shift, the AI checks the request against your written scheduling rules and hands you a one-line verdict, so you approve or decline in seconds instead of piecing it together from texts.",
+  "steps": [
+   "Staff submit swaps through a short form (who, which shift, swapping with whom, why) that lands in a Google Sheet row.",
+   "The AI compares the request to your rules sheet (required certifications, maximum hours, minimum coverage) and writes a plain verdict: looks fine, needs a look, or incomplete.",
+   "Incomplete requests go back to the employee automatically with the missing detail named.",
+   "You get one message per request with the verdict and the reasons, and you approve or decline it yourself; the schedule only changes after you say yes."
+  ],
+  "guardrail": "The AI only advises: any request that trips a rule is flagged for you, and no schedule is changed or announced until you approve it.",
+  "tools": "Google Forms or Typeform, Google Sheets, Zapier or n8n, Gmail or Slack, an AI model (Claude or ChatGPT)",
+  "prompt": "You help the manager of [business name], a [type of business] in [town], review shift-swap requests. Below are our scheduling rules and one swap request. Check the request against each rule and answer in this format: Verdict (Looks fine / Needs your review / Incomplete), then up to three short bullets giving the reasons, then one sentence on what you would ask the employee if anything is missing. Only use the rules provided; if a rule cannot be checked from the information given, say so instead of guessing. Do not approve or decline anything; that decision is the manager's. Rules: [paste rules]. Swap request: [paste form answers]. Current week's coverage for those shifts: [paste coverage].",
+  "source_name": "n8n template: shift-swap request validation with AI verdict and rule-based manager review (search results)",
+  "source_url": "https://n8n.io/workflows/18155",
+  "verification_note": "Reasoned through a request where the covering employee would reach 44 hours against a 40-hour rule: output returns 'Needs your review' with the overtime reason and no approval. A request missing the swap partner returns 'Incomplete' with one clear question. On-task, no decision made for the manager.",
+  "scores": {
+   "icp": 0.85,
+   "buildable": 0.85,
+   "specific": 0.85,
+   "original": 0.9,
+   "safety": 0.95,
+   "prompt_quality": 0.9
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "suggest-internal-links-for-every-new-blog-post",
+  "category": "seo",
+  "title": "Get internal link suggestions for every new blog post before you publish",
+  "one_liner": "Before a post goes live, the AI scans your list of existing pages and suggests which of them to link to, with the wording to use, so new posts help your service pages instead of sitting alone.",
+  "steps": [
+   "List your site's pages in a Google Sheet (address, title, one-line summary), refreshed from your sitemap now and then.",
+   "When you finish a draft, paste it into the workflow; the AI compares it with the page list.",
+   "It suggests three to six links, each with the sentence it fits in and the page it points to, and flags any service page that no post links to yet.",
+   "You pick the links that read naturally and add them yourself in the editor."
+  ],
+  "guardrail": "Nothing is edited on your site: the AI only suggests, and you decide which links go in so none feel forced or off-topic.",
+  "tools": "Google Sheets, your website sitemap, Zapier or n8n, an AI model (Claude or ChatGPT)",
+  "prompt": "You are helping the owner of [business name], a [type of business] in [town], add internal links to a new blog post. Below is the draft and a list of our existing pages (address, title, one-line summary). Suggest between three and six internal links. For each, give: the exact sentence from the draft where the link fits, the short anchor text to use (natural, not stuffed with keywords), and the page it should point to, with one line on why it helps the reader. Only link to pages in the list; do not invent pages. Skip any link that would feel forced. At the end, name any service page in the list that the draft could not reasonably link to. Draft: [paste draft]. Page list: [paste list].",
+  "source_name": "n8n template: suggest SEO internal links using Search Console, Claude and Google Sheets (search results)",
+  "source_url": "https://n8n.io/workflows/17812",
+  "verification_note": "Reasoned through a draft on water heater flushing against a page list with a water-heater service page and a maintenance plan page: output proposes links on matching sentences with natural anchors, refuses to link an unrelated roofing page, and notes the drain page was not linkable. On-task.",
+  "scores": {
+   "icp": 0.85,
+   "buildable": 0.85,
+   "specific": 0.8,
+   "original": 0.9,
+   "safety": 0.95,
+   "prompt_quality": 0.9
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "new-hire-first-week-checklist-the-day-an-offer-is-accepted",
+  "category": "ops",
+  "title": "Give every new hire a clear first-week checklist the day they say yes",
+  "one_liner": "When you mark an offer as accepted, the AI turns your standard onboarding list into a dated checklist for that hire, with a short welcome note, so nothing about their first week depends on your memory.",
+  "steps": [
+   "Keep one master onboarding list (paperwork, accounts, tools, training, who to meet) in a Google Sheet or Doc.",
+   "When you mark an offer accepted and enter the start date and role, the workflow sends those details and the master list to the AI.",
+   "The AI drops steps that do not apply to the role, dates each remaining step relative to day one, and drafts a friendly welcome message.",
+   "You review the checklist and note, then send them and assign the tasks yourself."
+  ],
+  "guardrail": "You approve the checklist and welcome note before anything goes to the new hire, and the AI never handles pay, legal or tax paperwork details, only reminds that those steps exist.",
+  "tools": "Google Sheets or Docs, Google Calendar, Zapier or n8n, Slack or Gmail, an AI model (Claude or ChatGPT)",
+  "prompt": "You are helping the owner of [business name], a [type of business] in [town], prepare for a new hire. Below is our standard onboarding list, the new hire's role and first name, and the start date. Do three things: (1) remove any step that does not apply to this role, (2) turn the rest into a checklist grouped by Day 1, Days 2 to 3 and Day 4 to 5, with who is responsible for each step, and (3) write a short, warm welcome message (under 120 words) with the start time, where to go and who to ask for. Do not make up policies, pay details or paperwork requirements that are not in the list; if something seems missing, add it to a short 'Ask the owner' list instead. Onboarding list: [paste list]. Role: [role]. First name: [name]. Start date: [date].",
+  "source_name": "Zapier onboarding checklist and AI welcome message templates (search results)",
+  "source_url": "https://zapier.com/templates/employee-onboarding",
+  "verification_note": "Reasoned through a front-desk hire against a list containing both field-crew and office steps: output drops the truck-safety step, groups the rest by day, writes a welcome note without inventing pay or policy, and puts one unclear item in the 'Ask the owner' list. On-task and safe.",
+  "scores": {
+   "icp": 0.8,
+   "buildable": 0.85,
+   "specific": 0.8,
+   "original": 0.9,
+   "safety": 0.95,
+   "prompt_quality": 0.9
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "handoff-note-when-a-customer-conversation-changes-hands",
+  "category": "cs",
+  "title": "Write a handoff note whenever a customer conversation moves to someone else",
+  "one_liner": "When a customer thread moves from one team member to another, the AI writes a short note on what the customer wants, what has been promised and what is next, so nobody has to scroll back through weeks of texts.",
+  "steps": [
+   "When you reassign a conversation or contact to a different person in your CRM or shared inbox, the workflow collects the recent messages and notes.",
+   "The AI writes a short handoff note: what the customer wants, what has been promised, anything they were unhappy about, and the next step.",
+   "The note is saved on the contact record and shown to the person taking over.",
+   "The new owner reads it, corrects anything that looks off, and replies to the customer from there."
+  ],
+  "guardrail": "The note is a summary for your team only and never goes to the customer; promised items are quoted from the thread so the new owner can check them against the real messages.",
+  "tools": "CRM or shared inbox (HubSpot, Jobber, OpenPhone), Zapier or n8n, an AI model (Claude or ChatGPT)",
+  "prompt": "You are helping [business name], a [type of business] in [town], hand a customer conversation from one team member to another. Below is the recent thread and any internal notes. Write a handoff note under 120 words with these headings: What they want, What we have promised (quote the exact words and date), Any concerns or frustration, Next step and who owns it. Only use what is in the thread; if something is unclear, write 'Unclear' rather than guessing. Do not include card numbers, passwords or other sensitive details. Thread: [paste thread]. Internal notes: [paste notes].",
+  "source_name": "ActiveCampaign recipe 'hand off conversations with AI summaries' and Salesmessage handoff notes (search results)",
+  "source_url": "https://www.activecampaign.com/recipes/hand-off-conversations-with-ai-summaries.md",
+  "verification_note": "Reasoned through a six-message thread where the customer was promised a Thursday callback and mentioned a missed visit: output quotes the Thursday promise with its date, notes the frustration, names a next step, and marks the unclear price question as 'Unclear'. On-task and safe.",
+  "scores": {
+   "icp": 0.85,
+   "buildable": 0.85,
+   "specific": 0.8,
+   "original": 0.9,
+   "safety": 0.95,
+   "prompt_quality": 0.9
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "two-pages-competing-for-the-same-search-monthly-check",
+  "category": "seo",
+  "title": "Find the pages on your site that are competing with each other in search",
+  "one_liner": "Once a month, the AI looks at your Search Console data for searches where two of your own pages show up, and tells you whether to merge them, differentiate them or leave them alone.",
+  "steps": [
+   "Export or pull last month's Search Console data (search term, page, clicks, impressions) into a Google Sheet.",
+   "A rule in the sheet finds search terms where two or more of your pages both get impressions.",
+   "The AI reviews each pair, says which page should be the main one and suggests one of three fixes: merge, retitle one page, or leave both.",
+   "You read the short list and make any page changes yourself."
+  ],
+  "guardrail": "Nothing on the site is changed or redirected automatically; every merge or retitle is your decision, since removing a page can lose traffic.",
+  "tools": "Google Search Console, Google Sheets, Zapier or n8n, an AI model (Claude or ChatGPT)",
+  "prompt": "You are helping the owner of [business name], a [type of business] in [town], check for pages that compete for the same search. Below are rows of search term, page address, clicks and impressions where two of our pages both appear. For each search term, name which page should be the main one and why, then recommend exactly one of: Merge, Retitle one page to a different focus, or Leave alone. If you recommend a retitle, suggest a new focus and title under 60 characters. Base everything only on the data given; if the data is too thin to judge, say so. Do not recommend deleting a page. Data: [paste rows].",
+  "source_name": "n8n template: detect cannibalized keywords and competing pages with Google Search Console (search results)",
+  "source_url": "https://n8n.io/workflows/7237",
+  "verification_note": "Reasoned through two pages (a 'furnace repair' page and a 'heating services' page) both showing for 'furnace repair near me': output picks the furnace page as main, suggests retitling the broader page around heating plans, and declines to recommend deletion. On-task.",
+  "scores": {
+   "icp": 0.8,
+   "buildable": 0.85,
+   "specific": 0.8,
+   "original": 0.9,
+   "safety": 0.95,
+   "prompt_quality": 0.9
+  },
+  "status": "queued"
+ }
+]
