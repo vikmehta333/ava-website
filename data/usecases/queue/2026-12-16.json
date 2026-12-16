@@ -1,0 +1,154 @@
+[
+  {
+    "slug": "membership-cancel-request-to-one-matched-offer-draft",
+    "category": "cs",
+    "title": "Cancel request in, one fitting offer drafted for you to approve",
+    "one_liner": "When a member asks to cancel, AI reads the reason they gave and drafts a single, fitting reply (a freeze for an injury, a cheaper plan for cost) for the owner to approve.",
+    "steps": [
+      "A cancel-request form or email creates a new row in a Google Sheet with the member's plan and stated reason.",
+      "AI sorts the reason into one of four buckets: cost, injury or travel, not using it, or unhappy with service.",
+      "It drafts one reply that offers the single option from your own written policy that fits that bucket, and says plainly how to go ahead with cancelling.",
+      "The draft lands in your inbox; you edit and send, or hand unhappy-with-service cases to a person to call.",
+      "The sheet logs the reason and the outcome so you can see the pattern at month end."
+    ],
+    "guardrail": "The owner approves every message, the cancel path is always stated, and only offers from your written policy are ever mentioned.",
+    "tools": "Google Forms or Typeform, Google Sheets, Zapier or n8n, Gmail drafts, Claude or ChatGPT",
+    "prompt": "You draft replies for [business name], a [gym / yoga studio / dance studio] in [town]. A member has asked to cancel.\nMember first name: [first name]\nPlan: [plan name]\nReason they gave, in their words: [reason text]\n\nOur written policy (use ONLY these options, never invent others):\n[paste: freeze rules, downgrade plans, any pause fee, how to cancel and notice period]\n\nDo this:\n1. Sort the reason into one bucket: cost / injury-or-travel / not-using-it / unhappy-with-service / unclear.\n2. Draft a warm reply under 110 words that thanks them, acknowledges the reason in plain words, and offers exactly ONE option from the policy that fits the bucket.\n3. End with one sentence saying how to go ahead and cancel if they would rather, with the notice period.\n4. If the bucket is unhappy-with-service or unclear, do not offer anything. Write a short note asking if [owner name] can call, and put NEEDS PERSON on the first line.\nNo discounts, no pressure, no claims about results. Output the bucket, then the draft.",
+    "source_name": "n8n workflow gallery / Zapier membership automation results",
+    "source_url": "https://n8n.io/workflows/20876-predict-gym-member-churn-and-send-whatsapp-win-backs-with-openai-and-clickup/",
+    "verification_note": "Reasoned through 3 sample inputs (injury, price, vague 'just not feeling it'): cost/injury yield one policy-bound offer plus cancel path; vague input routes to NEEDS PERSON with no offer; policy-only constraint blocks invented discounts.",
+    "scores": {
+      "icp": 0.9,
+      "buildable": 0.9,
+      "specific": 0.9,
+      "original": 0.9,
+      "safety": 0.95,
+      "prompt_quality": 0.9
+    },
+    "weighted_score": 0.908,
+    "status": "queued",
+    "gates": {
+      "G1": "pass",
+      "G2": "pass",
+      "G3": "pass",
+      "G4": "pass",
+      "G5": "pass",
+      "G6": "pass",
+      "G7": "pass"
+    }
+  },
+  {
+    "slug": "custom-food-order-request-to-lead-time-and-allergen-check",
+    "category": "lead",
+    "title": "Custom cake and catering requests checked for lead time and allergens before you reply",
+    "one_liner": "AI pulls the pickup date, quantity and allergy notes out of a custom order message, checks them against your lead-time rules, and drafts a reply for you to approve.",
+    "steps": [
+      "An order form or inbox message creates a row with the customer's text and contact details.",
+      "AI extracts pickup date, quantity, flavours or items, and any allergy or dietary notes.",
+      "It checks the request against your lead-time and daily-capacity rules in a Sheet and flags anything that is too soon or too big.",
+      "It drafts a reply: confirms what it understood, states the lead-time result, asks only for what is missing, and mentions your deposit policy.",
+      "You review the draft, and any allergy mention is highlighted at the top for you to confirm in person."
+    ],
+    "guardrail": "The owner approves every reply and personally confirms any allergy before an order is accepted; AI never promises an allergen-free product.",
+    "tools": "Google Forms or website form, Google Sheets, Zapier or Make, Gmail drafts, Claude or ChatGPT",
+    "prompt": "You help [bakery / caterer name] in [town] reply to custom order requests.\nOur rules:\n- Minimum lead time: [e.g. cakes 5 days, catering 10 days]\n- Daily capacity: [e.g. 4 custom cakes per day]\n- Deposit: [deposit policy]\n- Today's date: [date]\n\nCustomer message:\n[paste message]\n\nStep 1: Extract as a short list: pickup or delivery date, quantity or servings, items or flavours, allergy or dietary notes, and anything missing.\nStep 2: Compare the date to the lead-time rule and say OK, TOO SOON, or UNCLEAR. Do not guess dates the customer did not give.\nStep 3: Draft a friendly reply under 120 words that repeats back what you understood, gives the lead-time result, asks only for the missing items, and mentions the deposit.\nIf any allergy is mentioned, put ALLERGY FLAG on the first line and write in the draft that [owner name] will confirm ingredients personally. Never state that any item is free of an allergen. Do not quote a price unless one is given above.",
+    "source_name": "Zapier templates and Jotform bakery order agent search results",
+    "source_url": "https://zapier.com/templates/details/9067721188fdcd3890e2b6ae653e4a507ec08cf772847b7337273ec7132236a8",
+    "verification_note": "Reasoned through a sample 'nut-free birthday cake for Saturday' message: output flags ALLERGY, marks TOO SOON if under lead time, drafts without an allergen-free promise or invented price.",
+    "scores": {
+      "icp": 0.85,
+      "buildable": 0.9,
+      "specific": 0.85,
+      "original": 0.9,
+      "safety": 0.9,
+      "prompt_quality": 0.9
+    },
+    "weighted_score": 0.883,
+    "status": "queued",
+    "gates": {
+      "G1": "pass",
+      "G2": "pass",
+      "G3": "pass",
+      "G4": "pass",
+      "G5": "pass",
+      "G6": "pass",
+      "G7": "pass"
+    }
+  },
+  {
+    "slug": "policy-renewal-review-outreach-drafts-for-independent-agents",
+    "category": "sales",
+    "title": "Policy renewal review invitations drafted 60 days out for your agent to approve",
+    "one_liner": "Sixty days before each policy renews, AI drafts a short, personal invitation to a review call from your client sheet, and the licensed agent approves each one.",
+    "steps": [
+      "A daily check on your client sheet finds policies renewing in 60 days.",
+      "For each one, AI reads the client's first name, policy type and any notes you keep (new baby, new car, moved).",
+      "It drafts a short email inviting them to a review call with your booking link, with no coverage advice or pricing in it.",
+      "The draft appears in your inbox; the licensed agent edits and sends.",
+      "If there is no reply after a week, a second draft task is created for a phone call instead of another email."
+    ],
+    "guardrail": "A licensed agent reviews and sends every message, and no draft may include coverage advice, premiums or comparisons.",
+    "tools": "Google Sheets or your agency CRM, Zapier, Make or n8n, Gmail drafts, Claude or ChatGPT",
+    "prompt": "You draft renewal review invitations for [agency name], an independent insurance agency in [town].\nClient first name: [first name]\nPolicy type: [auto / home / business / life]\nRenewal date: [date]\nNotes the agent has on file: [e.g. added a teen driver in the spring]\nBooking link: [link]\nAgent name: [agent name]\n\nWrite an email under 100 words with a subject line. It should say the policy renews on [date], invite a short review call, mention one relevant note from the file in a natural way if there is one, and include the booking link.\nRules: do not give coverage advice, do not mention premiums, discounts or other carriers, do not say anything is covered or not covered, and do not use urgency or pressure. Sign off as [agent name]. If the notes field is empty, skip the personal line instead of inventing one.",
+    "source_name": "Insurance renewal automation guides (web search results)",
+    "source_url": "https://blacklinegrowth-blog.pages.dev/blog/automate-insurance-renewal-reminders/",
+    "verification_note": "Reasoned through a home policy with a blank notes field and an auto policy with a teen-driver note: personal line only appears when a note exists; coverage, price and pressure language is excluded by rule.",
+    "scores": {
+      "icp": 0.85,
+      "buildable": 0.85,
+      "specific": 0.85,
+      "original": 0.9,
+      "safety": 0.9,
+      "prompt_quality": 0.9
+    },
+    "weighted_score": 0.873,
+    "status": "queued",
+    "gates": {
+      "G1": "pass",
+      "G2": "pass",
+      "G3": "pass",
+      "G4": "pass",
+      "G5": "pass",
+      "G6": "pass",
+      "G7": "pass"
+    }
+  },
+  {
+    "slug": "site-visit-notes-to-written-scope-with-exclusions-and-open-questions",
+    "category": "sales",
+    "title": "Site-visit notes turned into a written scope with exclusions and open questions",
+    "one_liner": "After a visit, you dictate rough notes and AI sorts them into included work, exclusions, assumptions and questions to confirm, so the written scope is ready before the price.",
+    "steps": [
+      "After the walkthrough you send a voice memo or typed notes to a shared inbox or form.",
+      "AI turns the notes into sections: summary, included work, exclusions, assumptions, access needs, and items to confirm.",
+      "It lists anything vague in your notes as an open question instead of filling the gap.",
+      "The scope arrives as a draft in your docs folder; you fix it and add your own pricing.",
+      "The approved scope goes to the customer with the estimate, so everyone agrees on what is and is not included."
+    ],
+    "guardrail": "The owner checks every line, adds the pricing themselves, and confirms code, permit and safety items before anything goes to the customer.",
+    "tools": "Voice memo or Google Form, Zapier or Make, Google Docs, Claude or ChatGPT",
+    "prompt": "You are a project coordinator for [company name], a [trade, e.g. HVAC / remodeling / landscaping] company in [town].\nBelow are rough notes from a site visit. Turn them into a written scope of work.\n\nNotes:\n[paste notes]\n\nOutput these headings: Project summary; Included work; Exclusions; Assumptions; Access and site conditions; Items to confirm.\nRules: use only what the notes say. If a detail is missing or unclear, put it under Items to confirm as a question, do not guess it. Do not include prices, hours, permit requirements or code claims; if the notes mention any, list them under Items to confirm for the owner to check. Keep each line under 20 words and use plain language a homeowner would understand.",
+    "source_name": "Contractor ChatGPT prompt guides (web search results)",
+    "source_url": "https://theaicareerlab.com/blog/how-to-write-a-trades-estimate-with-ai",
+    "verification_note": "Reasoned through messy notes with an unclear attic access detail: the output lists it as a question, omits price and permit claims, and keeps sections in the fixed order.",
+    "scores": {
+      "icp": 0.9,
+      "buildable": 0.9,
+      "specific": 0.85,
+      "original": 0.85,
+      "safety": 0.95,
+      "prompt_quality": 0.9
+    },
+    "weighted_score": 0.893,
+    "status": "queued",
+    "gates": {
+      "G1": "pass",
+      "G2": "pass",
+      "G3": "pass",
+      "G4": "pass",
+      "G5": "pass",
+      "G6": "pass",
+      "G7": "pass"
+    }
+  }
+]
