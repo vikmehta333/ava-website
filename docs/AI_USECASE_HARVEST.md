@@ -43,28 +43,40 @@ Never republish another author's write-up verbatim. (Prompts are short/functiona
 ## Status
 - First manual harvest run 2026-10-12 (proof): agentusecases.ai + web search surfaced real on-ICP patterns (Instagram-content automation, booking→calendar, review-reply, 3-step quote follow-up). The 18 launch cards were Ava-drafted (plausible, unverified) — the harvest replaces/augments them with sourced + verified ones over time.
 
-## Runner — updated 2026-12-12 (now LOCAL)
-The nightly harvest ran as a cloud scheduled task ("Nightly AI Use-Case Harvest",
-trig_014qNBteLpjGseZJeYbyddcs) until 2026-12-08. From 2026-12-09 its runs kept
-succeeding but the final `git push` was refused with **403 push_denied** — the cloud
-session's GitHub credential lost write access to vikmehta333/ava-website — so four
-nights of queued drafts died in the discarded sandbox (C1/C6 alerts on 12-12).
+## Runner — updated 2026-12-16 (back to CLOUD; local disabled)
+The nightly harvest runs as a **cloud scheduled task** — "Nightly AI Use-Case Harvest",
+`trig_014qNBteLpjGseZJeYbyddcs`, cron `0 7 * * *` UTC (= 1 AM CST). This is PRIMARY and
+runs even when Vik's Mac is off.
 
-Fixed by moving the harvest onto Vik's Mac, the one actor with BOTH working WebSearch
-and working git push. NOTE: a raw launchd + `claude -p` job does NOT work here — the
-standalone CLI's stored OAuth token is invalid (401); only the desktop app's auth is
-live. So the harvest runs as a **local scheduled task** (same mechanism as
-`the-organizer` / `cermak-newmed-ads-daily`), which runs a Claude agent with valid auth.
-- Local scheduled task `ava-usecase-harvest` (~/.claude/scheduled-tasks/) — nightly.
-  Its prompt reads `harvest_prompt.md`, writes the queue file + digest, then calls the
-  helper below. Caveat: local scheduled tasks run only while the Claude desktop app is
-  open and the Mac is awake; if closed when due, the run happens on next app launch.
-- `harvest_prompt.md` (repo root) — the agent instructions (single source of truth).
-- `harvest_commit.sh` (repo root) — deterministic lock + commit + rebase + push helper
-  the agent calls, so git is never left to the agent.
-- `.pipeline.lock` — a mutex shared with `reindex.sh` so the harvest and the 6 AM
-  reindex never run `git rebase`/`push` at the same time on a wake.
-- The cloud routine (trig_014qNBteLpjGseZJeYbyddcs) is DISABLED (not deleted). Re-enable
-  it only if the cloud session regains push access to vikmehta333/ava-website.
-- OPTIONAL more-robust upgrade: run `claude setup-token` once to mint a headless CLI
+### History of the push outage (resolved)
+From 2026-12-09 the cloud runs kept succeeding but the final `git push` was refused with
+**403 push_denied** — four nights of queued drafts died in the discarded sandbox (C1/C6
+alerts on 12-12). Root cause (found 12-15 via `check_repo_access` + `gh api collaborators`):
+the cloud routine pushes over its **caller_account** OAuth route as GitHub user **`vik967`**,
+which was NOT a write-collaborator on the (public) `vikmehta333/ava-website` — it could
+clone but not push. The repo's only write principal was the owner, `vikmehta333`, which is
+why the *local* Mac push always worked (the Mac's active `gh` account is `vikmehta333`).
+
+Fixed 2026-12-15 by:
+1. Granting **`vik967` write access** to the repo (`gh api -X PUT .../collaborators/vik967
+   -f permission=push`, then accepted the invite as `vik967`).
+2. Vik reconnecting claude.ai's GitHub connection as the owner `vikmehta333`.
+Either alone would fix it; both are in place. Verified: a manual run pushed cleanly
+(`ed127eb..9b50b06`, then the 12-16 cron run pushed `5a2b724`). Note: an OAuth-connector
+reconnect alone does NOT change the routine's push identity — the collaborator grant is
+the load-bearing fix.
+
+### Local harvest — DISABLED (standby backup)
+A local Mac fallback (`ava-usecase-harvest` scheduled task + `harvest_prompt.md` +
+`harvest_commit.sh` + `.pipeline.lock` mutex) was built 12-12 as a stopgap during the
+outage. It is now **disabled** (not deleted) because the publisher reads only ONE file per
+night (`queue/<date>.json`, exact filename — see `cloud-functions/ava-usecase-publisher/main.py`),
+so two harvesters can't both publish without colliding on that filename. Cloud is the sole
+harvester. If the cloud push ever breaks again (the 7 AM health-check will flag it), re-enable
+the local task with `enabled: true` as the stopgap while the cloud side is repaired.
+NOTE on the local runner: a raw launchd + `claude -p` job does NOT work — the standalone
+CLI's stored OAuth token is invalid (401); only the desktop app's auth is live, which is
+why the fallback is a desktop scheduled task. The files above stay in the repo for that
+re-enable path.
+- OPTIONAL more-robust local upgrade: run `claude setup-token` once to mint a headless CLI
   token; then a launchd job could run the harvest on Mac-wake without the app open.
