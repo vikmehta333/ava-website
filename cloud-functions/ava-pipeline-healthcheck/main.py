@@ -6,7 +6,7 @@ is wrong (plus a short weekly all-clear). Exists because the pipeline has failed
 silently twice: queue files dropped by .gitignore, and a publish that never ran.
 
 Checks:
-  C1  Harvest ran last night        -> a digest file exists for today
+  C1  Harvest output landed         -> a digest file exists for today (run OR push can break this)
   C2  Queue file committed          -> queue/<today>.json exists (the .gitignore trap)
   C3  Digest/queue reconcile        -> every "passed" item is in the queue file
   C4  Everything queued is live     -> no item queued in the last 3 days is missing
@@ -103,7 +103,10 @@ def healthcheck(request):
         digest = digest_yday
     else:
         problems.append(
-            f"C1 HARVEST DID NOT RUN — no digest for {today} or {yesterday}.")
+            f"C1 NO DIGEST IN THE REPO for {today} or {yesterday} — the harvest either did "
+            f"not run, or it ran and failed to commit/push. This check only sees GitHub, so "
+            f"it cannot tell which. Read the harvest's last run log before assuming it did "
+            f"not run: a refused `git push` (403) and a sleeping Mac both look like this.")
 
     queue_raw = gh_file(f"data/usecases/queue/{today}.json")
     passed = re.findall(r'^- \*\*([a-z0-9-]+)\*\*', digest or "", re.M)
@@ -126,16 +129,34 @@ def healthcheck(request):
     # C6 DROUGHT — consecutive nights producing nothing. A single empty night is a
     # valid outcome, but a STREAK means the pipeline is broken (this is exactly how
     # 17 nights of zero output went unnoticed: every night looked individually fine).
-    streak, DROUGHT_LIMIT = 0, 3
+    # A queue file can be missing for two very different reasons, and naming the wrong
+    # one costs days. If the DIGEST is missing too, the run's output never reached the
+    # repo at all -- a run or push failure. If the digest IS there, the harvest ran,
+    # committed, and genuinely passed nothing -- a sourcing problem.
+    # Dec 2026: four nights were reported as "producing nothing / check Source health"
+    # while the harvest was finding plenty and failing on a 403 push. Hence the split.
+    streak, digestless, DROUGHT_LIMIT = 0, 0, 3
     for d in range(0, 14):
         day = today - datetime.timedelta(days=d)
         if gh_file(f"data/usecases/queue/{day}.json"):
             break
+        if not gh_file(f"data/usecases/digest/{day}.md"):
+            digestless += 1
         streak += 1
-    if streak >= DROUGHT_LIMIT:
+    if streak >= DROUGHT_LIMIT and digestless >= streak - 1:
         problems.append(
-            f"C6 DROUGHT — {streak} consecutive night(s) with no queue file. The harvest is "
-            f"running but producing nothing; check the latest digest's 'Source health' section.")
+            f"C6 NOTHING IS REACHING THE REPO — {streak} night(s) with no queue file, and "
+            f"{digestless} of those with no digest either. The harvest's output is not "
+            f"landing at all, so this is a RUN or PUSH failure, NOT a sourcing problem. "
+            f"Start with the harvest's last run log, not 'Source health' — the run may be "
+            f"finding plenty and failing at the very end. Common causes: `git push` refused "
+            f"with 403 (the runner lost push access to the repo), or the Mac asleep if the "
+            f"harvest runs as a local task.")
+    elif streak >= DROUGHT_LIMIT:
+        problems.append(
+            f"C6 DROUGHT — {streak} consecutive night(s) with no queue file, but digests ARE "
+            f"landing, so the harvest is running and committing and genuinely passing nothing "
+            f"through the gates. Check the latest digest's 'Source health' section.")
     elif streak:
         notes.append(f"{streak} night(s) since the last queued batch (under the {DROUGHT_LIMIT}-night limit)")
 
