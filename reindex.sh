@@ -37,13 +37,35 @@ cd "$REPO" || exit 1
   # (refresh --go rewrites a timestamp every run, which would otherwise commit daily).
   DRIFT=$(/usr/bin/python3 scripts/refresh_library.py | awk -F': ' '/missing from index/{print $2}')
   if [ "${DRIFT:-0}" -gt 0 ]; then
-    /usr/bin/python3 scripts/refresh_library.py --go
-    git add data/usecases/library.json data/usecases/queue/
-    git -c user.name="Vik Mehta" -c user.email="vik@velocitylogicgroup.com" \
+    # The --go pass hits the live WordPress API and CAN time out (seen 2026-12-16).
+    # If it does, library.json is untouched and there is nothing to commit -- we must
+    # NOT then claim success. Retry once, then report the failure honestly.
+    if ! /usr/bin/python3 scripts/refresh_library.py --go; then
+      echo "$(date): refresh --go FAILED (1st try) -- retrying once in 30s"
+      sleep 30
+      if ! /usr/bin/python3 scripts/refresh_library.py --go; then
+        echo "$(date): REINDEX FAILED -- refresh --go errored twice (site unreachable?).
+  library.json is STILL ${DRIFT} behind. C7 in the 7 AM health check will flag this.
+  Fix: run scripts/refresh_library.py --go by hand and commit."
+        exit 0
+      fi
+    fi
+    # -f because .gitignore blanket-ignores *.json: a NEW queue file is silently
+    # skipped by a plain `git add`, which is how drafts have been lost before.
+    git add -f data/usecases/library.json data/usecases/queue/
+    # Gate the success message on an actual commit, not on push's exit code --
+    # `git push` returns 0 for an up-to-date no-op, which is how this script
+    # reported "reindexed +9, pushed" on 2026-12-16 having committed nothing.
+    if git -c user.name="Vik Mehta" -c user.email="vik@velocitylogicgroup.com" \
         commit -q -m "Daily reindex: +${DRIFT} use case(s) into library.json
 
-Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>"
-    git push origin main && echo "$(date): reindexed +${DRIFT}, pushed"
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>"; then
+      git push origin main && echo "$(date): reindexed +${DRIFT}, pushed" \
+        || echo "$(date): reindex committed +${DRIFT} but PUSH FAILED -- commit is local only."
+    else
+      echo "$(date): drift reported ${DRIFT} but nothing staged to commit -- NOT pushed.
+  Treat as a FAILED reindex; library.json may still be behind."
+    fi
   else
     # No drift, but still push if a rebased local commit (e.g. backup) is waiting.
     git push origin main 2>/dev/null && echo "$(date): no drift; pushed pending local commit(s)" \
