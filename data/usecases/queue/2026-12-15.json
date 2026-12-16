@@ -24,7 +24,8 @@
    "safety": 0.95,
    "prompt_quality": 0.9
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24555
  },
  {
   "slug": "suggest-internal-links-for-every-new-blog-post",
@@ -51,7 +52,8 @@
    "safety": 0.95,
    "prompt_quality": 0.9
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24556
  },
  {
   "slug": "new-hire-first-week-checklist-the-day-an-offer-is-accepted",
@@ -78,7 +80,8 @@
    "safety": 0.95,
    "prompt_quality": 0.9
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24557
  },
  {
   "slug": "handoff-note-when-a-customer-conversation-changes-hands",
@@ -105,7 +108,8 @@
    "safety": 0.95,
    "prompt_quality": 0.9
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24558
  },
  {
   "slug": "two-pages-competing-for-the-same-search-monthly-check",
@@ -132,6 +136,7 @@
    "safety": 0.95,
    "prompt_quality": 0.9
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24559
  }
 ]

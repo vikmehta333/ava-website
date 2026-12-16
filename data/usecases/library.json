@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-11-08",
  "hub_page_id": 24305,
- "count": 132,
+ "count": 141,
  "items": [
   {
    "id": 24352,
@@ -1140,7 +1140,79 @@
    "page_id": 24547,
    "published_at": "2026-12-13T09:00:29",
    "source_name": "Zapier 'translate incoming messages and reply' template and n8n multi-channel AI translation workflow (search results)"
+  },
+  {
+   "slug": "custom-food-order-request-to-lead-time-and-allergen-check",
+   "title": "Custom cake and catering requests checked for lead time and allergens before you reply",
+   "category": "lead",
+   "page_id": 24552,
+   "published_at": "2026-12-16T09:00:19",
+   "source_name": "Zapier templates and Jotform bakery order agent search results"
+  },
+  {
+   "slug": "handoff-note-when-a-customer-conversation-changes-hands",
+   "title": "Write a handoff note whenever a customer conversation moves to someone else",
+   "category": "cs",
+   "page_id": 24558,
+   "published_at": "2026-12-16T09:00:53",
+   "source_name": "ActiveCampaign recipe 'hand off conversations with AI summaries' and Salesmessage handoff notes (search results)"
+  },
+  {
+   "slug": "membership-cancel-request-to-one-matched-offer-draft",
+   "title": "Cancel request in, one fitting offer drafted for you to approve",
+   "category": "cs",
+   "page_id": 24551,
+   "published_at": "2026-12-16T09:00:12",
+   "source_name": "n8n workflow gallery / Zapier membership automation results"
+  },
+  {
+   "slug": "new-hire-first-week-checklist-the-day-an-offer-is-accepted",
+   "title": "Give every new hire a clear first-week checklist the day they say yes",
+   "category": "ops",
+   "page_id": 24557,
+   "published_at": "2026-12-16T09:00:52",
+   "source_name": "Zapier onboarding checklist and AI welcome message templates (search results)"
+  },
+  {
+   "slug": "policy-renewal-review-outreach-drafts-for-independent-agents",
+   "title": "Policy renewal review invitations drafted 60 days out for your agent to approve",
+   "category": "sales",
+   "page_id": 24553,
+   "published_at": "2026-12-16T09:00:26",
+   "source_name": "Insurance renewal automation guides (web search results)"
+  },
+  {
+   "slug": "shift-swap-requests-checked-against-your-rules-before-the-manager-sees-them",
+   "title": "Check every shift-swap request against your own rules before it reaches you",
+   "category": "ops",
+   "page_id": 24555,
+   "published_at": "2026-12-16T09:00:44",
+   "source_name": "n8n template: shift-swap request validation with AI verdict and rule-based manager review (search results)"
+  },
+  {
+   "slug": "site-visit-notes-to-written-scope-with-exclusions-and-open-questions",
+   "title": "Site-visit notes turned into a written scope with exclusions and open questions",
+   "category": "sales",
+   "page_id": 24554,
+   "published_at": "2026-12-16T09:00:27",
+   "source_name": "Contractor ChatGPT prompt guides (web search results)"
+  },
+  {
+   "slug": "suggest-internal-links-for-every-new-blog-post",
+   "title": "Get internal link suggestions for every new blog post before you publish",
+   "category": "seo",
+   "page_id": 24556,
+   "published_at": "2026-12-16T09:00:49",
+   "source_name": "n8n template: suggest SEO internal links using Search Console, Claude and Google Sheets (search results)"
+  },
+  {
+   "slug": "two-pages-competing-for-the-same-search-monthly-check",
+   "title": "Find the pages on your site that are competing with each other in search",
+   "category": "seo",
+   "page_id": 24559,
+   "published_at": "2026-12-16T09:00:54",
+   "source_name": "n8n template: detect cannibalized keywords and competing pages with Google Search Console (search results)"
   }
  ],
- "refreshed_from_live_at": "2026-12-13T06:20:58"
+ "refreshed_from_live_at": "2026-12-16T09:18:15"
 }
