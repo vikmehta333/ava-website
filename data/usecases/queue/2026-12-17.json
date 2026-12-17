@@ -35,7 +35,8 @@
    "G6": "pass",
    "G7": "pass"
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24561
  },
  {
   "slug": "check-a-draft-estimate-against-your-last-similar-jobs",
@@ -73,7 +74,8 @@
    "G6": "pass",
    "G7": "pass"
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24562
  },
  {
   "slug": "team-huddle-voice-memo-to-owned-action-list",
@@ -111,6 +113,7 @@
    "G6": "pass",
    "G7": "pass"
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24563
  }
 ]

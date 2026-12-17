@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-11-08",
  "hub_page_id": 24305,
- "count": 141,
+ "count": 144,
  "items": [
   {
    "id": 24352,
@@ -1212,7 +1212,31 @@
    "page_id": 24559,
    "published_at": "2026-12-16T09:00:54",
    "source_name": "n8n template: detect cannibalized keywords and competing pages with Google Search Console (search results)"
+  },
+  {
+   "slug": "check-a-draft-estimate-against-your-last-similar-jobs",
+   "title": "Check a draft estimate against your own last few similar jobs before it goes out",
+   "category": "sales",
+   "page_id": 24562,
+   "published_at": "2026-12-17T09:00:23",
+   "source_name": "n8n workflow gallery (home-service quote + price book workflows)"
+  },
+  {
+   "slug": "event-business-cards-to-same-day-follow-up-drafts",
+   "title": "Turn the business cards from a local event into follow-up drafts before you get home",
+   "category": "lead",
+   "page_id": 24561,
+   "published_at": "2026-12-17T09:00:22",
+   "source_name": "n8n workflow gallery (business card OCR + follow-up)"
+  },
+  {
+   "slug": "team-huddle-voice-memo-to-owned-action-list",
+   "title": "Turn your five-minute team huddle into a list of who does what by when",
+   "category": "ops",
+   "page_id": 24563,
+   "published_at": "2026-12-17T09:00:29",
+   "source_name": "n8n workflow gallery (meeting recording to action items workflows)"
   }
  ],
- "refreshed_from_live_at": "2026-12-16T09:18:15"
+ "refreshed_from_live_at": "2026-12-17T06:54:38"
 }
