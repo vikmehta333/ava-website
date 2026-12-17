@@ -1,0 +1,116 @@
+[
+ {
+  "slug": "event-business-cards-to-same-day-follow-up-drafts",
+  "category": "lead",
+  "title": "Turn the business cards from a local event into follow-up drafts before you get home",
+  "one_liner": "Snap a photo of each card you collect at a networking night or trade show, and AI logs the contact and drafts a short, personal follow-up for you to approve.",
+  "steps": [
+   "Photograph each card (or a note about the person) and send it to a Telegram chat, a shared Drive folder, or a form.",
+   "An OCR or vision step reads the name, company, role, email and phone into a new row in a Google Sheet, flagging anything it could not read.",
+   "The workflow checks the sheet for an existing row with the same email or the same name and company, so nobody is added twice.",
+   "AI drafts a three-sentence follow-up using the one line you typed about the conversation, and saves it as a Gmail draft.",
+   "You open the drafts the next morning, fix anything wrong, and send them yourself."
+  ],
+  "guardrail": "Nothing is sent automatically: every follow-up is a Gmail draft you read first, and people are only emailed one-to-one about the conversation you actually had.",
+  "tools": "Telegram or Google Forms, Google Drive, n8n or Make, Google Sheets, Gmail drafts, Claude or ChatGPT (vision)",
+  "prompt": "You write follow-up email drafts for [your name] at [business name], a [type of business] in [town].\nI met this person at [event name] on [date].\nCard text as read by OCR (may contain errors): [OCR text]\nMy note on what we talked about: [one line from me]\n\nDo this:\n1. List the name, company, role, email and phone you can read. If any field is unclear or missing, write UNCLEAR next to it. Do not guess an email address.\n2. Write a follow-up email under 90 words. Mention the specific thing we talked about, offer one useful next step (a call, a quote visit, or a link to [page]), and sign off as [your name].\n3. Use a plain, friendly tone. No flattery, no claims about results, no pressure.\n4. Add one line at the end: 'Reply STOP and I won't email again.'\n5. If there is no email address or no note from me, do not write the email. Output NEEDS INFO and say what is missing.\nOutput the field list first, then the subject line, then the draft.",
+  "source_name": "n8n workflow gallery (business card OCR + follow-up)",
+  "source_url": "https://n8n.io/workflows/9643-extract-business-card-data-and-generate-follow-ups-with-google-vision-ocr-and-gpt-4-mini/",
+  "verification_note": "Reasoned through 3 inputs (clean card plus note; smudged email; card with no note): clean case yields fields plus a short, specific draft; smudged email is marked UNCLEAR rather than guessed; missing note returns NEEDS INFO.",
+  "scores": {
+   "icp": 0.85,
+   "buildable": 0.9,
+   "specific": 0.9,
+   "original": 0.9,
+   "safety": 0.9,
+   "prompt_quality": 0.9
+  },
+  "weighted_score": 0.89,
+  "gates": {
+   "G1": "pass",
+   "G2": "pass",
+   "G3": "pass",
+   "G4": "pass",
+   "G5": "pass",
+   "G6": "pass",
+   "G7": "pass"
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "check-a-draft-estimate-against-your-last-similar-jobs",
+  "category": "sales",
+  "title": "Check a draft estimate against your own last few similar jobs before it goes out",
+  "one_liner": "Before an estimate is sent, AI compares it with your past jobs of the same type and flags a price or line item that looks out of step, so you can look twice.",
+  "steps": [
+   "When a draft estimate is marked ready, a workflow pulls its job type, size and total from your estimate sheet or job software.",
+   "It looks up your last five to ten finished jobs of the same type and size from a Google Sheet you already keep.",
+   "AI compares the draft with those jobs and lists anything that is far above or below them, or any line item the past jobs usually have that this one lacks.",
+   "The result is posted to you as a short note beside the draft, with the past jobs it compared against.",
+   "You change the estimate or leave it as is, then send it yourself."
+  ],
+  "guardrail": "AI never changes a price or sends an estimate; it only raises questions, and you make the call using what you know about the site.",
+  "tools": "Jobber, Housecall Pro or a Google Sheet of past jobs, Zapier or n8n, Slack or email, Claude or ChatGPT",
+  "prompt": "You are a second pair of eyes on estimates for [business name], a [trade, e.g. painting / HVAC / landscaping] company.\nDraft estimate:\nJob type: [job type]\nSize or scope: [size or scope]\nLine items and prices: [line items]\nTotal: [total]\n\nOur last finished jobs of this type (from our own records):\n[paste rows: date, size, total, line items, notes]\n\nDo this:\n1. Compare the draft total and each line item to those past jobs only. Do not use outside price knowledge.\n2. List up to 3 things that look different from our usual: a total well above or below the past range for this size, a line item we usually include that is missing, or a line item that is unusually large.\n3. For each, say which past job(s) you compared and what the difference is, in one sentence.\n4. If fewer than 3 past jobs are provided, say 'Not enough history to compare' and stop.\n5. Do not suggest a new price. End with one question I should answer before sending.\nKeep the whole note under 120 words.",
+  "source_name": "n8n workflow gallery (home-service quote + price book workflows)",
+  "source_url": "https://n8n.io/workflows/19174-quote-and-dispatch-home-service-jobs-from-forms-with-openai-google-sheets-and-slack/",
+  "verification_note": "Reasoned through 3 inputs (total far above past range; missing disposal line item; only 2 past jobs): first two give named-job comparisons with no new price; third returns 'Not enough history to compare'.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.85,
+   "specific": 0.85,
+   "original": 0.85,
+   "safety": 0.95,
+   "prompt_quality": 0.9
+  },
+  "weighted_score": 0.883,
+  "gates": {
+   "G1": "pass",
+   "G2": "pass",
+   "G3": "pass",
+   "G4": "pass",
+   "G5": "pass",
+   "G6": "pass",
+   "G7": "pass"
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "team-huddle-voice-memo-to-owned-action-list",
+  "category": "ops",
+  "title": "Turn your five-minute team huddle into a list of who does what by when",
+  "one_liner": "Record the morning or weekly huddle on your phone, and AI writes down each task with an owner and a due date, flagging anything nobody clearly took.",
+  "steps": [
+   "Record the huddle on a phone and drop the audio file into a shared Drive folder.",
+   "A workflow transcribes the recording with a speech-to-text service.",
+   "AI pulls out each task, who said they would do it, and any date mentioned, and marks any task with no clear owner or date.",
+   "Each task becomes a row in a Google Sheet, and a short summary posts to the team's Slack or group chat.",
+   "You skim the list the same day and fix any owner or date it got wrong."
+  ],
+  "guardrail": "Only tasks someone clearly said out loud are listed, unclear ones are flagged for you instead of guessed, and the recording stays in your own Drive.",
+  "tools": "Phone voice recorder, Google Drive, n8n or Make, AssemblyAI or Whisper, Google Sheets, Slack, Claude or ChatGPT",
+  "prompt": "You turn a transcript of a short team huddle at [business name] into an action list.\nHuddle date: [date]\nPeople present: [names]\nTranscript: [transcript]\n\nDo this:\n1. List every task someone committed to or was asked to do. Skip general discussion.\n2. For each task give: task in under 12 words, owner (the person who said they would do it, or was clearly assigned it), due date (only if a date or day was said, otherwise 'none stated').\n3. If no owner is clear, write owner: NEEDS OWNER. If the transcript is unclear about what was meant, write NEEDS CHECK and quote the few words you were unsure about.\n4. Never invent a task, owner or date. If the audio seems cut off or garbled, say so.\n5. Finish with a two-sentence summary for the team chat.\nOutput as a table with columns Task | Owner | Due | Flag.",
+  "source_name": "n8n workflow gallery (meeting recording to action items workflows)",
+  "source_url": "https://n8n.io/workflows/17028-route-meeting-action-items-to-slack-using-gmail-openai-and-google-sheets/",
+  "verification_note": "Reasoned through 3 inputs (clear assignments; 'someone should call the supplier'; garbled audio segment): clear ones map to owner and date, the vague one becomes NEEDS OWNER, garbled text is flagged rather than turned into a task.",
+  "scores": {
+   "icp": 0.85,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.85,
+   "safety": 0.9,
+   "prompt_quality": 0.9
+  },
+  "weighted_score": 0.875,
+  "gates": {
+   "G1": "pass",
+   "G2": "pass",
+   "G3": "pass",
+   "G4": "pass",
+   "G5": "pass",
+   "G6": "pass",
+   "G7": "pass"
+  },
+  "status": "queued"
+ }
+]
