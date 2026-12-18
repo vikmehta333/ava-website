@@ -35,7 +35,8 @@
    "G6": "pass",
    "G7": "pass"
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24565
  },
  {
   "slug": "this-week-in-your-town-post-drafted-from-local-events",
@@ -73,7 +74,8 @@
    "G6": "pass",
    "G7": "pass"
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24566
  },
  {
   "slug": "weekly-first-reply-time-report-for-new-leads",
@@ -111,6 +113,7 @@
    "G6": "pass",
    "G7": "pass"
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24567
  }
 ]

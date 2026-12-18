@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-11-08",
  "hub_page_id": 24305,
- "count": 144,
+ "count": 147,
  "items": [
   {
    "id": 24352,
@@ -1236,7 +1236,31 @@
    "page_id": 24563,
    "published_at": "2026-12-17T09:00:29",
    "source_name": "n8n workflow gallery (meeting recording to action items workflows)"
+  },
+  {
+   "slug": "local-press-request-reply-drafts-for-owner-approval",
+   "title": "Answer the press and expert-source requests that fit your business, with every reply drafted for you to approve",
+   "category": "marketing",
+   "page_id": 24565,
+   "published_at": "2026-12-18T09:00:28",
+   "source_name": "n8n workflow gallery (journalist request scoring and pitch drafting)"
+  },
+  {
+   "slug": "this-week-in-your-town-post-drafted-from-local-events",
+   "title": "Draft a short 'this week in town' post from local events, ready for you to pick and approve",
+   "category": "content",
+   "page_id": 24566,
+   "published_at": "2026-12-18T09:00:29",
+   "source_name": "n8n workflow gallery (local event monitor and digest templates)"
+  },
+  {
+   "slug": "weekly-first-reply-time-report-for-new-leads",
+   "title": "See how fast you really answer new leads, in one short report every Monday",
+   "category": "lead",
+   "page_id": 24567,
+   "published_at": "2026-12-18T09:00:30",
+   "source_name": "n8n workflow gallery and Zapier templates (lead response time logging and SLA monitoring)"
   }
  ],
- "refreshed_from_live_at": "2026-12-17T06:54:38"
+ "refreshed_from_live_at": "2026-12-18T06:30:11"
 }
