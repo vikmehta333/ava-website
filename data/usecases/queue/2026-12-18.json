@@ -1,0 +1,116 @@
+[
+ {
+  "slug": "local-press-request-reply-drafts-for-owner-approval",
+  "category": "marketing",
+  "title": "Answer the press and expert-source requests that fit your business, with every reply drafted for you to approve",
+  "one_liner": "Journalist request emails from sources like HARO, Qwoted or Featured pile up unread. AI picks out the few that fit your trade and drafts a short, honest reply for you to edit and send yourself.",
+  "steps": [
+   "Send the request emails to one Gmail label, or let a scheduled workflow pull them from the service you use.",
+   "A workflow splits each email into separate requests and saves them to a Google Sheet with the topic, outlet, deadline and question.",
+   "AI checks each request against a short profile you wrote (your trade, your town, what you can honestly speak about) and marks it FIT, MAYBE or SKIP.",
+   "For FIT requests, AI drafts a reply of under 150 words using only facts from your profile, saved as a Gmail draft.",
+   "You read the drafts, add anything real from your own experience, and send the ones you want before the deadline."
+  ],
+  "guardrail": "Nothing is sent automatically: every reply is a Gmail draft you edit, and the draft may only use facts from your profile, so no invented numbers, credentials or quotes.",
+  "tools": "Gmail, Google Sheets, n8n or Make, Claude or ChatGPT",
+  "prompt": "You help [owner name], owner of [business name], a [type of business] in [town, state], respond to journalist and expert-source requests.\nOwner profile (the ONLY facts you may use): [years in business, services, licences, areas of real experience, 2-3 real things you can speak about]\nRequest as received:\nOutlet: [outlet]\nDeadline: [deadline]\nQuestion: [journalist's question and any requirements]\n\nDo this:\n1. Label the request FIT, MAYBE or SKIP. FIT means the question is squarely about something in the profile. If the request wants credentials, figures or experience the profile does not contain, label it SKIP and say why in one line.\n2. If SKIP, stop there.\n3. If FIT or MAYBE, write a reply under 150 words: one line on who [owner name] is, a direct answer to the question, and one practical tip a reader could use. Use plain language.\n4. Use only facts from the profile. Do not invent statistics, client stories, quotes, awards or results. If the answer needs a number you do not have, write [OWNER TO ADD REAL EXAMPLE] instead.\n5. End with the deadline and one line telling the owner what to check before sending.\nOutput: label, one-line reason, then the draft.",
+  "source_name": "n8n workflow gallery (journalist request scoring and pitch drafting)",
+  "source_url": "https://n8n.io/workflows/20338-score-journalist-requests-and-draft-press-pitches-with-apify-openai-google-sheets-and-telegram/",
+  "verification_note": "Reasoned through 3 inputs (plumber asked about frozen pipes: FIT with draft; request for a CPA on tax law: SKIP; FIT request needing a statistic not in profile: placeholder inserted, no invented figure).",
+  "scores": {
+   "icp": 0.85,
+   "buildable": 0.85,
+   "specific": 0.85,
+   "original": 0.9,
+   "safety": 0.9,
+   "prompt_quality": 0.9
+  },
+  "weighted_score": 0.87,
+  "gates": {
+   "G1": "pass",
+   "G2": "pass",
+   "G3": "pass",
+   "G4": "pass",
+   "G5": "pass",
+   "G6": "pass",
+   "G7": "pass"
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "this-week-in-your-town-post-drafted-from-local-events",
+  "category": "content",
+  "title": "Draft a short 'this week in town' post from local events, ready for you to pick and approve",
+  "one_liner": "Customers like a business that knows what's happening nearby. Each Thursday, AI turns the week's local events into a short post or email draft, and you choose which ones make the cut.",
+  "steps": [
+   "Each Thursday a scheduled workflow collects the coming week's events from sources you are allowed to use, such as a town calendar feed, a library or chamber of commerce page, or events you add by hand to a sheet.",
+   "The workflow filters to your town and the next seven days, removes duplicates, and writes them to a Google Sheet with date, place and link.",
+   "AI drafts a short post or email listing the best five, each with one line, plus an optional single line about how your business fits in.",
+   "The draft lands in Gmail drafts or your social scheduler as a draft.",
+   "You delete any event you are unsure about, check the dates against the links, and publish it yourself."
+  ],
+  "guardrail": "You check every date, time and link against the event's own page before posting, and nothing publishes without your approval.",
+  "tools": "Google Sheets, n8n or Make, an RSS or calendar feed from the town or chamber, Gmail drafts or a social scheduler, Claude or ChatGPT",
+  "prompt": "You write a short weekly local-events post for [business name], a [type of business] in [town].\nTone: warm, neighborly, plain. No hype.\nEvents from this week's sheet (date | name | place | link | notes): [event rows]\n\nDo this:\n1. Ignore any row missing a date, place or link, and list those at the end under NEEDS CHECKING.\n2. Pick the five events most useful to [target customers, e.g. local families / homeowners]. Put them in date order.\n3. For each, write one line: day, name, place. Do not add details that are not in the row, such as prices, times or ages.\n4. Add a two-sentence opener and, only if it is natural, one line about how [business name] relates to the week (for example [seasonal offer or open hours]). Do not mention discounts unless they appear in [approved offer].\n5. Keep the whole post under 150 words.\nOutput: the post, then NEEDS CHECKING, then a reminder to confirm every date against its link before posting.",
+  "source_name": "n8n workflow gallery (local event monitor and digest templates)",
+  "source_url": "https://n8n.io/workflows/5972",
+  "verification_note": "Reasoned through 3 inputs (8 clean rows: picks 5 in date order using only row facts; row with no date: moved to NEEDS CHECKING; no offer supplied: no discount line).",
+  "scores": {
+   "icp": 0.85,
+   "buildable": 0.85,
+   "specific": 0.85,
+   "original": 0.9,
+   "safety": 0.9,
+   "prompt_quality": 0.9
+  },
+  "weighted_score": 0.87,
+  "gates": {
+   "G1": "pass",
+   "G2": "pass",
+   "G3": "pass",
+   "G4": "pass",
+   "G5": "pass",
+   "G6": "pass",
+   "G7": "pass"
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "weekly-first-reply-time-report-for-new-leads",
+  "category": "lead",
+  "title": "See how fast you really answer new leads, in one short report every Monday",
+  "one_liner": "Most owners think they reply quickly. A simple lead log and a Monday summary show the real first-reply times, which leads waited longest, and what hours are the weak spot.",
+  "steps": [
+   "Each new web form, call or message lead is logged to a Google Sheet with the time it arrived.",
+   "When someone replies or calls back, a button, a Gmail label or a CRM status change stamps the first-reply time on that row.",
+   "Every Monday a workflow calculates minutes to first reply per lead, in business hours and outside them.",
+   "AI turns the numbers into five plain lines: the median, the slowest three leads, the worst day or time block, and leads never answered.",
+   "The summary lands in your inbox, and you decide what to change, such as coverage on the slow time block."
+  ],
+  "guardrail": "The report only measures and suggests; it never contacts a lead or changes staffing, and the owner decides what to do about slow spots.",
+  "tools": "Google Sheets, Gmail, n8n or Make, your form or CRM, Claude or ChatGPT",
+  "prompt": "You write a plain-English weekly report on lead response speed for [business name], a [type of business] in [town].\nBusiness hours: [days and hours].\nLead rows for the past 7 days (lead id | received at | first reply at, blank if none | source | service requested): [rows]\n\nDo this:\n1. For each lead, work out minutes from received to first reply. If first reply is blank, mark NO REPLY. Do not estimate missing times.\n2. Report: number of leads, number replied, median minutes to reply, and the three slowest leads by id.\n3. Say which day or time block had the slowest replies, but only if at least 3 leads support the claim. Otherwise say there is not enough data.\n4. List every NO REPLY lead with its source and service so the owner can follow up today.\n5. Finish with two practical suggestions tied to the numbers. Do not promise results or quote industry statistics.\n6. Keep it under 150 words. Use only the numbers in the rows.\nOutput the report only.",
+  "source_name": "n8n workflow gallery and Zapier templates (lead response time logging and SLA monitoring)",
+  "source_url": "https://n8n.io/workflows/8293-monitor-lead-response-time-sla-breaches-with-google-sheets-and-telegram-alerts",
+  "verification_note": "Reasoned through 3 inputs (10 leads with times: correct median and slowest three; two leads with blank reply: listed as NO REPLY, not averaged; only 2 weekend leads: says not enough data for a weekend claim).",
+  "scores": {
+   "icp": 0.85,
+   "buildable": 0.85,
+   "specific": 0.8,
+   "original": 0.85,
+   "safety": 0.9,
+   "prompt_quality": 0.9
+  },
+  "weighted_score": 0.86,
+  "gates": {
+   "G1": "pass",
+   "G2": "pass",
+   "G3": "pass",
+   "G4": "pass",
+   "G5": "pass",
+   "G6": "pass",
+   "G7": "pass"
+  },
+  "status": "queued"
+ }
+]
