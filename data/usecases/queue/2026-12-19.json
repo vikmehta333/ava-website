@@ -35,7 +35,8 @@
    "G6": "pass",
    "G7": "pass"
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24569
  },
  {
   "slug": "listing-description-and-caption-drafted-only-from-the-fact-sheet",
@@ -73,6 +74,7 @@
    "G6": "pass",
    "G7": "pass"
   },
-  "status": "queued"
+  "status": "published",
+  "page_id": 24570
  }
 ]
