@@ -1,0 +1,78 @@
+[
+ {
+  "slug": "showing-feedback-request-and-seller-recap-after-every-tour",
+  "category": "sales",
+  "title": "Ask every showing agent for feedback the same day, then hand the seller one plain recap",
+  "one_liner": "Sellers keep asking how the showings went, and feedback requests slip through the cracks. After each tour, a short question goes to the showing agent, and AI turns the replies into a recap you review and send to your client.",
+  "steps": [
+   "When a showing is marked complete on your calendar or showing sheet, a workflow waits a few hours and creates a Gmail draft to the showing agent with three short questions.",
+   "Replies are copied by the workflow into a Google Sheet row for that property, with the date and the agent's own words.",
+   "Once a week, or after five replies, AI groups the comments into price, condition, layout and location, quoting each comment as written.",
+   "The recap is saved as a Gmail draft addressed to the seller, with a line stating how many showings it covers.",
+   "You read it against the raw replies, soften or cut anything unfair, and send it yourself."
+  ],
+  "guardrail": "You send both the agent requests and the seller recap yourself after reading them, and AI may only summarize what agents actually wrote, never guess why a buyer passed.",
+  "tools": "Google Calendar or a showing sheet, Gmail drafts, Google Sheets, Zapier or Make, Claude or ChatGPT",
+  "prompt": "You help [agent name], a real estate agent at [brokerage name] in [town, state], write a showing feedback recap for the seller of [property address].\nFeedback rows (date | showing agent's reply, exactly as written): [pasted rows]\nNumber of showings in the period: [number]\n\nDo this:\n1. Sort each comment into one theme: Price, Condition, Layout, Location, Other. A comment can sit in two themes.\n2. Under each theme, list the comments as short direct quotes. Do not rewrite them or add reasons the agent did not give.\n3. Note any showing with no reply as 'No feedback received', and give the count.\n4. Write a closing paragraph of three sentences or fewer that only repeats patterns appearing in two or more comments. If no pattern repeats, say so.\n5. Do not suggest a price change, make predictions, or describe any buyer's family, age, religion, origin or other personal characteristics. If a comment includes one, leave it out and list it under FLAGGED FOR [agent name].\nTone: calm, factual, respectful of the seller.\nOutput: the recap, then FLAGGED FOR [agent name], then one reminder to check quotes against the original replies before sending.",
+  "source_name": "Zapier template (gather feedback from real estate agents after a property show) and Taskade showing-feedback workflow",
+  "source_url": "https://zapier.com/templates/details/2208c7c04ec1f67d6747c4f3c7d809c476bb200e1e527779fee13066ddec5570",
+  "verification_note": "Reasoned through 3 inputs (4 replies with a repeated 'dated kitchen' remark: Condition theme with quotes, pattern named; one reply mentioning a buyer's family: moved to FLAGGED; zero repeated themes: states no pattern and gives no advice).",
+  "scores": {
+   "icp": 0.85,
+   "buildable": 0.85,
+   "specific": 0.85,
+   "original": 0.9,
+   "safety": 0.9,
+   "prompt_quality": 0.9
+  },
+  "weighted_score": 0.87,
+  "gates": {
+   "G1": "pass",
+   "G2": "pass",
+   "G3": "pass",
+   "G4": "pass",
+   "G5": "pass",
+   "G6": "pass",
+   "G7": "pass"
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "listing-description-and-caption-drafted-only-from-the-fact-sheet",
+  "category": "content",
+  "title": "Turn a listing fact sheet into a description and social caption that only say what is true",
+  "one_liner": "Writing the same listing three ways eats an evening. You fill in a fact sheet once, AI drafts a description and a short caption from those facts alone, and a check step flags anything it added.",
+  "steps": [
+   "Fill in one row per listing in a Google Sheet: address, beds, baths, square footage, lot, year built, real features, and anything you want left out.",
+   "Marking the row Ready starts a workflow that sends the row to AI with the drafting rules.",
+   "AI returns a description, a short social caption, and a list of every fact it used.",
+   "A second AI pass compares the draft to the row and lists any claim that is not in the sheet.",
+   "You read the draft and the flag list, fix anything wrong, and paste it into your listing and social tools yourself."
+  ],
+  "guardrail": "Nothing is posted automatically, the draft may only use facts from your row, and you check it against your fair housing and MLS rules before it goes out.",
+  "tools": "Google Sheets, Zapier or Make, Claude or ChatGPT, Gmail drafts or a Sheet column for review",
+  "prompt": "You write listing copy for [agent name] at [brokerage name].\nFact sheet (the ONLY facts you may use): [address, beds, baths, square feet, lot size, year built, listed features, nearby places the agent confirmed]\nLeave out: [items to omit]\n\nDo this:\n1. Write a description of about [120] words in plain, warm language. Use only facts from the fact sheet. Do not invent features, renovations, views, school quality, neighborhood character or prices.\n2. Do not describe who would or should live here. Do not use words about buyers' family status, age, religion, race, origin, disability or similar characteristics.\n3. Write one social caption under [220] characters using the same facts, ending with [call to action, e.g. 'Message us for a showing'].\n4. List every fact you used, one per line, so the agent can tick them off.\n5. If a fact the agent might expect is missing, write [AGENT TO ADD] rather than guessing.\nOutput: DESCRIPTION, CAPTION, FACTS USED, MISSING.",
+  "source_name": "Zapier use-case page (generate and update tailored property descriptions with AI) and a third-party fact-sheet-to-MLS-description guide",
+  "source_url": "https://zapier.com/automation/use-case/using-ai-generate-and-update-tailored-property-descriptions",
+  "verification_note": "Reasoned through 3 inputs (complete sheet: description and caption using only listed facts with a FACTS USED list; sheet without lot size: lot size not mentioned and listed in MISSING; sheet saying 'great for young families': that phrasing excluded per rule 2).",
+  "scores": {
+   "icp": 0.85,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.9,
+   "safety": 0.9,
+   "prompt_quality": 0.9
+  },
+  "weighted_score": 0.88,
+  "gates": {
+   "G1": "pass",
+   "G2": "pass",
+   "G3": "pass",
+   "G4": "pass",
+   "G5": "pass",
+   "G6": "pass",
+   "G7": "pass"
+  },
+  "status": "queued"
+ }
+]
