@@ -1,0 +1,70 @@
+[
+  {
+    "slug": "read-subcontractor-insurance-certificates-and-chase-the-gaps",
+    "category": "ops",
+    "title": "Read every subcontractor insurance certificate that lands in your inbox and chase the ones with gaps",
+    "one_liner": "Certificates of insurance arrive as PDFs in your email. Each one gets read, logged in a sheet, and checked against your requirements, and anything short or expiring gets a drafted note for you to approve.",
+    "steps": [
+      "A new email with a PDF attachment arrives in a dedicated inbox label, such as 'Sub COIs'.",
+      "An AI step pulls out the company name, insurer, policy type, coverage limits and expiry date, and marks any field it can't read as 'unclear' rather than guessing.",
+      "The result is added as a row in your vendor sheet and compared with your minimum limits and the dates of any jobs they're booked on.",
+      "Certificates that are short, expired, expiring within 30 days or unclear go into a Needs Review column, with a polite request to the sub drafted in your Gmail drafts."
+    ],
+    "guardrail": "You approve every request before it is sent, and a certificate the AI could not read cleanly is checked by you against the PDF; the sheet is a reminder, never proof that someone is covered.",
+    "tools": [
+      "Gmail",
+      "Google Drive",
+      "Google Sheets",
+      "n8n or Zapier",
+      "ChatGPT or Claude"
+    ],
+    "prompt": "You are helping a [type of business, e.g. remodeling contractor] in [city] keep track of subcontractor insurance certificates. Below is the text of one certificate of insurance. Extract: company name, insurer, policy type (general liability, workers' comp, auto), each coverage limit, policy start date, and policy expiry date. If any field is missing or hard to read, write 'unclear' instead of guessing. Then compare against our minimums: general liability [amount], workers' comp [required: yes/no]. Reply as a short list with a status of OK, SHORT, EXPIRING (within 30 days of [today's date]) or NEEDS REVIEW, and one sentence of reasoning. If the status is not OK, draft a friendly two-sentence email to [subcontractor contact name] asking for an updated certificate, signed [your name]. Do not state that anyone is or is not covered; only report what the document says.\n\nCertificate text:\n[paste certificate text]",
+    "source_name": "n8n workflow library (vendor COI tracking template) and community subcontractor-certificate write-ups",
+    "source_url": "https://n8n.io/workflows/18553-track-vendor-insurance-cois-and-renewals-with-gmail-deepseek-sheets-discord-and-telegram/",
+    "verification_note": "Reasoned through a typical certificate: prompt forces 'unclear' for unreadable fields, applies the owner's minimums and a 30-day window, and drafts a short request only when not OK; it avoids coverage-validity claims.",
+    "scores": {
+      "icp": 0.85,
+      "buildable": 0.9,
+      "specific": 0.9,
+      "original": 0.9,
+      "safety": 0.9,
+      "prompt_quality": 0.9,
+      "weighted": 0.89
+    },
+    "status": "queued"
+  },
+  {
+    "slug": "send-every-reference-the-same-approved-questions-and-line-up-the-answers",
+    "category": "ops",
+    "title": "Send every finalist's references the same approved questions, then line up the answers side by side",
+    "one_liner": "Once you choose to check references, each one gets the same short question list by email, and the replies are lined up in one sheet so you compare like with like.",
+    "steps": [
+      "You add a finalist and their reference contacts to a sheet and tick 'Candidate agreed to reference checks'.",
+      "That tick sends each reference a short, friendly email with your fixed list of questions and a reply-by date.",
+      "When replies come in, an AI step turns each into a short summary per question and quotes the exact words behind each point.",
+      "You get one comparison sheet per finalist, with unanswered questions and non-replies clearly marked."
+    ],
+    "guardrail": "The AI never ranks candidates or recommends who to hire; you read the raw replies, make the call, and remove any detail the law says you can't weigh.",
+    "tools": [
+      "Google Sheets",
+      "Gmail",
+      "Google Forms (optional)",
+      "n8n or Zapier",
+      "ChatGPT or Claude"
+    ],
+    "prompt": "You summarize reference-check replies for a small [type of business, e.g. dental practice] hiring a [job title]. Below are our approved questions and one reference's email reply. For each question, write one neutral sentence of what the reference said and quote the exact words in quotation marks. If the question was not answered, write 'Not answered'. Do not infer, judge character, rate the candidate or recommend a hire. Flag, without commenting on it, any reply that mentions age, health, family status, religion or other protected details so a human can disregard it. End with a line listing questions left unanswered.\n\nApproved questions:\n[question list]\n\nReference reply:\n[paste reply]",
+    "source_name": "Enginehire and HiPeople reference-check workflows; n8n onboarding templates (search results)",
+    "source_url": "https://enginehire.io/?p=84324",
+    "verification_note": "Reasoned through a vague, glowing reply: output stays per-question and quoted, marks gaps as 'Not answered', makes no recommendation, and flags protected-category mentions for the human.",
+    "scores": {
+      "icp": 0.8,
+      "buildable": 0.85,
+      "specific": 0.85,
+      "original": 0.9,
+      "safety": 0.9,
+      "prompt_quality": 0.9,
+      "weighted": 0.863
+    },
+    "status": "queued"
+  }
+]
