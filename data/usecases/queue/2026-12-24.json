@@ -1,0 +1,102 @@
+[
+ {
+  "slug": "equipment-and-truck-service-due-list-with-calendar-invites",
+  "category": "ops",
+  "title": "Never miss a truck, tool or equipment service date again",
+  "one_liner": "Keep one sheet of your vehicles and equipment with their service intervals. Each morning, anything due in the next two weeks gets a plain reminder and a calendar hold for whoever looks after it.",
+  "steps": [
+   "List every truck, trailer, ladder rig, compressor or oven in a sheet with its last service date, the interval (months or miles/hours) and who owns it.",
+   "Each morning an automation finds rows that come due in the next 14 days or are already overdue.",
+   "An AI step writes a short reminder for each one, naming the asset, what is due and the last service date from the sheet.",
+   "The owner of the asset gets the reminder with a calendar invite; once someone enters the new service date in the sheet, the row drops off the list."
+  ],
+  "guardrail": "The sheet only repeats dates people entered, so you stay in charge of what actually needs servicing and follow the maker's schedule for safety-critical equipment.",
+  "tools": [
+   "Google Sheets",
+   "Google Calendar",
+   "Gmail",
+   "n8n or Zapier",
+   "ChatGPT or Claude"
+  ],
+  "prompt": "You are the operations assistant for a [type of business, e.g. HVAC company] in [city]. Below are rows from our equipment sheet that are due within 14 days or overdue as of [today's date]. For each row write a reminder of no more than three sentences: name the asset, say what service is due, state the last service date and how many days until due (or overdue), and name the person responsible. Use only the information in the rows; if a field is blank, write 'not recorded' instead of guessing. Keep the tone calm and plain. After the reminders, add a one-line list of the assets that are overdue, most overdue first.\n\nRows:\n[paste rows: asset, last service date, interval, responsible person, notes]",
+  "source_name": "n8n workflow library (preventive maintenance schedule with calendar invites; maintenance agreement reminders)",
+  "source_url": "https://n8n.io/workflows/7700",
+  "verification_note": "Reasoned through a sample of three rows: prompt restricts output to sheet data, uses 'not recorded' for gaps, orders overdue items, and makes no claims about what the equipment needs.",
+  "scores": {
+   "icp": 0.85,
+   "buildable": 0.95,
+   "specific": 0.85,
+   "original": 0.9,
+   "safety": 0.9,
+   "prompt_quality": 0.9,
+   "weighted": 0.89
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "service-area-business-schema-draft-from-one-details-sheet",
+  "category": "seo",
+  "title": "Get clean local business markup drafted from one details sheet, then checked before it goes live",
+  "one_liner": "Keep your business details in one sheet and have AI draft the structured data (JSON-LD) for each service page or location. You check it against the visible page and a free validator before it's added.",
+  "steps": [
+   "Put your name, address or service area, phone, hours, services and page URL in one sheet, one row per page.",
+   "An AI step turns each row into a LocalBusiness or Service block in JSON-LD, using only the sheet's values.",
+   "A second pass compares every value in the block with the text on the page and lists anything that doesn't match.",
+   "You run each block through Google's Rich Results Test or the Schema.org validator, then paste it into the page."
+  ],
+  "guardrail": "Nothing is added to the site until you've checked the block against the page and a validator, and the prompt never invents ratings, reviews or prices.",
+  "tools": [
+   "Google Sheets",
+   "ChatGPT or Claude",
+   "Google Rich Results Test",
+   "Schema.org validator",
+   "WordPress or your site editor"
+  ],
+  "prompt": "You write structured data for a local business website. Using only the details below, produce one valid JSON-LD block. Use the narrowest accurate schema.org type for a [type of business, e.g. Plumber]. Include name, url, telephone, address (or areaServed for a business with no storefront), openingHours and a short description. Do not include ratings, reviews, prices or any field not supplied below; leave it out instead of guessing. Output only the JSON-LD inside a script tag, then a short list titled 'Check before publishing' naming each value you'd confirm against the visible page.\n\nBusiness name: [name]\nPage URL: [url]\nPhone: [phone]\nAddress or service area: [address or list of towns]\nHours: [hours]\nServices on this page: [services]",
+  "source_name": "Local SEO schema guides (BrightLocal, Search Engine Journal) and AI schema-generation write-ups",
+  "source_url": "https://www.brightlocal.com/learn/local-seo-schema-templates/",
+  "verification_note": "Reasoned through a plumber example: prompt limits output to supplied fields, forbids invented ratings, and ends with a checklist of values to confirm, so the result is valid and checkable.",
+  "scores": {
+   "icp": 0.85,
+   "buildable": 0.85,
+   "specific": 0.85,
+   "original": 0.9,
+   "safety": 0.9,
+   "prompt_quality": 0.85,
+   "weighted": 0.86
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "technician-job-posting-drafted-from-your-real-pay-and-requirements",
+  "category": "ops",
+  "title": "Write an honest technician job post from your real pay, truck and schedule details",
+  "one_liner": "Fill in a short form about the role and get a clear first draft of the job post in your voice, built only from what you actually offer, ready for you to check before it goes on a job board.",
+  "steps": [
+   "Fill in a short form: role, pay range, schedule, truck and tools provided, licenses needed, and what the first month looks like.",
+   "An AI step drafts a post of about 250 words from those answers, with a plain headline and a short list of requirements.",
+   "A second step flags anything in the draft that isn't in your form, such as a benefit you didn't mention.",
+   "You review the draft, check it against your state's rules on posting pay, and publish it yourself."
+  ],
+  "guardrail": "You approve every post before it is published, and the draft is checked against your own answers so it never promises pay, perks or hours you didn't provide.",
+  "tools": [
+   "Google Forms",
+   "Google Docs",
+   "ChatGPT or Claude"
+  ],
+  "prompt": "Write a job post for a [role, e.g. HVAC service technician] at [company name] in [city]. Use only the facts below and do not add benefits, perks or promises that are not listed. Length about 250 words. Structure: a plain headline, two sentences on who we are, a short 'What you'll do' list, a short 'What you need' list, then pay and schedule. Write in a direct, friendly tone with no hype words. After the post, add a section called 'Not in your answers' that lists anything a candidate will probably ask about that was left blank.\n\nPay range: [pay range]\nSchedule: [schedule]\nVehicle and tools provided: [details]\nLicenses or experience required: [details]\nWhat the first month looks like: [details]",
+  "source_name": "Trade-business ChatGPT prompt libraries (HVAC job posting prompts) and recruiter guides",
+  "source_url": "https://academy.techpresso.co/prompts/hvac-companies",
+  "verification_note": "Reasoned through an HVAC example: prompt limits content to supplied facts, caps length, and surfaces unanswered candidate questions rather than inventing them; pay-posting rules left to the owner to check.",
+  "scores": {
+   "icp": 0.8,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.9,
+   "safety": 0.9,
+   "prompt_quality": 0.9,
+   "weighted": 0.87
+  },
+  "status": "queued"
+ }
+]
