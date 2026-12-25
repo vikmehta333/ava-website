@@ -1,0 +1,106 @@
+[
+ {
+  "slug": "daily-parent-update-drafted-from-the-teachers-quick-notes",
+  "category": "cs",
+  "title": "Send every parent a warm end-of-day update without a teacher typing it all out",
+  "one_liner": "Teachers jot a few quick notes per child during the day. At pickup time each parent gets a short, friendly update built only from those notes, and anything that needs a director's eye is held back for a person.",
+  "steps": [
+   "Teachers add a line or two per child to a shared sheet or form during the day: meals, naps, activities, mood.",
+   "At a set time each afternoon, an automation groups the notes by child and looks up the parent's email from your roster.",
+   "An AI step turns each child's notes into a short parent message that uses only what the teacher wrote.",
+   "Notes that mention an injury, illness, behavior concern or anything flagged go to the director instead of the parent queue.",
+   "The director or lead teacher skims the drafts and sends them in one batch."
+  ],
+  "guardrail": "Parents only receive messages a staff member has read, and incidents, health issues and behavior concerns are always handled by a person, never by the AI draft.",
+  "tools": [
+   "Google Sheets or Google Forms",
+   "Gmail",
+   "n8n or Zapier",
+   "ChatGPT or Claude"
+  ],
+  "prompt": "You are writing the end-of-day update for parents at [name of childcare center or program]. Below are the teacher's notes for one child. Write a message of 3 to 5 sentences to [parent first name] about [child first name]'s day. Use only facts in the notes: do not add activities, meals, feelings or details that are not there. Keep the tone warm, plain and specific, and do not use exclamation marks more than once. If the notes mention an injury, illness, medication, fall, biting, conflict, or anything that sounds like a concern, do not write a parent message. Instead reply with exactly: 'HOLD FOR DIRECTOR: [one-line reason]'. Sign off as [teacher or center name].\n\nTeacher notes: [paste the day's notes for this child]",
+  "source_name": "n8n workflow library (childcare daily reports and director digests)",
+  "source_url": "https://n8n.io/workflows/18762",
+  "verification_note": "Reasoned through two samples: a plain nap/art/lunch note yields a short factual message with no invented details; a note containing 'bumped head at recess' triggers the HOLD FOR DIRECTOR line instead of a parent message.",
+  "scores": {
+   "icp": 0.85,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.9,
+   "safety": 0.85,
+   "prompt_quality": 0.9,
+   "weighted": 0.88
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "members-who-quietly-stopped-showing-up-coach-check-in-drafts",
+  "category": "cs",
+  "title": "Notice the members who are drifting before they cancel",
+  "one_liner": "Each week your check-in data is compared to each member's own usual pattern. Anyone who has gone unusually quiet gets a short, personal note drafted from their coach, ready for the owner or coach to send.",
+  "steps": [
+   "Export or sync member check-ins from your booking or door system into a sheet with the member's usual visits per week.",
+   "Once a week, an automation flags active members whose last two weeks are well below their own normal, and who have no freeze or vacation noted.",
+   "An AI step drafts a short check-in for each flagged member in their coach's voice, offering help rather than pushing a sale.",
+   "The coach or owner edits, approves and sends each note from their own email or text app.",
+   "Replies and rebooked classes are logged so the same member is not nudged again for a few weeks."
+  ],
+  "guardrail": "A coach reads and sends every message, and members who have frozen, are injured or have asked not to be contacted are excluded before anything is drafted.",
+  "tools": [
+   "Google Sheets",
+   "Your booking or check-in software export",
+   "Gmail or SMS app",
+   "n8n or Zapier",
+   "ChatGPT or Claude"
+  ],
+  "prompt": "You are helping a coach at [studio or gym name], a [type, e.g. yoga studio] in [city], write a short personal check-in to a member who has been coming less than usual. Member first name: [first name]. Coach: [coach name]. What we know: usually attends [usual visits per week], attended [visits in last two weeks], favorite class or activity: [class or 'not recorded'], last visit: [date]. Write a message of 2 to 4 sentences in a friendly, low-pressure tone. Ask how things are going and offer one easy next step, such as a class that fits their routine or a quick chat. Do not mention that we track their attendance numbers, do not guilt them, do not offer discounts, and do not invent details about their life. If a field says 'not recorded', leave it out. End with the coach's first name.",
+  "source_name": "Zenoti fitness retention guide (members who stop attending without cancelling)",
+  "source_url": "https://www.zenoti.com/thecheckin/how-ai-is-changing-gym-management",
+  "verification_note": "Reasoned through a member who dropped from three visits to one per week with no favorite class: output is a 3-sentence warm note, omits the missing field, never cites attendance counts, and makes no offer beyond a class suggestion.",
+  "scores": {
+   "icp": 0.85,
+   "buildable": 0.85,
+   "specific": 0.85,
+   "original": 0.85,
+   "safety": 0.9,
+   "prompt_quality": 0.9,
+   "weighted": 0.86
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "auto-renewing-vendor-and-software-contracts-notice-deadline-watch",
+  "category": "ops",
+  "title": "Catch auto-renewals before the cancel-by date passes",
+  "one_liner": "List your leases, software subscriptions and service contracts once, with their renewal and notice dates. Ahead of each notice deadline you get a one-page keep, renegotiate or cancel brief.",
+  "steps": [
+   "Add each contract to a sheet: vendor, what it covers, annual cost, renewal date, how many days notice you must give, and who owns it.",
+   "A daily check finds contracts whose notice deadline falls in the next 45 days.",
+   "An AI step drafts a short brief per contract from the sheet columns and any usage note the owner added, with questions to settle before deciding.",
+   "The owner gets the brief with a calendar hold on the notice deadline, not the renewal date.",
+   "After deciding, the owner marks the row keep, renegotiate or cancel and updates the next dates."
+  ],
+  "guardrail": "The sheet only repeats dates and terms someone typed in, so the owner confirms the real notice terms in the contract and makes every keep or cancel decision.",
+  "tools": [
+   "Google Sheets",
+   "Google Calendar",
+   "Gmail",
+   "n8n or Zapier",
+   "ChatGPT or Claude"
+  ],
+  "prompt": "You are an operations assistant for [business name], a [type of business] in [city]. Below is one row from our contracts sheet for a contract whose cancel-by deadline is coming up. Write a brief of no more than 150 words for the owner with: what the contract is and what it costs per year; the exact cancel-by date and the renewal date; three questions to answer before deciding (for example, did we use it, is there a cheaper option, can we negotiate); and a one-line suggested email subject if we decide to renegotiate or cancel. Use only the information in the row. If a field is blank, write 'not recorded'. Do not give legal advice, do not recommend a decision, and remind the owner to check the notice terms in the signed contract.\n\nRow: [vendor, covers, annual cost, renewal date, notice days, owner, usage note]",
+  "source_name": "n8n workflow library (vendor contract renewals and reminders; contract renewal tracker)",
+  "source_url": "https://n8n.io/workflows/6935",
+  "verification_note": "Reasoned through a software subscription row with a blank usage note: output stays under 150 words, shows 'not recorded', lists three decision questions, and avoids recommending an outcome or giving legal advice.",
+  "scores": {
+   "icp": 0.8,
+   "buildable": 0.95,
+   "specific": 0.85,
+   "original": 0.85,
+   "safety": 0.9,
+   "prompt_quality": 0.9,
+   "weighted": 0.88
+  },
+  "status": "queued"
+ }
+]
