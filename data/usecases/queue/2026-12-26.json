@@ -1,0 +1,71 @@
+[
+ {
+  "slug": "first-booking-cancelled-alert-with-a-rebook-note-for-the-owner",
+  "category": "lead",
+  "title": "Catch the new customer who cancels their very first booking",
+  "one_liner": "When someone cancels a first appointment, you get an alert within minutes with a short, kind rebook note already drafted. A new customer who cancels is a lead you can still win, and most businesses never notice them leave.",
+  "steps": [
+   "Your booking tool flags a cancellation where the customer has no earlier completed visit.",
+   "An automation pulls the name, service, original time and any reason the customer typed, and checks it against your calendar for open slots this week and next.",
+   "An AI step drafts a two or three sentence rebook message that offers the open times and never pressures them.",
+   "The owner or front desk gets the draft by text or email and edits or discards it.",
+   "Once sent, the lead is marked 'rebook offered' in your sheet or CRM so nobody asks twice."
+  ],
+  "guardrail": "Nothing goes to the customer until a person approves it, and a cancellation that mentions a complaint, illness or emergency is routed to a person to handle by phone instead of getting a drafted offer.",
+  "tools": [
+   "Acuity, Square Appointments or your booking tool",
+   "Zapier or n8n",
+   "Google Sheets",
+   "ChatGPT or Claude",
+   "Gmail or SMS"
+  ],
+  "prompt": "You are the front desk assistant for [business name], a [type of business] in [town]. A brand-new customer just cancelled their first booking. Details: customer first name [first name], service [service], original time [date and time], reason given [reason or 'none given'], open times we can offer [two or three open slots]. Write a rebook message of 2 to 3 sentences, plain and friendly, signed [staff first name]. Offer the open times exactly as listed and do not invent others, discounts or promises. Do not guilt the customer or ask why they cancelled. If the reason mentions illness, an emergency, a complaint, or anything upset, do not write a rebook message. Reply only with: 'CALL PERSONALLY: [one-line reason]'.",
+  "source_name": "Zapier healthcare-operations templates (follow-up alert for cancelled initial bookings)",
+  "source_url": "https://zapier.com/automations/business-owners/healthcare-operations/patient-communication/send-follow-up-alert-for-canceled-initial-clinical-bookings",
+  "verification_note": "Reasoned through two samples: 'schedule conflict, can we do next week' yields a short message offering only the listed slots; 'felt unwell, sorry' returns CALL PERSONALLY with a reason and no rebook text.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.85,
+   "safety": 0.9,
+   "prompt_quality": 0.9,
+   "weighted": 0.89
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "daily-list-of-estimate-requests-still-waiting-on-a-quote",
+  "category": "sales",
+  "title": "See every estimate request that is still waiting on your quote",
+  "one_liner": "Each morning you get a short list of estimate requests that came in more than a day ago and still have no quote sent, oldest first, with a one-line summary of what each customer asked for. Slow quotes lose jobs quietly, and this puts them in front of you before they go cold.",
+  "steps": [
+   "New estimate requests land in one sheet or CRM list with a received date and a 'quote sent' column.",
+   "Each morning an automation picks every row with no quote sent that is older than 24 hours.",
+   "An AI step writes a one-line summary of the job from the customer's own words and marks anything that sounds time-sensitive.",
+   "The list arrives as one email or text, oldest request first.",
+   "The owner or estimator marks each row as sent, declined or needs a site visit, and the row drops off the list."
+  ],
+  "guardrail": "The AI only summarizes and sorts. A person decides what to quote, what to decline and what to say to the customer.",
+  "tools": [
+   "Google Sheets or your CRM",
+   "n8n or Zapier",
+   "ChatGPT or Claude",
+   "Gmail or SMS"
+  ],
+  "prompt": "You are helping the owner of [business name], a [type of home service business], review estimate requests that have no quote yet. Below are the requests, each with a received date and the customer's own message. For each one, write a single line in this format: '[customer first name] - [days waiting] days - [what they want, in under 15 words]'. Add the word URGENT at the end of the line only if the message itself mentions a leak, no heat, no power, a safety concern, or a deadline. Sort oldest first. Use only what the customer wrote: do not guess at scope, price or timing. If a message is unclear, write 'unclear, call to confirm' instead of a summary. Do not add any other commentary.\n\nRequests: [paste rows: received date, customer first name, message]",
+  "source_name": "Simpro home-service AI guidance (quote turnaround)",
+  "source_url": "https://www.simprogroup.com/blog/ai-plumbing",
+  "verification_note": "Reasoned through two samples: 'water heater leaking in garage' produces a one-line summary flagged URGENT; a vague 'need a price on stuff' produces 'unclear, call to confirm' with no invented scope.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.9,
+   "specific": 0.8,
+   "original": 0.85,
+   "safety": 0.9,
+   "prompt_quality": 0.85,
+   "weighted": 0.87
+  },
+  "status": "queued"
+ }
+]
