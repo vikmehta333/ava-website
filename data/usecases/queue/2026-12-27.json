@@ -1,0 +1,72 @@
+[
+ {
+  "slug": "declined-recommended-repairs-follow-up-ledger-for-auto-shops",
+  "category": "sales",
+  "title": "Follow up on the repairs a customer said 'not today' to",
+  "one_liner": "Every shop notes declined work on the ticket and then never mentions it again. This keeps a simple ledger of what was recommended and declined, and drafts one well-timed, honest reminder for you to approve.",
+  "steps": [
+   "When a service advisor closes a ticket, they add one row per declined item: customer, vehicle, the recommendation, why it matters, and the date.",
+   "Each morning an automation finds declined items that are 30 days old (or at the vehicle's next service date) and have no booking since.",
+   "An AI step drafts a short, factual reminder that names the exact item and the reason the technician gave, with no scare tactics.",
+   "The service manager approves, edits or skips each draft, then it goes out by email or text.",
+   "The ledger row is marked 'reminded' with the date, so each item is raised at most twice, then retired."
+  ],
+  "guardrail": "Nothing is sent until the service manager approves it, and safety-critical items (brakes, tires, steering) are flagged for a phone call from a person instead of a drafted message.",
+  "tools": [
+   "Your shop management system or a service-ticket form",
+   "Google Sheets or Airtable",
+   "n8n or Zapier",
+   "ChatGPT or Claude",
+   "Gmail or SMS"
+  ],
+  "prompt": "You write follow-up messages for [shop name], an auto repair shop in [town]. A customer declined a recommended repair at their last visit. Details: customer first name [first name], vehicle [year make model], date of visit [date], declined item [item], technician's note on why it matters [technician note], urgency set by the technician [routine / soon / safety]. If urgency is 'safety', do not write a message. Reply only with: 'CALL PERSONALLY: [item] flagged as safety'. Otherwise write a 3 to 4 sentence email signed [advisor first name]. Mention the visit date, name the item in plain words, repeat the technician's reason without exaggerating it, and offer to book a time. Do not quote a price unless one is given here: [quoted price or 'none']. Do not use urgency tricks, fear, or phrases like 'act now'. Do not invent discounts or warranties.",
+  "source_name": "n8n community templates (auto-repair declined-work follow-up and service reminders)",
+  "source_url": "https://n8n.io/workflows/12861-manage-garage-service-reminders-pickups-and-feedback-with-airtable-whatsapp-and-gmail/",
+  "verification_note": "Reasoned through two samples: a routine 'air filter, dirty' item yields a calm four-sentence reminder with no price; a 'safety' brake item returns CALL PERSONALLY and no customer text.",
+  "scores": {
+   "icp": 0.85,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.85,
+   "safety": 0.9,
+   "prompt_quality": 0.9,
+   "weighted": 0.88
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "flag-bookings-from-customers-with-a-no-show-history-for-an-extra-confirmation",
+  "category": "ops",
+  "title": "Give repeat no-shows one extra confirmation, and nobody else",
+  "one_liner": "A booking from someone who has missed two or more past appointments gets a flag and a drafted extra confirmation for you to approve, so the slot is protected without nagging every reliable customer.",
+  "steps": [
+   "When a new booking comes in, an automation looks up that customer's own past appointments in your sheet or booking tool.",
+   "If they have two or more no-shows in the last 12 months, the booking is flagged and the slot is marked 'confirm needed'.",
+   "An AI step drafts a friendly message asking them to reply YES 24 hours before, and says what happens if you don't hear back.",
+   "Staff approve the draft, and unconfirmed flagged bookings show up on a short list the morning before.",
+   "A person decides whether to call, keep or release each unconfirmed slot."
+  ],
+  "guardrail": "The flag uses only that customer's own appointment record, never age, name, location or guesses, and a person always decides about releasing a slot or asking for a deposit.",
+  "tools": [
+   "Square Appointments, Acuity or your booking tool",
+   "Google Sheets",
+   "Zapier or n8n",
+   "ChatGPT or Claude",
+   "SMS or Gmail"
+  ],
+  "prompt": "You are the front desk assistant for [business name], a [type of business] in [town]. A customer with a history of missed appointments just booked. Details: first name [first name], service [service], appointment [date and time], number of earlier no-shows in the past 12 months [number]. Write a 2 to 3 sentence message signed [staff first name]. Thank them for booking and ask them to reply YES by [confirmation deadline] to keep the slot. State this policy exactly: [your policy, for example 'we'll release the slot to someone on our waitlist']. Keep the tone warm and neutral. Do not mention their past no-shows, do not scold, and do not add fees or deposits unless this line says so: [fee or deposit text, or 'none'].",
+  "source_name": "n8n templates (no-show risk scoring from customer history, staged reminders)",
+  "source_url": "https://n8n.io/workflows/19924-cut-appointment-no-shows-with-staged-reminders-reply-triage-and-waitlist-backfill/",
+  "verification_note": "Reasoned through two samples: with policy 'slot released to waitlist' the output is a short warm confirm request that never mentions past misses; with fee 'none' it adds no fee language.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.85,
+   "safety": 0.85,
+   "prompt_quality": 0.9,
+   "weighted": 0.88
+  },
+  "status": "queued"
+ }
+]
