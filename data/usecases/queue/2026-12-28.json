@@ -1,0 +1,138 @@
+[
+ {
+  "slug": "price-objection-reply-drafts-for-quoted-service-jobs",
+  "category": "sales",
+  "title": "Reply to 'that's more than I expected' without discounting by reflex",
+  "one_liner": "When a customer pushes back on a quote, this drafts a calm reply that asks what is driving the concern, restates what the price covers, and offers a smaller-scope option only if you have already priced one.",
+  "steps": [
+   "The customer's reply to a sent quote is forwarded to a shared inbox label or pasted into a form with the quote ID.",
+   "An automation pulls the quote's line items, warranty terms and any pre-approved alternate scope from your estimates sheet.",
+   "An AI step drafts a short reply that asks one question about the concern, explains what is included, and mentions an approved alternate option if one exists.",
+   "The owner or estimator reads the draft, edits it, and sends it themselves."
+  ],
+  "guardrail": "The AI never offers a discount, financing, or deadline that is not already written in the quote sheet, and nothing is sent until the estimator approves it.",
+  "tools": [
+   "Gmail or your estimating software",
+   "Google Sheets or Airtable",
+   "n8n or Zapier",
+   "ChatGPT or Claude"
+  ],
+  "prompt": "You draft replies for [estimator first name] at [company name], a [trade] company in [town]. A customer received a quote and responded with a price concern. Customer's message: [paste message]. Quote line items: [line items with amounts]. Warranty and what is included: [warranty and inclusions]. Pre-approved alternate scope, if any: [alternate scope and price, or 'none']. Write a reply of 80 words or fewer, signed [estimator first name]. Start by thanking them, ask one open question about what is driving the concern, explain in plain words what the price covers, and mention the alternate scope only if one is listed above. Do not offer any discount, coupon, financing, price hold, or availability date that is not stated above. Do not criticise competitors or use pressure phrases. If the message is about something other than price, reply only with: 'NOT A PRICE OBJECTION - review manually'.",
+  "source_name": "ACHR News, Housecall Pro and Techpresso prompt libraries (price-objection and quote follow-up prompts)",
+  "source_url": "https://www.achrnews.com/blogs/17-opinions/post/147539-chatgpt-could-be-the-write-choice-for-hvacr-contractors",
+  "verification_note": "Reasoned through: with a $9,800 AC quote and 'too expensive' it asks one question, lists inclusions, skips discounts when no alternate is given; off-topic messages hit the manual-review fallback.",
+  "scores": {
+   "icp": 0.95,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.9,
+   "safety": 0.95,
+   "prompt_quality": 0.9,
+   "weighted": 0.91
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "service-specific-rebooking-nudge-that-holds-a-slot-only-after-the-client-confirms",
+  "category": "marketing",
+  "title": "Nudge clients to rebook at the right interval for each service",
+  "one_liner": "A cut, a color and a massage each have a natural gap. This watches the last visit by service type and drafts a rebooking message at the right time, offering to hold a slot only once the client says yes.",
+  "steps": [
+   "Keep a sheet of services and your usual rebooking gap for each, for example every 6 weeks for a cut.",
+   "Each morning an automation lists clients whose last visit is at that gap and who have nothing booked.",
+   "An AI step drafts a short, friendly text using the client's first name, service and usual stylist.",
+   "The front desk approves the batch; messages go out by SMS or email.",
+   "If a client replies with a time, the front desk books it. Nothing is placed on the calendar automatically."
+  ],
+  "guardrail": "No appointment is created without a person confirming with the client, and clients who opted out of texts are filtered out before drafting.",
+  "tools": [
+   "Your booking software export or Google Sheets",
+   "n8n or Zapier",
+   "ChatGPT or Claude",
+   "SMS or email tool"
+  ],
+  "prompt": "You write rebooking messages for [salon name] in [town]. Client first name: [first name]. Last service: [service]. Stylist: [stylist first name]. Last visit date: [date]. Usual gap for this service: [number] weeks. Opted in to texts: [yes/no]. If opted in is 'no', reply only with 'SKIP - no text consent'. Otherwise write one text of 35 words or fewer, signed with the stylist's first name. Mention the service in a natural way, say it has been about [number] weeks, and ask whether they would like you to hold a time and which days suit them. Do not state specific times, prices or discounts, and do not claim any slot is already held. No emojis beyond one at most.",
+  "source_name": "Salon software vendor guides (Zenoti, SchedulingKit) on post-visit rebooking prompts",
+  "source_url": "https://www.zenoti.com/ai-for-salons-and-spas",
+  "verification_note": "Reasoned through: a color client at 8 weeks produces a short text asking about days; opt-out input returns the SKIP line; no times or prices are invented.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.85,
+   "safety": 0.95,
+   "prompt_quality": 0.9,
+   "weighted": 0.89
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "overdue-recall-list-to-neutral-reminder-drafts-for-small-practices",
+  "category": "ops",
+  "title": "Turn your overdue-recall list into reminders that say almost nothing private",
+  "one_liner": "Small dental, optometry and chiropractic offices keep an overdue list nobody has time to work. This drafts a brief, neutral reminder per person so the front desk only reviews and sends.",
+  "steps": [
+   "Export patients overdue for their regular visit from your practice software, with first name, contact preference and months overdue only.",
+   "An automation removes anyone who has a future appointment or has asked not to be contacted.",
+   "An AI step drafts a short reminder that mentions only that a regular visit is due, with the office phone number and booking link.",
+   "The front desk reviews the batch and sends through the office's approved messaging channel.",
+   "Replies and bookings are handled by staff as usual."
+  ],
+  "guardrail": "Messages never include treatment, diagnosis or visit-type details, and the practice's compliance contact confirms that the messaging tool and data export meet its privacy obligations before this goes live.",
+  "tools": [
+   "Practice management system export",
+   "Google Sheets or a HIPAA-eligible equivalent",
+   "n8n or Zapier",
+   "ChatGPT or Claude (confirm a business agreement is in place if any health data is involved)",
+   "Your approved SMS or email tool"
+  ],
+  "prompt": "You write reminder messages for [practice name], a [type of practice] in [town]. Patient first name: [first name]. Months since last regular visit: [number]. Preferred contact: [text/email]. Write one message of 40 words or fewer. Say only that it is time to schedule their regular visit and give the booking link [link] and phone [phone]. Do not mention any treatment, condition, procedure, insurance, cost, or the reason for the last visit, and do not use the patient's last name. Be warm and plain, with no urgency or guilt. For text, omit a subject line; for email, add a subject line under 8 words.",
+  "source_name": "Keragon, Taskade and Dentally recall-automation guides",
+  "source_url": "https://www.keragon.com/templates/bring-back-patients-who-are-due-for-a-visit",
+  "verification_note": "Reasoned through: sample input yields a short neutral text with link and phone and no clinical detail; the prompt receives no sensitive fields so it cannot leak any.",
+  "scores": {
+   "icp": 0.85,
+   "buildable": 0.85,
+   "specific": 0.85,
+   "original": 0.85,
+   "safety": 0.9,
+   "prompt_quality": 0.9,
+   "weighted": 0.86
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "seasonal-add-on-offer-drafts-for-lawn-clients-by-property-and-history",
+  "category": "sales",
+  "title": "Offer fall cleanup and aeration only to the lawn clients who would want it",
+  "one_liner": "Mowing clients rarely hear about add-on services. This matches each client's property notes and past work to the right seasonal offer and drafts one plain message for the owner to approve.",
+  "steps": [
+   "Keep a client sheet with address, lot size band, service plan, add-ons bought before and any notes like 'large oak trees'.",
+   "At the start of each season, an automation picks clients who have not bought that add-on and fits one offer to each.",
+   "An AI step drafts a short message naming the offer, why it suits their property, and your price if you have set one.",
+   "The owner approves or skips each draft, then it goes out by email or text.",
+   "Clients who do not answer get one reminder, then are left alone until next season."
+  ],
+  "guardrail": "Prices come only from your own price sheet, and the owner approves every message before it sends.",
+  "tools": [
+   "Jobber, Housecall Pro or a Google Sheet",
+   "n8n or Zapier",
+   "ChatGPT or Claude",
+   "Gmail or SMS"
+  ],
+  "prompt": "You write seasonal offer messages for [company name], a lawn and landscape company in [town]. Client first name: [first name]. Property notes: [notes]. Current plan: [plan]. Add-ons bought before: [list or 'none']. Season and offer to propose: [offer, e.g. fall leaf cleanup]. Our price for this offer: [price or 'quote after a visit']. Write a message of 70 words or fewer, signed [owner first name]. Name the offer, give one reason it fits this property based only on the notes above, state the price exactly as given, and ask them to reply to book. If the notes do not support a reason, skip the reason rather than invent one. Do not claim discounts, guarantees, or results, and do not mention other customers.",
+  "source_name": "Lawn & Landscape automation article and landscaping automation guides",
+  "source_url": "https://lawnandlandscape.com/article/set-up-automations-in-your-landscaping-business",
+  "verification_note": "Reasoned through: with oak-tree notes and a leaf-cleanup offer it cites the trees only; empty notes drop the reason; price is quoted verbatim or 'quote after a visit'.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.85,
+   "safety": 0.95,
+   "prompt_quality": 0.9,
+   "weighted": 0.89
+  },
+  "status": "queued"
+ }
+]
