@@ -1,0 +1,101 @@
+[
+ {
+  "slug": "on-my-way-text-with-an-arrival-window-and-late-escalation",
+  "category": "cs",
+  "title": "Send an honest \"on my way\" text with an arrival window, and flag the late ones to you",
+  "one_liner": "When a tech taps \"on my way\", the customer gets a short text with a realistic arrival window and a name to expect. If the tech is running behind, the office hears about it before the customer has to call.",
+  "steps": [
+   "A tech marks a job \"on my way\" in your field-service app, which fires a webhook or Zap.",
+   "The automation pulls the customer's first name, the tech's first name, the job type and the route estimate from the app.",
+   "An AI step drafts a two-sentence text with an arrival window (not a to-the-minute time) and the tech's name.",
+   "The text goes out by SMS. If the estimate slips past the window or no estimate exists, a staff member gets an alert with a suggested apology to send."
+  ],
+  "guardrail": "The AI only uses the window your field-service app provides and never promises a minute-exact arrival; any late or unclear-ETA job goes to a person to message.",
+  "tools": [
+   "Jobber, Housecall Pro or ServiceTitan (status webhook)",
+   "Zapier or n8n",
+   "Twilio or OpenPhone",
+   "ChatGPT or Claude"
+  ],
+  "prompt": "You write short arrival texts for [company name], a [trade] company in [town]. Job details: customer first name [customer first name], technician first name [tech first name], job type [job type], estimated arrival window [window start] to [window end]. Write a text of 40 words or fewer. Greet the customer by first name, say [tech first name] from [company name] is on the way, give the arrival window exactly as provided, and mention they can reply to this number with questions. Do not give a precise minute, do not promise anything about price or duration, and do not add emojis. If the window is missing, reply only with: NEEDS HUMAN - no arrival window supplied.",
+  "source_name": "Zapier template library",
+  "source_url": "https://zapier.com/templates/details/send-eta-notifications-with-call-link-to-customers",
+  "verification_note": "Mentally ran with sample values: yields a ~35-word text using the window verbatim; the missing-window branch returns the fixed NEEDS HUMAN line, so no invented ETA. Rewritten from a pattern (status webhook to SMS), not source wording.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.9,
+   "safety": 0.95,
+   "prompt_quality": 0.9,
+   "weighted": 0.9
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "daily-double-booking-check-across-staff-calendars",
+  "category": "ops",
+  "title": "Catch double-bookings across your team's calendars the evening before",
+  "one_liner": "Every evening a check reads tomorrow's appointments across all staff and room calendars, finds overlaps, and sends you a short list of conflicts with a suggested note to each affected customer.",
+  "steps": [
+   "At 6 PM a scheduled run pulls tomorrow's events from each staff, chair or van calendar.",
+   "A simple code or formula step finds overlapping times for the same person or resource.",
+   "For each overlap, an AI step writes a one-line summary and a draft rescheduling message for you to review.",
+   "You get one email or Slack message listing conflicts, or nothing if the day is clean."
+  ],
+  "guardrail": "The check only reports and drafts; it never moves, cancels or messages a customer on its own.",
+  "tools": [
+   "Google Calendar or Outlook Calendar",
+   "n8n or Zapier (scheduled run)",
+   "Slack or Gmail",
+   "ChatGPT or Claude"
+  ],
+  "prompt": "You help the office manager at [company name], a [business type] in [town]. Below are two appointments that overlap for the same [staff member or room]. Appointment A: [customer first name], [service], [start time] to [end time]. Appointment B: [customer first name], [service], [start time] to [end time]. Open slots that same day or next day for this [staff member or room]: [list of open slots, or 'none']. In three lines: (1) state the conflict in plain words, (2) recommend which appointment is easier to move and why, using only the facts given, (3) draft a friendly rescheduling text of 40 words or fewer to that customer offering only the open slots listed. If no open slots are listed, say so and do not invent any. Sign the text [office manager first name].",
+  "source_name": "n8n and Zapier template libraries (calendar conflict templates)",
+  "source_url": "https://www.taskade.com/automate/google-calendar/calendar-conflict-alerts",
+  "verification_note": "Overlap detection is deterministic, AI only summarizes and drafts. With 'none' open slots the prompt forbids inventing times. Output is coherent and safe on sample inputs.",
+  "scores": {
+   "icp": 0.85,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.85,
+   "safety": 0.95,
+   "prompt_quality": 0.9,
+   "weighted": 0.88
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "weekly-specials-post-drafted-from-what-is-actually-in-stock",
+  "category": "content",
+  "title": "Draft this week's specials post from what's actually in the walk-in",
+  "one_liner": "Each Monday the kitchen's stock sheet feeds a drafted specials post for Google Business Profile and Instagram, built only from items you have on hand, ready for you to approve.",
+  "steps": [
+   "The chef or manager marks 3-6 items as \"push this week\" in a shared stock sheet, with any price already set.",
+   "A Monday scheduled run reads those rows and passes them to an AI step.",
+   "The AI drafts a Google Business Profile post and an Instagram caption using only those items, prices and dates.",
+   "The drafts land in a review queue; a person approves, edits and posts."
+  ],
+  "guardrail": "The AI uses only the items, prices and dates in the sheet, makes no allergen or health claims, and nothing is published until a person approves it.",
+  "tools": [
+   "Google Sheets",
+   "Zapier or n8n (schedule)",
+   "Google Business Profile and Instagram (manual or scheduler)",
+   "ChatGPT or Claude"
+  ],
+  "prompt": "You write social posts for [restaurant name], a [cuisine] restaurant in [town]. This week's featured items, from our stock sheet: [item, price, available through date, one-line description from the chef - one per line]. Write (1) a Google Business Profile post of 60 words or fewer and (2) an Instagram caption of 50 words or fewer with at most three hashtags. Use only the items, prices and dates above. Do not mention allergens, dietary or health claims, discounts, or items not listed. Warm, plain tone, no exclamation marks, no emojis. End the Google post with: Open [hours] - call [phone] to reserve. Add a final line labeled CHECK: listing anything you were unsure about.",
+  "source_name": "Zapier template library (weekly GBP post templates)",
+  "source_url": "https://zapier.com/templates/details/e4616fc9501607137e820f7ee85689d19f611fd6f51b6feb9c7d3b87fd0d8cda",
+  "verification_note": "Source templates generate generic weekly posts; the stock-sheet grounding is Ava's addition. Prompt constrains to supplied facts and bans allergen claims; output on sample rows is coherent and on-task.",
+  "scores": {
+   "icp": 0.85,
+   "buildable": 0.9,
+   "specific": 0.8,
+   "original": 0.85,
+   "safety": 0.9,
+   "prompt_quality": 0.85,
+   "weighted": 0.86
+  },
+  "status": "queued"
+ }
+]
