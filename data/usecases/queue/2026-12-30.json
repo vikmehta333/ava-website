@@ -1,0 +1,69 @@
+[
+ {
+  "slug": "decline-out-of-scope-inquiries-politely-and-point-them-somewhere-useful",
+  "category": "cs",
+  "title": "Turn down the jobs you don't do with a kind reply that points people somewhere useful",
+  "one_liner": "When a web form or email asks for something outside your services or service area, a short, courteous decline is drafted for you to approve, with the reason in plain words and a pointer to the right kind of provider.",
+  "steps": [
+   "A new inquiry lands in your form tool or shared inbox and triggers an automation.",
+   "An AI step checks it against your list of services and service area and labels it in scope, out of scope or unclear.",
+   "For out-of-scope ones, it drafts a short decline that thanks them, says what you don't handle, and suggests the type of provider to look for.",
+   "The draft goes to a review folder or Slack message; a person edits, adds a partner name if you have one, and sends it."
+  ],
+  "guardrail": "Nothing is sent automatically, and the AI only names kinds of providers, never a specific business or any advice about the person's situation; unclear inquiries go to a person.",
+  "tools": [
+   "Your form tool (Gravity Forms, Jotform) or shared inbox",
+   "Zapier, Make or n8n",
+   "ChatGPT or Claude",
+   "Gmail or Slack (drafts for review)"
+  ],
+  "prompt": "You draft replies for [business name], a [type of business] in [town]. We offer: [list of services]. We serve: [service area]. We do NOT offer: [list of things we turn down]. Below is a new inquiry. First, on one line, label it IN SCOPE, OUT OF SCOPE or UNCLEAR, with a few words of reason. If IN SCOPE or UNCLEAR, stop there and write nothing else. If OUT OF SCOPE, write a reply of 70 words or fewer: thank them by first name, say plainly what we don't handle (without blaming them), suggest the kind of provider to look for (for example '[kind of provider]'), and wish them luck. Do not name any other business, give advice about their situation, promise a callback, or quote a price. Sign off as [staff first name]. Inquiry: [paste inquiry text]",
+  "source_name": "Law-firm ChatGPT prompt library (decline-a-matter note)",
+  "source_url": "https://academy.techpresso.co/prompts/law-firms",
+  "verification_note": "Mentally ran with an in-scope and an out-of-scope sample: in-scope returns only the label; out-of-scope returns a sub-70-word kind decline naming a provider type, no business names, prices or advice. Pattern generalized from a one-line prompt idea, rewritten from scratch for any local trade or practice.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.9,
+   "specific": 0.85,
+   "original": 0.9,
+   "safety": 0.95,
+   "prompt_quality": 0.9,
+   "weighted": 0.9
+  },
+  "status": "queued"
+ },
+ {
+  "slug": "thank-the-person-who-referred-a-new-customer-within-a-day",
+  "category": "sales",
+  "title": "Thank whoever sent you a new customer, within a day, without them having to ask",
+  "one_liner": "When a new customer says who referred them, a short personal thank-you to that referrer is drafted and waiting for you the next morning.",
+  "steps": [
+   "Add a required \"How did you hear about us?\" field to your booking or quote form, with a referrer-name box.",
+   "When a new lead or booking has a referrer named, an automation pulls the referrer's contact and the job type, never the new customer's details.",
+   "An AI step drafts a two- to three-sentence thank-you that confirms the referral was received and that you'll take good care of them.",
+   "The draft lands in your email drafts or task list; you personalize it and send, or skip it if the referrer is a competitor or you can't match the name."
+  ],
+  "guardrail": "The note never shares the new customer's name, job details or price with the referrer, and you read and send every one yourself.",
+  "tools": [
+   "Your booking or form tool",
+   "Google Sheets or your CRM",
+   "Zapier, Make or n8n",
+   "ChatGPT or Claude",
+   "Gmail drafts"
+  ],
+  "prompt": "You write short thank-you notes for [owner first name] at [business name], a [type of business] in [town]. A person named [referrer first name] recently recommended us to someone who has just contacted or booked with us. Write an email of 60 words or fewer to [referrer first name]. Thank them warmly, say we appreciate the trust, say we'll take good care of the person they sent, and mention we're always happy to return the favor. Keep the tone friendly and plain, no emojis, no exclamation marks beyond one. Do NOT mention the new customer's name, what they need, when, or any price. Do not offer a discount or gift unless this line is filled in: [optional thank-you gift]. Sign off as [owner first name]. Include a subject line.",
+  "source_name": "Law-firm ChatGPT prompt library (thank-the-referrer note)",
+  "source_url": "https://academy.techpresso.co/prompts/law-firms",
+  "verification_note": "Mentally ran with a sample referrer and no gift: output is a ~45-word note with subject line, no customer details, no discount; with gift field blank the model has no basis to invent one. Adapted from a thank-a-referring-attorney idea into a service-business pipeline, original wording.",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.9,
+   "specific": 0.8,
+   "original": 0.9,
+   "safety": 0.95,
+   "prompt_quality": 0.9,
+   "weighted": 0.89
+  },
+  "status": "queued"
+ }
+]
