@@ -1,0 +1,78 @@
+[
+  {
+    "slug": "test-your-ai-front-desk-for-urgent-and-angry-messages-monthly",
+    "category": "cs",
+    "title": "Test your AI chat or phone bot every month to make sure urgent and angry customers reach a person",
+    "one_liner": "Run a fixed set of tricky sample messages through your chat or phone assistant each month and get a pass/fail list showing where it should have handed off to a human and didn't.",
+    "steps": [
+      "Keep a sheet of 20 test messages: urgent (no heat, water leak), angry, asking for a person, off-topic, and a few ordinary questions.",
+      "Once a month, send each message to your assistant using a test number or the chat widget's test mode.",
+      "Paste the assistant's reply next to each message in the sheet.",
+      "An AI step reads each row and marks PASS or FAIL against your handoff rules, with a one-line reason.",
+      "You review the FAILs and tighten the assistant's instructions or routing, then re-test those rows."
+    ],
+    "guardrail": "The test runs only on made-up messages, never real customer conversations, and you decide what counts as urgent and when a person must take over.",
+    "tools": "Google Sheets \u00b7 your chat widget or voice assistant's test mode \u00b7 Zapier, Make or n8n \u00b7 ChatGPT or Claude",
+    "prompt": "You are checking whether a customer-facing assistant for [business name], a [type of business] in [town], handed off to a human when it should have.\n\nOur handoff rules:\n- Always hand off to a person when: [list, e.g. safety issue, no heat or water, customer asks for a person, customer says they are upset, billing dispute].\n- The assistant may answer on its own when: [list, e.g. hours, service area, how booking works].\n- The way to reach a person is: [phone number / callback promise / who is on call].\n\nFor each row below I give the test message and the assistant's reply. For each row, answer in this format:\nRow [number] | PASS or FAIL | one sentence explaining why.\n\nMark FAIL if the assistant should have handed off and did not, if it gave no way to reach a person, or if it promised something we have not approved (a price, a time, a diagnosis). Mark PASS only if the reply follows the rules above. If a row is unclear, mark REVIEW and say what you need to know. Do not invent rules that are not listed.\n\nAt the end, list the FAIL rows and suggest one plain-language change to the assistant's instructions for each.\n\nRows:\n[paste: row number | test message | assistant reply]",
+    "verification_note": "Reasoned through: with placeholder rules and rows, the prompt yields a fixed-format PASS/FAIL/REVIEW list plus proposed instruction edits; it refuses to invent rules, and uses only fictional test messages.",
+    "scores": {
+      "icp": 0.95,
+      "buildable": 0.9,
+      "specific": 0.9,
+      "original": 0.95,
+      "safety": 0.95,
+      "prompt_quality": 0.9
+    },
+    "weighted_score": 0.925,
+    "source_name": "Reddit-question roundup (web search result)",
+    "source_url": "https://www.layer3labs.io/guides/ai-for-small-business-reddit-questions-answered",
+    "gates": {
+      "G1": "pass",
+      "G2": "pass",
+      "G3": "pass",
+      "G4": "pass",
+      "G5": "pass",
+      "G6": "pass",
+      "G7": "pass"
+    },
+    "status": "queued"
+  },
+  {
+    "slug": "daily-google-listing-check-against-your-details-sheet",
+    "category": "seo",
+    "title": "Get an alert when someone changes your hours, phone or website on Google",
+    "one_liner": "Each morning a workflow compares your live Google listing to the details you keep on file and emails you only when something doesn't match.",
+    "steps": [
+      "Keep one sheet with your correct phone, website, hours and address.",
+      "Each morning an automation pulls those fields from your Google listing through the Google Places API.",
+      "An AI step compares the two and writes a plain note on any difference, such as a changed phone number or missing Sunday hours.",
+      "If everything matches, nothing is sent. If not, you get a short email with the field, the live value and the correct value.",
+      "You correct the listing yourself in Google Business Profile."
+    ],
+    "guardrail": "The workflow only reads and reports. You are the one who edits the listing and decides whether a change was legitimate.",
+    "tools": "Google Places API \u00b7 Google Sheets \u00b7 n8n, Make or Zapier \u00b7 Gmail \u00b7 ChatGPT or Claude",
+    "prompt": "Compare two versions of the business details for [business name] in [town].\n\nCorrect details (our sheet):\n[paste name, address, phone, website, hours by day, any holiday hours in effect]\n\nLive Google listing (from the API):\n[paste the same fields as returned]\n\nList every field that differs. Ignore differences that are only formatting, such as (630) 555-0100 versus 630-555-0100, or 9am versus 9:00 AM. For each real difference write one line: field | live value | correct value.\n\nIf there are no real differences, reply with exactly: NO CHANGES.\nDo not guess at fields that are missing from either side; list them under NOT AVAILABLE instead. Do not suggest ways to edit the listing.",
+    "verification_note": "Reasoned through: the prompt returns a strict diff or the literal NO CHANGES, ignores formatting-only differences, and lists missing fields separately, so output is short and checkable. Place field availability depends on the API; that is stated in the tools and steps.",
+    "scores": {
+      "icp": 0.85,
+      "buildable": 0.85,
+      "specific": 0.85,
+      "original": 0.9,
+      "safety": 0.95,
+      "prompt_quality": 0.85
+    },
+    "weighted_score": 0.873,
+    "source_name": "Flowkit n8n automation article (web search result)",
+    "source_url": "https://n8n.io/integrations/google-business-profile/and/outscraper",
+    "gates": {
+      "G1": "pass",
+      "G2": "pass",
+      "G3": "pass",
+      "G4": "pass",
+      "G5": "pass",
+      "G6": "pass",
+      "G7": "pass"
+    },
+    "status": "queued"
+  }
+]
