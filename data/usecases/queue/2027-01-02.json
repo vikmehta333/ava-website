@@ -1,0 +1,89 @@
+[
+ {
+  "slug": "weekly-toolbox-talk-draft-from-this-weeks-jobs-for-foreman-review",
+  "category": "ops",
+  "title": "Draft next week's crew safety talks from the jobs actually on the schedule",
+  "one_liner": "Every Friday, turn next week's job list into a short talk per crew, covering the hazards that fit those jobs, for the foreman to edit and approve.",
+  "steps": [
+   "Keep a sheet of next week's jobs: site, type of work, crew size, equipment, and anything new (new hire, weather, near-miss).",
+   "Every Friday an automation sends each crew's rows to an AI step.",
+   "The AI drafts a five-minute talk per crew: the main hazards for that work, three discussion questions, and one thing to check before starting.",
+   "The drafts land in the foreman's inbox or a shared doc, marked DRAFT.",
+   "The foreman edits, checks it against your own safety program, and delivers it. Nothing goes to the crew until approved."
+  ],
+  "guardrail": "The AI never decides what is safe or compliant; your foreman or safety lead reviews every talk against your written safety program and the rules that apply to your work.",
+  "tools": "Google Sheets · Zapier, Make or n8n · ChatGPT or Claude · Gmail or Google Docs",
+  "prompt": "You are helping the foreman at [business name], a [type of contractor] in [town], prepare a five-minute crew talk. You are drafting only. A person will review it against our safety program before anyone hears it.\n\nCrew: [crew name], [number] people.\nJobs next week: [site type, work being done, equipment in use].\nAnything new or unusual: [new hire, weather, a near-miss from last week, a shared site with other trades, or 'nothing'].\nOur own safety rules to respect: [paste 3-5 of your written rules, or 'none provided'].\n\nWrite:\n1. Title of the talk (plain, under 10 words).\n2. The two or three hazards most likely for this specific work, each in one sentence.\n3. For each hazard, one concrete thing the crew can do or check before starting.\n4. Three questions the foreman can ask the crew to get them talking.\n5. A line at the bottom: 'Foreman: confirm this matches our safety program and today's site conditions before delivering.'\n\nRules: use only the information above. Do not cite regulations, standards or statistics. If a hazard depends on something I did not tell you, put it under 'Ask on site' instead of guessing. Keep the language plain, at most 250 words.",
+  "verification_note": "Reasoned through: with sample inputs (roof tear-off, 4 people, new hire) the prompt yields hazards tied to the listed work, no invented regulations, and the foreman confirm line; missing inputs route to 'Ask on site'.",
+  "source_name": "Search results: AI toolbox talk generators for contractors (HandsHQ, Plexa, safety blogs)",
+  "source_url": "https://www.handshq.com/blog-posts/ai-powered-toolbox-talk-generator",
+  "scores": {
+   "icp": 0.85,
+   "buildable": 0.92,
+   "specific": 0.88,
+   "original": 0.95,
+   "safety": 0.88,
+   "prompt_quality": 0.92
+  },
+  "weighted_score": 0.899,
+  "status": "queued"
+ },
+ {
+  "slug": "hold-the-review-request-when-a-customer-has-an-open-complaint",
+  "category": "cs",
+  "title": "Stop your review-request texts from reaching customers who are still unhappy",
+  "one_liner": "Before any review request goes out, check whether that customer has an open complaint or unresolved callback. If so, hold it and tell the owner instead.",
+  "steps": [
+   "When a job closes, your review automation looks up the customer in your complaints or callbacks sheet before sending.",
+   "If there is any open item for that customer, the request is held and the row is added to a Held list.",
+   "An AI step reads the open item and writes a two-line summary for the owner: what went wrong and what is still unresolved.",
+   "The owner gets the summary and either resolves it or releases the review request manually.",
+   "Once the item is marked resolved, the request is eligible to send on the next run."
+  ],
+  "guardrail": "The automation only holds requests and never contacts the customer about the complaint; the owner resolves the issue and decides when, or whether, to ask for a review.",
+  "tools": "Google Sheets or your CRM · Zapier, Make or n8n · ChatGPT or Claude · Gmail or Slack for the owner alert",
+  "prompt": "You are helping the owner of [business name], a [type of business] in [town]. One of our automations was about to send a review request to a customer, but our records show an open issue, so it was held.\n\nHere is what the records say:\nCustomer first name: [first name]\nJob: [service, date]\nOpen item notes: [paste the complaint or callback notes exactly as logged]\nDays open: [number]\nLast contact with the customer: [date and what was said, or 'none logged']\n\nWrite a short note for the owner with these parts:\n- What went wrong, in one sentence, using only the notes above.\n- What is still unresolved, in one sentence.\n- Suggested next step for a person to take (for example, call today, send a corrected invoice, schedule a return visit). Offer one suggestion and label it as a suggestion.\n- A reminder: 'Review request is on hold until this is marked resolved.'\n\nDo not write anything addressed to the customer. Do not guess at causes or blame anyone. If the notes are too thin to tell what is unresolved, say 'Notes unclear' and list the question to ask the team. Keep it under 90 words.",
+  "verification_note": "Reasoned through: given a sample note ('callback about water stain, no return visit yet, 6 days') the prompt produces a neutral owner-only note with a labeled suggestion; thin notes return 'Notes unclear'. It never drafts customer-facing text.",
+  "source_name": "Search results: n8n support-ticket triage templates 17988 and 10324 (pattern adapted, not a published template)",
+  "source_url": "https://n8n.io/workflows/17988-triage-support-tickets-and-draft-safe-replies-with-openai-gmail-and-data-tables/",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.9,
+   "specific": 0.88,
+   "original": 0.9,
+   "safety": 0.92,
+   "prompt_quality": 0.9
+  },
+  "weighted_score": 0.9,
+  "status": "queued"
+ },
+ {
+  "slug": "seasonal-service-page-refresh-list-60-days-before-peak-season",
+  "category": "seo",
+  "title": "Know which seasonal service pages to refresh, two months before the rush",
+  "one_liner": "A monthly check lists each seasonal page due for an update in the next 60 days, with a plain list of what looks out of date, for you to approve.",
+  "steps": [
+   "Keep a sheet of your seasonal pages: URL, peak month, last updated date, current offer and price notes.",
+   "On the first of each month an automation flags pages whose peak is within 60 days.",
+   "For each flagged page, the AI compares the page text you paste in with your current offers and hours and lists what looks stale.",
+   "You get one checklist per page: outdated lines, missing details, questions for the FAQ, and a title to consider.",
+   "A person makes the edits, tests the booking path, and updates the last-updated date in the sheet."
+  ],
+  "guardrail": "The AI only lists what looks outdated from the text you give it; a person decides the edits, confirms prices and offers, and publishes.",
+  "tools": "Google Sheets · Zapier, Make or n8n · ChatGPT or Claude · your website editor (WordPress)",
+  "prompt": "You are helping [business name], a [type of business] serving [town and nearby areas], get a seasonal page ready before its busy season. You are reviewing only; a person will make any edits.\n\nPage URL: [url]\nPeak season starts: [month]\nOur current facts (treat these as true):\n- Services and offers right now: [list]\n- Prices or 'starting at' figures we want shown: [list, or 'no prices on page']\n- Hours and booking method: [details]\n- Service area: [towns]\n\nCurrent page text:\n[paste page text]\n\nReturn a checklist with these headings:\n1. Out of date or conflicting with our current facts (quote the line, say what differs).\n2. Missing details a customer would expect before booking.\n3. Three questions customers ask this time of year that the page does not answer.\n4. A title tag idea under 60 characters that fits the page.\n\nRules: do not invent offers, prices, dates or reviews. Do not recommend adding a date just to look fresh. If the page text already matches our facts, say 'No changes needed' under that heading. Keep the whole checklist under 200 words.",
+  "verification_note": "Reasoned through: with a sample furnace-tune-up page listing an old price, the prompt quotes the conflicting line and lists unanswered questions without creating new offers; a matching page returns 'No changes needed'.",
+  "source_name": "Search results: seasonal local SEO guides (Bipper Media checklist, The Stacc HVAC guide, biziq landscaping calendar)",
+  "source_url": "https://biziq.com/blog/the-seasonal-landscaping-seo-calendar-how-to-capture-high-intent-summer-and-winter-turf-traffic/",
+  "scores": {
+   "icp": 0.9,
+   "buildable": 0.85,
+   "specific": 0.85,
+   "original": 0.92,
+   "safety": 0.95,
+   "prompt_quality": 0.88
+  },
+  "weighted_score": 0.89,
+  "status": "queued"
+ }
+]
